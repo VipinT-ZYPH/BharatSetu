@@ -124,6 +124,7 @@ export default function SearchInterface({
               <input
                 id="bharatsetu-search-input"
                 type="text"
+                lang={language}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={copy.searchPlaceholder}
@@ -133,6 +134,7 @@ export default function SearchInterface({
 
             <button
               type="submit"
+              lang={language}
               className="inline-flex h-13 items-center justify-center gap-2 rounded-lg bg-[#D96B27] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#C25A1B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B27]"
             >
               <Search className="h-4 w-4" />
@@ -192,7 +194,7 @@ export default function SearchInterface({
 
       {/* Multilingual Sample Queries (only on Home / non-compact mode) */}
       {!compact && (
-        <div className="mt-5 border-t border-slate-100 pt-4">
+        <div lang={language} className="mt-5 border-t border-slate-100 pt-4">
           <p className="text-xs font-medium text-slate-500">{copy.sampleQueriesLabel}</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {copy.sampleQueries.map((sample) => (

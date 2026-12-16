@@ -1,6 +1,6 @@
-import { EvaluationMetrics } from '../lib/api/types';
+import { EvaluationApiResponse } from '../../lib/api/types';
 
-export const BHARATSETU_EVALUATION_METRICS: EvaluationMetrics = {
+export const BHARATSETU_EVALUATION_METRICS: Omit<EvaluationApiResponse, 'source'> = {
   modelName: 'BharatGen Param 2 Embedding',
   embeddingDimensions: 1024,
   indexEngine: 'HNSW Dense Vector Index (Cosine Similarity)',

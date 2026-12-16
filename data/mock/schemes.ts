@@ -1,4 +1,4 @@
-import { Scheme } from '../lib/api/types';
+import { Scheme } from '../../lib/api/types';
 
 export const SCHEMES_DATASET: Scheme[] = [
   {

@@ -1,9 +1,24 @@
 import React, { Suspense } from 'react';
 import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
+import { Scheme } from '@/lib/api/types';
 import ExploreSchemesClient from '@/components/explore/ExploreSchemesClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ExplorePage() {
-  const schemes = await bharatsetuApi.listSchemes();
+  let schemes: Scheme[] = [];
+  let initialError: string | null = null;
+
+  try {
+    const response = await bharatsetuApi.getSchemes();
+    schemes = response.schemes;
+  } catch (err) {
+    initialError = normalizeApiError(
+      err,
+      'Unable to load schemes directory from the backend service.'
+    ).message;
+  }
 
   return (
     <Suspense
@@ -13,7 +28,7 @@ export default async function ExplorePage() {
         </div>
       }
     >
-      <ExploreSchemesClient initialSchemes={schemes} />
+      <ExploreSchemesClient initialSchemes={schemes} initialError={initialError} />
     </Suspense>
   );
 }

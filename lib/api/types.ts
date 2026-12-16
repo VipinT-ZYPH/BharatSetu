@@ -72,7 +72,13 @@ export interface Scheme {
   category: SchemeCategory;
   applicableState: string;
   governmentLevel: 'Central' | 'State' | 'Centrally Sponsored';
-  benefitType: 'Direct Cash Transfer' | 'Subsidy & Credit' | 'Insurance & Health' | 'Scholarship & Grant' | 'Housing & Infrastructure' | 'Skill & Employment';
+  benefitType:
+    | 'Direct Cash Transfer'
+    | 'Subsidy & Credit'
+    | 'Insurance & Health'
+    | 'Scholarship & Grant'
+    | 'Housing & Infrastructure'
+    | 'Skill & Employment';
   benefitHeadline: string;
   shortDescription: string;
   fullDescription: string;
@@ -92,25 +98,71 @@ export interface SearchRequest {
   language: LanguageCode;
   state?: string;
   category?: SchemeCategory | 'All';
+  governmentLevel?: 'All' | 'Central' | 'Centrally Sponsored' | 'State';
   sortBy?: 'relevance' | 'verified' | 'alphabetical';
-  limit?: number;
+  page?: number;
+  pageSize?: number;
 }
 
 export interface SearchResultItem {
   scheme: Scheme;
-  relevanceScore: number; // 0.00 to 1.00 cosine similarity from BharatGen Param 2 Embedding
+  relevanceScore: number; // Cosine similarity score from BharatGen Param 2 Embedding
   matchedLanguage: LanguageCode;
   retrievalModel: string;
 }
 
-export interface SearchResponse {
+// POST /api/search response
+export interface SearchApiResponse {
   query: string;
   language: LanguageCode;
   totalResults: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
   latencyMs: number;
   modelName: string;
-  source: 'fastapi' | 'preview-index';
+  source: 'fastapi' | 'mock';
   results: SearchResultItem[];
+}
+
+export interface SchemesFilterParams {
+  category?: SchemeCategory | 'All';
+  state?: string;
+  featuredOnly?: boolean;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+// GET /api/schemes response
+export interface SchemesListApiResponse {
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  source: 'fastapi' | 'mock';
+  schemes: Scheme[];
+}
+
+// GET /api/schemes/{id} response
+export interface SchemeDetailApiResponse {
+  scheme: Scheme;
+  source: 'fastapi' | 'mock';
+}
+
+// GET /api/schemes/{id}/similar response
+export interface SimilarSchemeItem {
+  scheme: Scheme;
+  similarityScore: number;
+}
+
+export interface SimilarSchemesApiResponse {
+  schemeId: string;
+  modelName: string;
+  source: 'fastapi' | 'mock';
+  similarSchemes: SimilarSchemeItem[];
 }
 
 export interface EligibilityProfile {
@@ -141,9 +193,10 @@ export interface EligibilityMatch {
   advisoryNotes: string[];
 }
 
-export interface EligibilityResponse {
+// POST /api/eligibility/check response
+export interface EligibilityApiResponse {
   totalMatches: number;
-  source: 'fastapi' | 'preview-index';
+  source: 'fastapi' | 'mock';
   matches: EligibilityMatch[];
 }
 
@@ -165,7 +218,8 @@ export interface CategoryEvaluationMetric {
   avgLatencyMs: number;
 }
 
-export interface EvaluationMetrics {
+// GET /api/evaluation response
+export interface EvaluationApiResponse {
   modelName: string;
   embeddingDimensions: number;
   indexEngine: string;
@@ -181,10 +235,18 @@ export interface EvaluationMetrics {
   p95RetrievalLatencyMs: number;
   crossLingualAccuracyAvg: number;
   lastEvaluatedDate: string;
+  source: 'fastapi' | 'mock';
   crossLingualMatrix: CrossLingualPairMetric[];
   categoryMetrics: CategoryEvaluationMetric[];
   latencyBreakdown: {
     stage: string;
     durationMs: number;
   }[];
+}
+
+export interface ApiErrorPayload {
+  message: string;
+  code: string;
+  status: number;
+  endpoint?: string;
 }

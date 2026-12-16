@@ -10,9 +10,12 @@ import SearchInterface from '@/components/search/SearchInterface';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
 
+import ApiErrorState from '@/components/common/ApiErrorState';
+
 interface HomeClientProps {
   featuredSchemes: Scheme[];
   categoryCounts: Record<SchemeCategory, number>;
+  initialError?: string | null;
 }
 
 const CATEGORY_SUMMARIES: Record<SchemeCategory, string> = {
@@ -25,7 +28,11 @@ const CATEGORY_SUMMARIES: Record<SchemeCategory, string> = {
   'Social Welfare': 'Cashless ₹5 lakh health assurance and guaranteed pension coverage.',
 };
 
-export default function HomeClient({ featuredSchemes, categoryCounts }: HomeClientProps) {
+export default function HomeClient({
+  featuredSchemes,
+  categoryCounts,
+  initialError,
+}: HomeClientProps) {
   const [activeLanguage, setActiveLanguage] = useState<LanguageCode>('en');
   const copy = UI_COPY_BY_LANGUAGE[activeLanguage];
 
@@ -43,10 +50,16 @@ export default function HomeClient({ featuredSchemes, categoryCounts }: HomeClie
             <p className="text-xs font-medium tracking-wider text-slate-300">
               Multilingual Civic Scheme Discovery · Powered by BharatGen Param 2 Embedding
             </p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]">
+            <h1
+              lang={activeLanguage}
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]"
+            >
               {copy.heroHeadline}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p
+              lang={activeLanguage}
+              className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
+            >
               {copy.heroSubheading}
             </p>
           </motion.div>
@@ -181,15 +194,24 @@ export default function HomeClient({ featuredSchemes, categoryCounts }: HomeClie
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredSchemes.slice(0, 6).map((scheme) => (
-              <SchemeCard
-                key={scheme.id}
-                scheme={scheme}
-                language={activeLanguage}
+          {initialError ? (
+            <div className="mt-8">
+              <ApiErrorState
+                title="Featured schemes unavailable"
+                message={initialError}
               />
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {featuredSchemes.slice(0, 6).map((scheme) => (
+                <SchemeCard
+                  key={scheme.id}
+                  scheme={scheme}
+                  language={activeLanguage}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

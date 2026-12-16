@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
+import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
 import {
   INDIAN_STATES,
   SCHEME_CATEGORIES,
@@ -11,22 +13,44 @@ import {
 } from '@/lib/api/types';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
 import SchemeCard from '@/components/schemes/SchemeCard';
+import ApiErrorState from '@/components/common/ApiErrorState';
 import { cn } from '@/lib/utils';
 
 interface ExploreSchemesClientProps {
   initialSchemes: Scheme[];
+  initialError?: string | null;
 }
 
-export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesClientProps) {
+export default function ExploreSchemesClient({
+  initialSchemes,
+  initialError = null,
+}: ExploreSchemesClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get('category') as SchemeCategory | null;
+
+  const [schemes, setSchemes] = useState<Scheme[]>(initialSchemes);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
 
   const [activeCategory, setActiveCategory] = useState<SchemeCategory | 'All'>(
     urlCategory && SCHEME_CATEGORIES.includes(urlCategory) ? urlCategory : 'All'
   );
   const [selectedState, setSelectedState] = useState<string>('All India');
   const [filterText, setFilterText] = useState('');
+
+  const handleRetryFetch = async () => {
+    setIsLoading(true);
+    setErrorMsg(null);
+    try {
+      const res = await bharatsetuApi.getSchemes();
+      setSchemes(res.schemes);
+    } catch (err) {
+      setErrorMsg(normalizeApiError(err, 'Unable to load schemes directory.').message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleCategoryChange = (cat: SchemeCategory | 'All') => {
     setActiveCategory(cat);
@@ -40,16 +64,16 @@ export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesC
   const categoryCounts = useMemo(() => {
     return SCHEME_CATEGORIES.reduce(
       (acc, cat) => {
-        acc[cat] = initialSchemes.filter((s) => s.category === cat).length;
+        acc[cat] = schemes.filter((s) => s.category === cat).length;
         return acc;
       },
       {} as Record<SchemeCategory, number>
     );
-  }, [initialSchemes]);
+  }, [schemes]);
 
   const filteredSchemes = useMemo(() => {
     const q = filterText.trim().toLowerCase();
-    return initialSchemes.filter((scheme) => {
+    return schemes.filter((scheme) => {
       const catMatch = activeCategory === 'All' || scheme.category === activeCategory;
       const stateMatch =
         selectedState === 'All India' ||
@@ -62,7 +86,7 @@ export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesC
         scheme.department.toLowerCase().includes(q);
       return catMatch && stateMatch && textMatch;
     });
-  }, [initialSchemes, activeCategory, selectedState, filterText]);
+  }, [schemes, activeCategory, selectedState, filterText]);
 
   return (
     <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
@@ -92,7 +116,7 @@ export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesC
             )}
           >
             <span>All Sectors</span>
-            <span className="font-mono tabular-nums opacity-75">{initialSchemes.length}</span>
+            <span className="font-mono tabular-nums opacity-75">{schemes.length}</span>
           </button>
 
           {SCHEME_CATEGORIES.map((category) => {
@@ -155,8 +179,26 @@ export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesC
           </div>
         </div>
 
-        {/* Schemes Grid */}
-        {filteredSchemes.length === 0 ? (
+        {/* Loading / Error / Empty / Schemes Grid */}
+        {isLoading && (
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 4, 5, 6].map((s) => (
+              <div key={s} className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white p-6" />
+            ))}
+          </div>
+        )}
+
+        {!isLoading && errorMsg && (
+          <div className="mt-6">
+            <ApiErrorState
+              title="Schemes directory unavailable"
+              message={errorMsg}
+              onRetry={handleRetryFetch}
+            />
+          </div>
+        )}
+
+        {!isLoading && !errorMsg && filteredSchemes.length === 0 && (
           <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
             <h2 className="font-display text-lg font-semibold text-[#0B1F3B]">
               No schemes match your current filter
@@ -176,7 +218,9 @@ export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesC
               Show All Schemes
             </button>
           </div>
-        ) : (
+        )}
+
+        {!isLoading && !errorMsg && filteredSchemes.length > 0 && (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredSchemes.map((scheme) => (
               <SchemeCard key={scheme.id} scheme={scheme} />

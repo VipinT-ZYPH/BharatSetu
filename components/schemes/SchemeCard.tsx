@@ -56,7 +56,10 @@ export default function SchemeCard({
         </div>
 
         {/* Title */}
-        <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-[#0B1F3B]">
+        <h3
+          lang={showLocalizedTitle ? language : 'en'}
+          className="mt-3 font-display text-lg font-semibold leading-snug text-[#0B1F3B]"
+        >
           <Link
             href={`/schemes/${scheme.slug}`}
             className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3B]"
@@ -66,7 +69,9 @@ export default function SchemeCard({
         </h3>
 
         {showLocalizedTitle && (
-          <p className="mt-1 text-xs font-medium text-slate-500">{scheme.title}</p>
+          <p lang="en" className="mt-1 text-xs font-medium text-slate-500">
+            {scheme.title}
+          </p>
         )}
 
         <p className="mt-1.5 text-xs text-slate-500">
@@ -74,7 +79,10 @@ export default function SchemeCard({
         </p>
 
         {/* Description */}
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3">
+        <p
+          lang={language}
+          className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3"
+        >
           {language !== 'en' ? localized.shortDescription : scheme.shortDescription}
         </p>
 

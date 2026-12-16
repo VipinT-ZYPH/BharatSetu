@@ -10,17 +10,77 @@ import {
   Layers,
   Server,
 } from 'lucide-react';
-import { EvaluationMetrics, LanguageCode } from '@/lib/api/types';
+import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
+import { EvaluationApiResponse, LanguageCode } from '@/lib/api/types';
+import ApiErrorState from '@/components/common/ApiErrorState';
 import { cn } from '@/lib/utils';
 
 interface EvaluationDashboardClientProps {
-  metrics: EvaluationMetrics;
+  initialMetrics: EvaluationApiResponse | null;
+  initialError?: string | null;
 }
 
 export default function EvaluationDashboardClient({
-  metrics,
+  initialMetrics,
+  initialError = null,
 }: EvaluationDashboardClientProps) {
+  const [metrics, setMetrics] = useState<EvaluationApiResponse | null>(initialMetrics);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
   const [selectedQueryLang, setSelectedQueryLang] = useState<'all' | LanguageCode>('all');
+
+  const handleRetry = async () => {
+    setIsLoading(true);
+    setErrorMsg(null);
+    try {
+      const res = await bharatsetuApi.getEvaluationMetrics();
+      setMetrics(res);
+    } catch (err) {
+      setErrorMsg(
+        normalizeApiError(err, 'Unable to load evaluation metrics from backend.').message
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((s) => (
+            <div key={s} className="h-32 animate-pulse rounded-xl border border-slate-200 bg-white p-6" />
+          ))}
+        </div>
+        <div className="h-72 animate-pulse rounded-xl border border-slate-200 bg-white p-6" />
+      </div>
+    );
+  }
+
+  if (errorMsg || !metrics) {
+    return (
+      <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
+        <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white">
+              Evaluation Dashboard
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-slate-300">
+              Dense multilingual retrieval performance for BharatGen Param 2 Embedding.
+            </p>
+          </div>
+        </section>
+        <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
+          <ApiErrorState
+            title="Evaluation metrics unavailable"
+            message={errorMsg || 'No evaluation telemetry returned by backend.'}
+            onRetry={handleRetry}
+          />
+        </div>
+      </div>
+    );
+  }
 
   const filteredMatrix =
     selectedQueryLang === 'all'
@@ -45,7 +105,7 @@ export default function EvaluationDashboardClient({
               </p>
             </div>
             <div className="text-left sm:text-right text-xs text-slate-300">
-              <p>Last Evaluated</p>
+              <p>Last Evaluated · {metrics.source === 'fastapi' ? 'FastAPI Live' : 'Mock Benchmark'}</p>
               <p className="font-mono text-sm font-semibold text-white tabular-nums">
                 {metrics.lastEvaluatedDate}
               </p>
@@ -268,8 +328,7 @@ export default function EvaluationDashboardClient({
                 </h2>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Frontend search, scheme retrieval, eligibility scoring, and evaluation metrics route through the typed FastAPI client when{' '}
-                <code className="font-mono text-[#0B1F3B]">NEXT_PUBLIC_API_BASE_URL</code> is configured.
+                Configured via <code className="font-mono text-[#0B1F3B]">NEXT_PUBLIC_API_BASE_URL</code>. Mock data is disabled by default in production.
               </p>
               <dl className="mt-4 space-y-2 text-xs font-mono text-slate-700">
                 <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
@@ -277,16 +336,20 @@ export default function EvaluationDashboardClient({
                   <dd className="font-semibold text-[#0B1F3B]">{metrics.modelName}</dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
-                  <dt className="text-slate-500">Vector Index</dt>
-                  <dd>{metrics.indexEngine}</dd>
+                  <dt className="text-slate-500">Semantic Search</dt>
+                  <dd>POST /api/search</dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
-                  <dt className="text-slate-500">Search Endpoint</dt>
-                  <dd>POST /api/v1/search</dd>
+                  <dt className="text-slate-500">Schemes & Details</dt>
+                  <dd>GET /api/schemes · /&#123;id&#125;</dd>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
+                  <dt className="text-slate-500">Similar & Eligibility</dt>
+                  <dd>GET /similar · POST /eligibility/check</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-slate-500">Metrics Endpoint</dt>
-                  <dd>GET /api/v1/evaluation/metrics</dd>
+                  <dt className="text-slate-500">Evaluation Metrics</dt>
+                  <dd>GET /api/evaluation</dd>
                 </div>
               </dl>
             </section>

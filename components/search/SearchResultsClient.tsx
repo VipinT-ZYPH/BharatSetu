@@ -1,40 +1,75 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowUpDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
 import {
   INDIAN_STATES,
   LanguageCode,
   SCHEME_CATEGORIES,
   SchemeCategory,
-  SearchResponse,
+  SearchApiResponse,
 } from '@/lib/api/types';
 import SearchInterface from '@/components/search/SearchInterface';
 import SchemeCard from '@/components/schemes/SchemeCard';
+import ApiErrorState from '@/components/common/ApiErrorState';
+import { cn } from '@/lib/utils';
+
+const PAGE_SIZE = 6;
 
 export default function SearchResultsClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const initialQuery = searchParams.get('q') || '';
-  const initialLang = (searchParams.get('lang') as LanguageCode) || 'en';
+  const initialLangParam = searchParams.get('lang') as LanguageCode | null;
+  const initialLang: LanguageCode =
+    initialLangParam && ['en', 'hi', 'mr'].includes(initialLangParam) ? initialLangParam : 'en';
   const initialState = searchParams.get('state') || 'All India';
   const initialCategory = (searchParams.get('category') as SchemeCategory | 'All') || 'All';
+  const initialPage = Math.max(1, Number(searchParams.get('page') || 1) || 1);
 
   const [query, setQuery] = useState(initialQuery);
-  const [language, setLanguage] = useState<LanguageCode>(
-    ['en', 'hi', 'mr'].includes(initialLang) ? initialLang : 'en'
-  );
+  const [language, setLanguage] = useState<LanguageCode>(initialLang);
   const [selectedState, setSelectedState] = useState(initialState);
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>(initialCategory);
-  const [govLevelFilter, setGovLevelFilter] = useState<'All' | 'Central' | 'Centrally Sponsored' | 'State'>('All');
+  const [govLevelFilter, setGovLevelFilter] = useState<
+    'All' | 'Central' | 'Centrally Sponsored' | 'State'
+  >('All');
   const [sortBy, setSortBy] = useState<'relevance' | 'verified' | 'alphabetical'>('relevance');
+  const [page, setPage] = useState<number>(initialPage);
 
-  const [response, setResponse] = useState<SearchResponse | null>(null);
+  const [response, setResponse] = useState<SearchApiResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [retryCounter, setRetryCounter] = useState(0);
+
+  const syncUrlParams = useCallback(
+    (next: {
+      query: string;
+      language: LanguageCode;
+      state: string;
+      category: SchemeCategory | 'All';
+      page: number;
+    }) => {
+      const params = new URLSearchParams();
+      if (next.query) params.set('q', next.query);
+      params.set('lang', next.language);
+      if (next.state && next.state !== 'All India') params.set('state', next.state);
+      if (next.category && next.category !== 'All') params.set('category', next.category);
+      if (next.page > 1) params.set('page', String(next.page));
+      router.replace(`/search?${params.toString()}`, { scroll: false });
+    },
+    [router]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -48,18 +83,21 @@ export default function SearchResultsClient() {
           language,
           state: selectedState,
           category: selectedCategory,
+          governmentLevel: govLevelFilter,
           sortBy,
+          page,
+          pageSize: PAGE_SIZE,
         });
         if (!cancelled) {
           setResponse(res);
         }
       } catch (err) {
         if (!cancelled) {
-          setErrorMsg(
-            err instanceof Error
-              ? err.message
-              : 'Unable to retrieve schemes from the search service.'
+          const normalized = normalizeApiError(
+            err,
+            'Unable to retrieve schemes from the search service.'
           );
+          setErrorMsg(normalized.message);
         }
       } finally {
         if (!cancelled) {
@@ -72,21 +110,7 @@ export default function SearchResultsClient() {
     return () => {
       cancelled = true;
     };
-  }, [query, language, selectedState, selectedCategory, sortBy]);
-
-  const syncUrlParams = (next: {
-    query: string;
-    language: LanguageCode;
-    state: string;
-    category: SchemeCategory | 'All';
-  }) => {
-    const params = new URLSearchParams();
-    if (next.query) params.set('q', next.query);
-    params.set('lang', next.language);
-    if (next.state && next.state !== 'All India') params.set('state', next.state);
-    if (next.category && next.category !== 'All') params.set('category', next.category);
-    router.replace(`/search?${params.toString()}`, { scroll: false });
-  };
+  }, [query, language, selectedState, selectedCategory, govLevelFilter, sortBy, page, retryCounter]);
 
   const handleSearchSubmit = (params: {
     query: string;
@@ -98,7 +122,8 @@ export default function SearchResultsClient() {
     setLanguage(params.language);
     setSelectedState(params.state);
     setSelectedCategory(params.category);
-    syncUrlParams(params);
+    setPage(1);
+    syncUrlParams({ ...params, page: 1 });
   };
 
   const resetFilters = () => {
@@ -107,19 +132,36 @@ export default function SearchResultsClient() {
     setSelectedCategory('All');
     setGovLevelFilter('All');
     setSortBy('relevance');
+    setPage(1);
     syncUrlParams({
       query: '',
       language,
       state: 'All India',
       category: 'All',
+      page: 1,
     });
   };
 
-  const displayedResults = useMemo(() => {
-    if (!response) return [];
-    if (govLevelFilter === 'All') return response.results;
-    return response.results.filter((item) => item.scheme.governmentLevel === govLevelFilter);
-  }, [response, govLevelFilter]);
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    syncUrlParams({
+      query,
+      language,
+      state: selectedState,
+      category: selectedCategory,
+      page: nextPage,
+    });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const displayedResults = response?.results || [];
+  const totalResults = response?.totalResults || 0;
+  const totalPages = response?.totalPages || 1;
+  const currentPage = response?.page || page;
+  const startItem = totalResults === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const endItem = Math.min(totalResults, currentPage * PAGE_SIZE);
 
   return (
     <div className="bg-slate-50/50 min-h-[calc(100vh-160px)]">
@@ -141,7 +183,14 @@ export default function SearchResultsClient() {
               initialCategory={selectedCategory}
               onLanguageChange={(lang) => {
                 setLanguage(lang);
-                syncUrlParams({ query, language: lang, state: selectedState, category: selectedCategory });
+                setPage(1);
+                syncUrlParams({
+                  query,
+                  language: lang,
+                  state: selectedState,
+                  category: selectedCategory,
+                  page: 1,
+                });
               }}
               onSubmitSearch={handleSearchSubmit}
               compact
@@ -184,7 +233,14 @@ export default function SearchResultsClient() {
                           type="button"
                           onClick={() => {
                             setSelectedCategory(cat);
-                            syncUrlParams({ query, language, state: selectedState, category: cat });
+                            setPage(1);
+                            syncUrlParams({
+                              query,
+                              language,
+                              state: selectedState,
+                              category: cat,
+                              page: 1,
+                            });
                           }}
                           className={`flex items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
                             active
@@ -210,7 +266,14 @@ export default function SearchResultsClient() {
                     onChange={(e) => {
                       const nextState = e.target.value;
                       setSelectedState(nextState);
-                      syncUrlParams({ query, language, state: nextState, category: selectedCategory });
+                      setPage(1);
+                      syncUrlParams({
+                        query,
+                        language,
+                        state: nextState,
+                        category: selectedCategory,
+                        page: 1,
+                      });
                     }}
                     className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#0B1F3B] focus:outline-none"
                   >
@@ -230,7 +293,10 @@ export default function SearchResultsClient() {
                       <button
                         key={lvl}
                         type="button"
-                        onClick={() => setGovLevelFilter(lvl)}
+                        onClick={() => {
+                          setGovLevelFilter(lvl);
+                          setPage(1);
+                        }}
                         className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                           govLevelFilter === lvl
                             ? 'border-[#0B1F3B] bg-[#0B1F3B] text-white'
@@ -256,9 +322,13 @@ export default function SearchResultsClient() {
                     'Searching indexed schemes...'
                   ) : (
                     <>
-                      <span className="font-mono tabular-nums">{displayedResults.length}</span>{' '}
-                      {displayedResults.length === 1 ? 'scheme' : 'schemes'} matched
-                      {query.trim() ? ` for "${query.trim()}"` : ''}
+                      <span className="font-mono tabular-nums">{totalResults}</span>{' '}
+                      {totalResults === 1 ? 'scheme' : 'schemes'} matched
+                      {query.trim() ? (
+                        <span lang={language}> for &ldquo;{query.trim()}&rdquo;</span>
+                      ) : (
+                        ''
+                      )}
                     </>
                   )}
                 </p>
@@ -270,7 +340,7 @@ export default function SearchResultsClient() {
                       <span className="font-mono tabular-nums">Latency {response.latencyMs} ms</span>
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       <span>
-                        {response.source === 'fastapi' ? 'FastAPI Vector Index' : 'Local Preview Index'}
+                        {response.source === 'fastapi' ? 'FastAPI Vector Index' : 'Local Mock Index'}
                       </span>
                     </>
                   ) : null}
@@ -278,14 +348,20 @@ export default function SearchResultsClient() {
               </div>
 
               <div className="flex items-center gap-2">
-                <label htmlFor="sort-schemes" className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                <label
+                  htmlFor="sort-schemes"
+                  className="flex items-center gap-1.5 text-xs font-medium text-slate-600"
+                >
                   <ArrowUpDown className="h-3.5 w-3.5" />
                   <span>Sort by</span>
                 </label>
                 <select
                   id="sort-schemes"
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'relevance' | 'verified' | 'alphabetical')}
+                  onChange={(e) => {
+                    setSortBy(e.target.value as 'relevance' | 'verified' | 'alphabetical');
+                    setPage(1);
+                  }}
                   className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800 focus:border-[#0B1F3B] focus:outline-none"
                 >
                   <option value="relevance">Relevance Score</option>
@@ -297,9 +373,12 @@ export default function SearchResultsClient() {
 
             {/* Error State */}
             {errorMsg && (
-              <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
-                <p className="font-semibold">Search request failed</p>
-                <p className="mt-1">{errorMsg}</p>
+              <div className="mt-6">
+                <ApiErrorState
+                  title="Search service unavailable"
+                  message={errorMsg}
+                  onRetry={() => setRetryCounter((c) => c + 1)}
+                />
               </div>
             )}
 
@@ -343,18 +422,77 @@ export default function SearchResultsClient() {
               </div>
             )}
 
-            {/* Results Grid */}
+            {/* Results Grid + Pagination */}
             {!isLoading && !errorMsg && displayedResults.length > 0 && (
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                {displayedResults.map((item) => (
-                  <SchemeCard
-                    key={item.scheme.id}
-                    scheme={item.scheme}
-                    language={language}
-                    relevanceScore={item.relevanceScore}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {displayedResults.map((item) => (
+                    <SchemeCard
+                      key={item.scheme.id}
+                      scheme={item.scheme}
+                      language={language}
+                      relevanceScore={item.relevanceScore}
+                    />
+                  ))}
+                </div>
+
+                {/* Pagination Bar */}
+                <nav
+                  aria-label="Search results pagination"
+                  className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 sm:flex-row"
+                >
+                  <p className="text-xs text-slate-600">
+                    Showing{' '}
+                    <span className="font-mono font-semibold text-[#0B1F3B] tabular-nums">
+                      {startItem}–{endItem}
+                    </span>{' '}
+                    of{' '}
+                    <span className="font-mono font-semibold text-[#0B1F3B] tabular-nums">
+                      {totalResults}
+                    </span>{' '}
+                    schemes
+                  </p>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={!response?.hasPrevPage}
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      <span>Previous</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+                      <button
+                        key={pageNum}
+                        type="button"
+                        onClick={() => handlePageChange(pageNum)}
+                        aria-current={pageNum === currentPage ? 'page' : undefined}
+                        className={cn(
+                          'inline-flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-xs font-semibold tabular-nums transition-colors',
+                          pageNum === currentPage
+                            ? 'border-[#0B1F3B] bg-[#0B1F3B] text-white'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        )}
+                      >
+                        {pageNum}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      disabled={!response?.hasNextPage}
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </nav>
+              </>
             )}
           </div>
         </div>

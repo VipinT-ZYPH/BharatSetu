@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -12,21 +12,83 @@ import {
   ListChecks,
   MapPin,
 } from 'lucide-react';
-import { LanguageCode, Scheme } from '@/lib/api/types';
+import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
+import { LanguageCode, Scheme, SimilarSchemeItem } from '@/lib/api/types';
 import { SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
 import SchemeCard from '@/components/schemes/SchemeCard';
+import ApiErrorState from '@/components/common/ApiErrorState';
 import { cn } from '@/lib/utils';
 
 interface SchemeDetailsClientProps {
-  scheme: Scheme;
-  relatedSchemes: Scheme[];
+  scheme: Scheme | null;
+  initialSimilarSchemes?: SimilarSchemeItem[];
+  initialError?: string | null;
 }
 
 export default function SchemeDetailsClient({
   scheme,
-  relatedSchemes,
+  initialSimilarSchemes = [],
+  initialError = null,
 }: SchemeDetailsClientProps) {
   const [language, setLanguage] = useState<LanguageCode>('en');
+  const [similarSchemes, setSimilarSchemes] = useState<SimilarSchemeItem[]>(initialSimilarSchemes);
+  const [similarLoading, setSimilarLoading] = useState(false);
+  const [similarError, setSimilarError] = useState<string | null>(null);
+  const [similarRetryTick, setSimilarRetryTick] = useState(0);
+
+  useEffect(() => {
+    if (!scheme || (initialSimilarSchemes.length > 0 && similarRetryTick === 0)) {
+      return;
+    }
+
+    let cancelled = false;
+    async function fetchSimilar() {
+      if (!scheme) return;
+      setSimilarLoading(true);
+      setSimilarError(null);
+      try {
+        const res = await bharatsetuApi.getSimilarSchemes(scheme.id, 3);
+        if (!cancelled) {
+          setSimilarSchemes(res.similarSchemes);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setSimilarError(
+            normalizeApiError(err, 'Unable to load similar schemes.').message
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setSimilarLoading(false);
+        }
+      }
+    }
+
+    fetchSimilar();
+    return () => {
+      cancelled = true;
+    };
+  }, [scheme, initialSimilarSchemes.length, similarRetryTick]);
+
+  if (initialError || !scheme) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <Link
+          href="/search"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#0B1F3B] hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Scheme Search</span>
+        </Link>
+        <ApiErrorState
+          title="Scheme details unavailable"
+          message={initialError || 'The requested government scheme could not be loaded.'}
+        />
+      </div>
+    );
+  }
+
   const localized = scheme.translations[language] || scheme.translations.en;
 
   return (
@@ -75,15 +137,23 @@ export default function SchemeDetailsClient({
             <span>{scheme.applicableState}</span>
           </p>
 
-          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+          <h1
+            lang={language}
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]"
+          >
             {language !== 'en' ? localized.title : scheme.title}
           </h1>
 
           {language !== 'en' && (
-            <p className="mt-1.5 text-sm font-medium text-slate-300">{scheme.title}</p>
+            <p lang="en" className="mt-1.5 text-sm font-medium text-slate-300">
+              {scheme.title}
+            </p>
           )}
 
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200">
+          <p
+            lang={language}
+            className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200"
+          >
             {language !== 'en' ? localized.shortDescription : scheme.shortDescription}
           </p>
         </div>
@@ -94,7 +164,6 @@ export default function SchemeDetailsClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left 8 Columns: Structured Scheme Documentation */}
           <div className="space-y-8 lg:col-span-8">
-            {/* Scheme Description */}
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
                 Scheme Overview
@@ -104,7 +173,6 @@ export default function SchemeDetailsClient({
               </p>
             </section>
 
-            {/* Key Benefits */}
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-5 w-5 text-[#157A42]" />
@@ -125,7 +193,6 @@ export default function SchemeDetailsClient({
               </ul>
             </section>
 
-            {/* Eligibility Criteria */}
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <ListChecks className="h-5 w-5 text-[#0B1F3B]" />
@@ -143,7 +210,6 @@ export default function SchemeDetailsClient({
               </ul>
             </section>
 
-            {/* Required Documents */}
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <FileText className="h-5 w-5 text-[#0B1F3B]" />
@@ -164,7 +230,6 @@ export default function SchemeDetailsClient({
               </ul>
             </section>
 
-            {/* Application Procedure */}
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
                 Application Procedure
@@ -246,19 +311,48 @@ export default function SchemeDetailsClient({
           </aside>
         </div>
 
-        {/* Related Schemes */}
-        {relatedSchemes.length > 0 && (
-          <section className="mt-14 border-t border-slate-200 pt-10">
+        {/* Semantically Similar Schemes (GET /api/schemes/{id}/similar) */}
+        <section className="mt-14 border-t border-slate-200 pt-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-              Related Schemes in {scheme.category}
+              Similar Government Schemes
             </h2>
+            <p className="text-xs text-slate-500">
+              Retrieved via BharatGen Param 2 Embedding similarity
+            </p>
+          </div>
+
+          {similarLoading && (
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {relatedSchemes.map((rel) => (
-                <SchemeCard key={rel.id} scheme={rel} language={language} />
+              {[1, 2, 3].map((s) => (
+                <div key={s} className="h-56 animate-pulse rounded-xl border border-slate-200 bg-white p-6" />
               ))}
             </div>
-          </section>
-        )}
+          )}
+
+          {!similarLoading && similarError && (
+            <div className="mt-6">
+              <ApiErrorState
+                title="Unable to load similar schemes"
+                message={similarError}
+                onRetry={() => setSimilarRetryTick((t) => t + 1)}
+              />
+            </div>
+          )}
+
+          {!similarLoading && !similarError && similarSchemes.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {similarSchemes.map((item) => (
+                <SchemeCard
+                  key={item.scheme.id}
+                  scheme={item.scheme}
+                  language={language}
+                  relevanceScore={item.similarityScore}
+                />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

@@ -3,12 +3,14 @@
 import React, { useState } from 'react';
 import { CheckCircle2, RotateCcw, UserCheck } from 'lucide-react';
 import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
+import { normalizeApiError } from '@/lib/api/errors';
 import {
+  EligibilityApiResponse,
   EligibilityProfile,
-  EligibilityResponse,
   INDIAN_STATES,
 } from '@/lib/api/types';
 import SchemeCard from '@/components/schemes/SchemeCard';
+import ApiErrorState from '@/components/common/ApiErrorState';
 
 const PRESET_PROFILES: { label: string; profile: EligibilityProfile }[] = [
   {
@@ -60,22 +62,31 @@ const PRESET_PROFILES: { label: string; profile: EligibilityProfile }[] = [
 
 interface EligibilityCheckerClientProps {
   initialProfile: EligibilityProfile;
-  initialResult: EligibilityResponse;
+  initialResult: EligibilityApiResponse | null;
+  initialError?: string | null;
 }
 
 export default function EligibilityCheckerClient({
   initialProfile,
   initialResult,
+  initialError = null,
 }: EligibilityCheckerClientProps) {
   const [profile, setProfile] = useState<EligibilityProfile>(initialProfile);
-  const [result, setResult] = useState<EligibilityResponse | null>(initialResult);
+  const [result, setResult] = useState<EligibilityApiResponse | null>(initialResult);
   const [isChecking, setIsChecking] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
 
   const evaluateProfile = async (targetProfile: EligibilityProfile) => {
     setIsChecking(true);
+    setErrorMsg(null);
     try {
       const res = await bharatsetuApi.checkEligibility(targetProfile);
       setResult(res);
+    } catch (err) {
+      setErrorMsg(
+        normalizeApiError(err, 'Unable to evaluate eligibility against the backend service.')
+          .message
+      );
     } finally {
       setIsChecking(false);
     }
@@ -380,7 +391,28 @@ export default function EligibilityCheckerClient({
               </p>
             </div>
 
-            {!isChecking && result && result.matches.length === 0 && (
+            {isChecking && (
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {[1, 2, 3, 4].map((s) => (
+                  <div
+                    key={s}
+                    className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white p-6"
+                  />
+                ))}
+              </div>
+            )}
+
+            {!isChecking && errorMsg && (
+              <div className="mt-6">
+                <ApiErrorState
+                  title="Eligibility check failed"
+                  message={errorMsg}
+                  onRetry={() => evaluateProfile(profile)}
+                />
+              </div>
+            )}
+
+            {!isChecking && !errorMsg && result && result.matches.length === 0 && (
               <div className="mt-6 rounded-xl border border-slate-200 bg-white p-10 text-center">
                 <h3 className="font-display text-lg font-semibold text-[#0B1F3B]">
                   No direct scheme matches found for this combination
@@ -398,7 +430,7 @@ export default function EligibilityCheckerClient({
               </div>
             )}
 
-            {!isChecking && result && result.matches.length > 0 && (
+            {!isChecking && !errorMsg && result && result.matches.length > 0 && (
               <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
                 {result.matches.map((match) => (
                   <SchemeCard

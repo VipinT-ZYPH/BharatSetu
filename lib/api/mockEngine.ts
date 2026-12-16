@@ -1,26 +1,30 @@
-import { SCHEMES_DATASET } from '../../data/schemes';
-import { BHARATSETU_EVALUATION_METRICS } from '../../data/evaluation';
+import { BHARATSETU_EVALUATION_METRICS } from '../../data/mock/evaluation';
+import { SCHEMES_DATASET } from '../../data/mock/schemes';
+import { BharatSetuApiError } from './errors';
 import {
+  EligibilityApiResponse,
   EligibilityMatch,
   EligibilityProfile,
-  EligibilityResponse,
-  EvaluationMetrics,
+  EvaluationApiResponse,
   LanguageCode,
   Scheme,
-  SchemeCategory,
+  SchemeDetailApiResponse,
+  SchemesFilterParams,
+  SchemesListApiResponse,
+  SearchApiResponse,
   SearchRequest,
-  SearchResponse,
   SearchResultItem,
+  SimilarSchemesApiResponse,
 } from './types';
 
-// Cross-lingual concept bridges for initial local preview before FastAPI + BharatGen Param 2 Embedding connection
+// Cross-lingual concept bridges for local mock development mode only
 const MULTILINGUAL_SYNONYM_GROUPS: string[][] = [
   ['farmer', 'agriculture', 'crop', 'kisan', 'किसान', 'खेती', 'कृषि', 'शेतकरी', 'शेती', 'कृषी', 'फसल', 'पीक', 'irrigation', 'सिंचाई', 'सिंचन', 'solar', 'सोलर', 'सौर'],
   ['insurance', 'bima', 'बीमा', 'विमा', 'damage', 'नुकसान', 'drought', 'सूखा', 'दुष्काळ', 'flood', 'बाढ़', 'अतिवृष्टी'],
   ['loan', 'credit', 'business', 'startup', 'enterprise', 'shop', 'mudra', 'ऋण', 'लोन', 'व्यापार', 'व्यवसाय', 'उद्योग', 'कर्ज', 'मुद्रा', 'उद्यमी', 'उद्योजक'],
   ['subsidy', 'grant', 'सब्सिडी', 'अनुदान', 'सवलत', 'assistance', 'सहायता', 'मदत', '6000', '1500'],
   ['student', 'scholarship', 'education', 'college', 'school', 'tuition', 'छात्रवृत्ति', 'शिक्षा', 'कॉलेज', 'विद्यार्थी', 'शिष्यवृत्ती', 'शिक्षण', 'महाविद्यालय'],
-  ['woman', 'women', 'girl', 'daughter', 'mother', 'maternity', 'महिला', 'बेटी', 'गर्भवती', 'मुलगी', 'लाडकी बहीण', 'लाडकी बहिन', 'सुकन्या', 'सुकन्या'],
+  ['woman', 'women', 'girl', 'daughter', 'mother', 'maternity', 'महिला', 'बेटी', 'गर्भवती', 'मुलगी', 'लाडकी बहीण', 'लाडकी बहिन', 'सुकन्या'],
   ['job', 'employment', 'work', 'skill', 'training', 'wage', 'रोजगार', 'नौकरी', 'प्रशिक्षण', 'कौशल', 'मजदूरी', 'नोकरी', 'कौशल्य', 'मजुरी', 'मनरेगा'],
   ['house', 'housing', 'home', 'awas', 'urban', 'rural', 'आवास', 'घर', 'मकान', 'घरकुल'],
   ['health', 'hospital', 'medical', 'ayushman', 'pension', 'retirement', 'स्वास्थ्य', 'अस्पताल', 'इलाज', 'आयुष्मान', 'पेंशन', 'आरोग्य', 'रुग्णालय', 'पेन्शन'],
@@ -46,7 +50,7 @@ function expandTokensWithCrossLingualConcepts(tokens: string[]): Set<string> {
   return expanded;
 }
 
-function computePreviewRelevanceScore(scheme: Scheme, query: string, language: LanguageCode): number {
+function computeMockRelevanceScore(scheme: Scheme, query: string, language: LanguageCode): number {
   const trimmed = query.trim();
   if (!trimmed) {
     return scheme.featured ? 0.92 : 0.84;
@@ -109,16 +113,28 @@ function computePreviewRelevanceScore(scheme: Scheme, query: string, language: L
   }
 
   const exactRatio = queryTokens.length > 0 ? exactHits / queryTokens.length : 0;
-  const conceptRatio = expandedQuery.size > 0 ? Math.min(1, conceptHits / Math.max(3, queryTokens.length * 2)) : 0;
+  const conceptRatio =
+    expandedQuery.size > 0 ? Math.min(1, conceptHits / Math.max(3, queryTokens.length * 2)) : 0;
   const titleBoost = Math.min(0.14, titleHits * 0.06);
 
   const rawScore = 0.54 + exactRatio * 0.28 + conceptRatio * 0.14 + titleBoost;
   return Number(Math.min(0.97, Math.max(0.56, rawScore)).toFixed(2));
 }
 
-export function runPreviewSearch(request: SearchRequest): SearchResponse {
-  const start = performance.now();
-  const { query, language, state = 'All India', category = 'All', sortBy = 'relevance', limit } = request;
+export function runMockSearch(request: SearchRequest): SearchApiResponse {
+  const start = typeof performance !== 'undefined' ? performance.now() : 0;
+  const {
+    query,
+    language,
+    state = 'All India',
+    category = 'All',
+    governmentLevel = 'All',
+    sortBy = 'relevance',
+    page = 1,
+    pageSize = 6,
+  } = request;
+
+  const safePageSize = Math.max(1, Math.min(50, pageSize));
 
   const filtered = SCHEMES_DATASET.filter((scheme) => {
     const stateMatch =
@@ -129,13 +145,17 @@ export function runPreviewSearch(request: SearchRequest): SearchResponse {
       scheme.applicableState.toLowerCase() === state.toLowerCase();
 
     const categoryMatch = !category || category === 'All' || scheme.category === category;
+    const govMatch =
+      !governmentLevel ||
+      governmentLevel === 'All' ||
+      scheme.governmentLevel === governmentLevel;
 
-    return stateMatch && categoryMatch;
+    return stateMatch && categoryMatch && govMatch;
   });
 
-  let scored: SearchResultItem[] = filtered
+  const scored: SearchResultItem[] = filtered
     .map((scheme) => {
-      const score = computePreviewRelevanceScore(scheme, query, language);
+      const score = computeMockRelevanceScore(scheme, query, language);
       return {
         scheme,
         relevanceScore: score,
@@ -153,31 +173,38 @@ export function runPreviewSearch(request: SearchRequest): SearchResponse {
     scored.sort((a, b) => a.scheme.title.localeCompare(b.scheme.title));
   }
 
-  if (limit && limit > 0) {
-    scored = scored.slice(0, limit);
-  }
+  const totalResults = scored.length;
+  const totalPages = Math.max(1, Math.ceil(totalResults / safePageSize));
+  const safePage = Math.max(1, Math.min(totalPages, page));
+  const startIndex = (safePage - 1) * safePageSize;
+  const paginated = scored.slice(startIndex, startIndex + safePageSize);
 
-  const latencyMs = Number(Math.max(24.5, performance.now() - start + 34.2).toFixed(1));
+  const elapsed = typeof performance !== 'undefined' ? performance.now() - start : 4;
+  const latencyMs = Number(Math.max(24.5, elapsed + 34.2).toFixed(1));
 
   return {
     query,
     language,
-    totalResults: scored.length,
+    totalResults,
+    page: safePage,
+    pageSize: safePageSize,
+    totalPages,
+    hasNextPage: safePage < totalPages,
+    hasPrevPage: safePage > 1,
     latencyMs,
     modelName: 'BharatGen Param 2 Embedding',
-    source: 'preview-index',
-    results: scored,
+    source: 'mock',
+    results: paginated,
   };
 }
 
-export function runPreviewSchemesList(filters?: {
-  category?: SchemeCategory | 'All';
-  state?: string;
-  featuredOnly?: boolean;
-}): Scheme[] {
-  return SCHEMES_DATASET.filter((scheme) => {
+export function runMockSchemesList(filters?: SchemesFilterParams): SchemesListApiResponse {
+  const q = filters?.search?.trim().toLowerCase() || '';
+  const filtered = SCHEMES_DATASET.filter((scheme) => {
     if (filters?.featuredOnly && !scheme.featured) return false;
-    if (filters?.category && filters.category !== 'All' && scheme.category !== filters.category) return false;
+    if (filters?.category && filters.category !== 'All' && scheme.category !== filters.category) {
+      return false;
+    }
     if (
       filters?.state &&
       filters.state !== 'All' &&
@@ -187,15 +214,93 @@ export function runPreviewSchemesList(filters?: {
     ) {
       return false;
     }
+    if (
+      q &&
+      !scheme.title.toLowerCase().includes(q) &&
+      !scheme.shortDescription.toLowerCase().includes(q) &&
+      !scheme.department.toLowerCase().includes(q)
+    ) {
+      return false;
+    }
     return true;
   });
+
+  const pageSize = Math.max(1, filters?.pageSize || filtered.length || 12);
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.max(1, Math.min(totalPages, filters?.page || 1));
+  const start = (page - 1) * pageSize;
+  const schemes = filters?.page ? filtered.slice(start, start + pageSize) : filtered;
+
+  return {
+    total,
+    page,
+    pageSize,
+    totalPages,
+    source: 'mock',
+    schemes,
+  };
 }
 
-export function runPreviewSchemeBySlug(slug: string): Scheme | null {
-  return SCHEMES_DATASET.find((s) => s.slug === slug || s.id === slug) || null;
+export function runMockSchemeById(idOrSlug: string): SchemeDetailApiResponse {
+  const scheme = SCHEMES_DATASET.find((s) => s.id === idOrSlug || s.slug === idOrSlug);
+  if (!scheme) {
+    throw new BharatSetuApiError({
+      message: `Scheme "${idOrSlug}" was not found.`,
+      status: 404,
+      code: 'SCHEME_NOT_FOUND',
+      endpoint: `/api/schemes/${idOrSlug}`,
+    });
+  }
+  return {
+    scheme,
+    source: 'mock',
+  };
 }
 
-export function runPreviewEligibilityCheck(profile: EligibilityProfile): EligibilityResponse {
+export function runMockSimilarSchemes(idOrSlug: string, limit = 3): SimilarSchemesApiResponse {
+  const target = SCHEMES_DATASET.find((s) => s.id === idOrSlug || s.slug === idOrSlug);
+  if (!target) {
+    throw new BharatSetuApiError({
+      message: `Scheme "${idOrSlug}" was not found for similarity lookup.`,
+      status: 404,
+      code: 'SCHEME_NOT_FOUND',
+      endpoint: `/api/schemes/${idOrSlug}/similar`,
+    });
+  }
+
+  const targetKeywords = new Set([
+    ...target.translations.en.keywords,
+    target.category.toLowerCase(),
+    target.benefitType.toLowerCase(),
+  ]);
+
+  const ranked = SCHEMES_DATASET.filter((s) => s.id !== target.id)
+    .map((candidate) => {
+      let score = candidate.category === target.category ? 0.72 : 0.42;
+      if (candidate.benefitType === target.benefitType) score += 0.08;
+      if (candidate.applicableState === target.applicableState) score += 0.05;
+
+      const overlap = candidate.translations.en.keywords.filter((kw) => targetKeywords.has(kw)).length;
+      score += Math.min(0.12, overlap * 0.03);
+
+      return {
+        scheme: candidate,
+        similarityScore: Number(Math.min(0.95, score).toFixed(2)),
+      };
+    })
+    .sort((a, b) => b.similarityScore - a.similarityScore)
+    .slice(0, limit);
+
+  return {
+    schemeId: target.id,
+    modelName: 'BharatGen Param 2 Embedding',
+    source: 'mock',
+    similarSchemes: ranked,
+  };
+}
+
+export function runMockEligibilityCheck(profile: EligibilityProfile): EligibilityApiResponse {
   const matches: EligibilityMatch[] = [];
 
   for (const scheme of SCHEMES_DATASET) {
@@ -205,7 +310,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
     let hardDisqualified = false;
     let score = 45;
 
-    // 1. State applicability
     if (scheme.applicableState !== 'All India') {
       if (scheme.applicableState.toLowerCase() !== profile.state.toLowerCase()) {
         hardDisqualified = true;
@@ -218,7 +322,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       score += 10;
     }
 
-    // 2. Age rules (special rule for AB PM-JAY 70+ universal senior citizen coverage)
     if (scheme.id === 'ayushman-bharat-pmjay' && profile.age >= 70) {
       matchedCriteria.push('Universal senior citizen coverage (Age 70+)');
       score += 25;
@@ -235,7 +338,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       }
     }
 
-    // 3. Gender rules
     if (rules.genders && !rules.genders.includes('All')) {
       if (!rules.genders.includes(profile.gender)) {
         hardDisqualified = true;
@@ -245,7 +347,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       }
     }
 
-    // 4. Income rules (with AB PM-JAY 70+ exception)
     const isUniversalSeniorHealth = scheme.id === 'ayushman-bharat-pmjay' && profile.age >= 70;
     if (!isUniversalSeniorHealth && rules.maxAnnualIncomeInr !== undefined) {
       if (profile.annualIncomeInr > rules.maxAnnualIncomeInr) {
@@ -258,7 +359,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       }
     }
 
-    // 5. Residence rules
     if (rules.residence && !rules.residence.includes('All')) {
       if (!rules.residence.includes(profile.residence)) {
         hardDisqualified = true;
@@ -268,7 +368,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       }
     }
 
-    // 6. Occupation / Intent alignment
     if (rules.occupations && rules.occupations.length > 0) {
       if (rules.occupations.includes(profile.occupation)) {
         matchedCriteria.push(`Occupation match: ${profile.occupation}`);
@@ -294,7 +393,11 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       }
     }
 
-    if (rules.requiresBusinessIntent && !profile.needsBusinessLoan && profile.occupation !== 'Self-Employed / Entrepreneur') {
+    if (
+      rules.requiresBusinessIntent &&
+      !profile.needsBusinessLoan &&
+      profile.occupation !== 'Self-Employed / Entrepreneur'
+    ) {
       score -= 12;
     }
 
@@ -303,7 +406,6 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
       score += 15;
     }
 
-    // Social category check
     if (rules.socialCategories && !rules.socialCategories.includes('All')) {
       if (rules.socialCategories.includes(profile.socialCategory)) {
         matchedCriteria.push(`Eligible social category (${profile.socialCategory})`);
@@ -330,11 +432,14 @@ export function runPreviewEligibilityCheck(profile: EligibilityProfile): Eligibi
 
   return {
     totalMatches: matches.length,
-    source: 'preview-index',
+    source: 'mock',
     matches,
   };
 }
 
-export function runPreviewEvaluationMetrics(): EvaluationMetrics {
-  return BHARATSETU_EVALUATION_METRICS;
+export function runMockEvaluationMetrics(): EvaluationApiResponse {
+  return {
+    ...BHARATSETU_EVALUATION_METRICS,
+    source: 'mock',
+  };
 }
