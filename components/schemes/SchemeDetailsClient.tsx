@@ -318,7 +318,7 @@ export default function SchemeDetailsClient({
               Similar Government Schemes
             </h2>
             <p className="text-xs text-slate-500">
-              Retrieved via BharatGen Param 2 Embedding similarity
+              Uses pgvector cosine similarity when embeddings are indexed, otherwise deterministic scheme metadata.
             </p>
           </div>
 

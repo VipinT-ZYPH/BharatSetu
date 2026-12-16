@@ -86,6 +86,8 @@ export default function EvaluationDashboardClient({
     selectedQueryLang === 'all'
       ? metrics.crossLingualMatrix
       : metrics.crossLingualMatrix.filter((row) => row.queryCode === selectedQueryLang);
+  const hasEvaluationSamples = metrics.crossLingualMatrix.some((row) => row.sampleCount > 0);
+  const hasLatencyData = metrics.avgRetrievalLatencyMs > 0;
 
   return (
     <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
@@ -101,13 +103,17 @@ export default function EvaluationDashboardClient({
                 Evaluation Dashboard
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-slate-300">
-                Dense multilingual retrieval performance for {metrics.modelName} ({metrics.embeddingDimensions}-dim) across English, Hindi, and Marathi welfare documents.
+                Retrieval evaluation for {metrics.modelName} (
+                {metrics.embeddingDimensions > 0
+                  ? `${metrics.embeddingDimensions}-dim`
+                  : 'embedding dimensions not configured'}
+                ) across English, Hindi, and Marathi welfare documents.
               </p>
             </div>
             <div className="text-left sm:text-right text-xs text-slate-300">
               <p>Last Evaluated · {metrics.source === 'fastapi' ? 'FastAPI Live' : 'Mock Benchmark'}</p>
               <p className="font-mono text-sm font-semibold text-white tabular-nums">
-                {metrics.lastEvaluatedDate}
+                {metrics.lastEvaluatedDate || 'Not evaluated'}
               </p>
             </div>
           </div>
@@ -126,7 +132,7 @@ export default function EvaluationDashboardClient({
               {metrics.totalIndexedSchemes.toLocaleString('en-IN')}
             </p>
             <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
-              {metrics.totalMultilingualDocuments.toLocaleString('en-IN')} multilingual vectors
+              {metrics.totalMultilingualDocuments.toLocaleString('en-IN')} multilingual documents
             </p>
           </div>
 
@@ -149,10 +155,12 @@ export default function EvaluationDashboardClient({
               <BarChart3 className="h-4 w-4 text-[#157A42]" />
             </div>
             <p className="mt-3 font-mono text-3xl font-bold text-[#157A42] tabular-nums">
-              {(metrics.recallAt5 * 100).toFixed(1)}%
+              {hasEvaluationSamples ? `${(metrics.recallAt5 * 100).toFixed(1)}%` : 'Not evaluated'}
             </p>
             <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
-              Recall@10: {(metrics.recallAt10 * 100).toFixed(1)}% · MRR@10: {metrics.mrrAt10.toFixed(3)}
+              {hasEvaluationSamples
+                ? `Recall@10: ${(metrics.recallAt10 * 100).toFixed(1)}% · MRR@10: ${metrics.mrrAt10.toFixed(3)}`
+                : 'No labeled retrieval evaluation data'}
             </p>
           </div>
 
@@ -162,10 +170,12 @@ export default function EvaluationDashboardClient({
               <Clock className="h-4 w-4 text-[#0B1F3B]" />
             </div>
             <p className="mt-3 font-mono text-3xl font-bold text-[#0B1F3B] tabular-nums">
-              {metrics.avgRetrievalLatencyMs.toFixed(1)} ms
+              {hasLatencyData ? `${metrics.avgRetrievalLatencyMs.toFixed(1)} ms` : 'Not measured'}
             </p>
             <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
-              P95 Latency: {metrics.p95RetrievalLatencyMs.toFixed(1)} ms
+              {hasLatencyData
+                ? `P95 Latency: ${metrics.p95RetrievalLatencyMs.toFixed(1)} ms`
+                : 'Search instrumentation is not available yet'}
             </p>
           </div>
         </div>
@@ -178,11 +188,17 @@ export default function EvaluationDashboardClient({
                 Cross-Language Retrieval Statistics
               </h2>
               <p className="mt-1 text-xs text-slate-600">
-                Query-language to document-language retrieval evaluation (1,350 cross-lingual test queries · Mean Cross-Lingual Recall@5:{' '}
-                <span className="font-mono font-semibold text-[#157A42] tabular-nums">
-                  {(metrics.crossLingualAccuracyAvg * 100).toFixed(1)}%
-                </span>
-                )
+                {hasEvaluationSamples ? (
+                  <>
+                    Query-language to document-language retrieval evaluation · Mean Cross-Lingual
+                    Recall@5:{' '}
+                    <span className="font-mono font-semibold text-[#157A42] tabular-nums">
+                      {(metrics.crossLingualAccuracyAvg * 100).toFixed(1)}%
+                    </span>
+                  </>
+                ) : (
+                  'No labeled cross-lingual evaluation queries are available yet.'
+                )}
               </p>
             </div>
 
@@ -235,13 +251,13 @@ export default function EvaluationDashboardClient({
                     </td>
                     <td className="py-3 px-4 text-slate-700">{row.documentLanguage}</td>
                     <td className="py-3 px-4 text-right font-mono font-semibold text-[#157A42] tabular-nums">
-                      {(row.recallAt5 * 100).toFixed(1)}%
+                      {row.sampleCount > 0 ? `${(row.recallAt5 * 100).toFixed(1)}%` : '—'}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-slate-700 tabular-nums">
-                      {row.mrrAt10.toFixed(3)}
+                      {row.sampleCount > 0 ? row.mrrAt10.toFixed(3) : '—'}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-slate-700 tabular-nums">
-                      {row.avgCosineSimilarity.toFixed(2)}
+                      {row.sampleCount > 0 ? row.avgCosineSimilarity.toFixed(2) : '—'}
                     </td>
                     <td className="py-3 pl-4 text-right font-mono text-slate-500 tabular-nums">
                       {row.sampleCount}
@@ -264,7 +280,9 @@ export default function EvaluationDashboardClient({
               </h2>
             </div>
             <p className="mt-1 text-xs text-slate-600">
-              Retrieval consistency across all seven citizen scheme categories.
+              {hasEvaluationSamples
+                ? 'Labeled retrieval evaluation grouped by scheme category.'
+                : 'Scheme counts are available; retrieval scores require a labeled evaluation set.'}
             </p>
 
             <div className="mt-6 space-y-4">
@@ -275,15 +293,19 @@ export default function EvaluationDashboardClient({
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium text-slate-800">{item.category}</span>
                       <span className="font-mono text-slate-600 tabular-nums">
-                        {pct}% · {item.indexedSchemes} schemes · {item.avgLatencyMs.toFixed(1)} ms
+                        {hasEvaluationSamples
+                          ? `${pct}% · ${item.indexedSchemes} schemes · ${item.avgLatencyMs.toFixed(1)} ms`
+                          : `${item.indexedSchemes} schemes · not evaluated`}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-md bg-slate-100">
-                      <div
-                        className="h-full rounded-md bg-[#0B1F3B]"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
+                    {hasEvaluationSamples && (
+                      <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-md bg-slate-100">
+                        <div
+                          className="h-full rounded-md bg-[#0B1F3B]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -300,10 +322,15 @@ export default function EvaluationDashboardClient({
                 </h2>
               </div>
               <p className="mt-1 text-xs text-slate-600">
-                Single-model dense vector pipeline ({metrics.avgRetrievalLatencyMs.toFixed(1)} ms mean end-to-end).
+                {hasLatencyData
+                  ? `Measured retrieval pipeline latency (${metrics.avgRetrievalLatencyMs.toFixed(1)} ms mean end-to-end).`
+                  : 'Latency data will appear after embedding search is configured and instrumented.'}
               </p>
 
               <div className="mt-5 space-y-3.5">
+                {metrics.latencyBreakdown.length === 0 && (
+                  <p className="text-xs text-slate-500">No retrieval latency measurements are available.</p>
+                )}
                 {metrics.latencyBreakdown.map((stage) => {
                   const share = Math.round((stage.durationMs / metrics.avgRetrievalLatencyMs) * 100);
                   return (
