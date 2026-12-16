@@ -1,0 +1,102 @@
+import { LanguageCode } from '../api/types';
+
+export interface LanguageOption {
+  code: LanguageCode;
+  name: string;
+  nativeName: string;
+}
+
+export const SUPPORTED_LANGUAGES: LanguageOption[] = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
+];
+
+export interface LocalizedUiCopy {
+  heroHeadline: string;
+  heroSubheading: string;
+  searchPlaceholder: string;
+  searchButton: string;
+  stateLabel: string;
+  categoryLabel: string;
+  sampleQueriesLabel: string;
+  sampleQueries: { label: string; query: string; category?: string }[];
+}
+
+export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
+  en: {
+    heroHeadline: 'Government Benefits. One Search. Every Language.',
+    heroSubheading:
+      'Describe your needs in plain English, Hindi, or Marathi to discover relevant central and state welfare schemes.',
+    searchPlaceholder:
+      'Describe your situation (e.g., "small farmer needing crop insurance or ₹6,000 yearly support")',
+    searchButton: 'Search Schemes',
+    stateLabel: 'State / UT',
+    categoryLabel: 'Category',
+    sampleQueriesLabel: 'Try a sample query:',
+    sampleQueries: [
+      {
+        label: 'Crop insurance & income support for small farmers',
+        query: 'small farmer needing crop insurance and annual financial assistance',
+      },
+      {
+        label: 'Collateral-free loan for starting a small business',
+        query: 'collateral free loan for micro enterprise and small business startup',
+      },
+      {
+        label: 'Scholarship for college students from low-income families',
+        query: 'post matric scholarship for college student from low income family',
+      },
+    ],
+  },
+  hi: {
+    heroHeadline: 'सरकारी योजनाएं। एक खोज। हर भाषा।',
+    heroSubheading:
+      'अपनी आवश्यकता को सरल हिन्दी, मराठी या अंग्रेज़ी में लिखें और केंद्र व राज्य सरकार की उपयुक्त कल्याणकारी योजनाएं खोजें।',
+    searchPlaceholder:
+      'अपनी आवश्यकता लिखें (जैसे: "छोटे किसान के लिए फसल बीमा और सालाना आर्थिक सहायता")',
+    searchButton: 'योजनाएं खोजें',
+    stateLabel: 'राज्य / केंद्रशासित प्रदेश',
+    categoryLabel: 'श्रेणी',
+    sampleQueriesLabel: 'उदाहरण खोजें:',
+    sampleQueries: [
+      {
+        label: 'छोटे किसानों के लिए फसल बीमा और ₹6,000 सहायता',
+        query: 'छोटे किसान के लिए फसल बीमा और सालाना आर्थिक सहायता योजना',
+      },
+      {
+        label: 'नया व्यवसाय शुरू करने के लिए बिना गारंटी लोन',
+        query: 'छोटा व्यवसाय शुरू करने के लिए बिना गारंटी ऋण और सब्सिडी',
+      },
+      {
+        label: 'महिलाओं और बेटियों की शिक्षा के लिए बचत योजना',
+        query: 'बेटी की पढ़ाई और शादी के लिए सरकारी बचत और महिला सहायता योजना',
+      },
+    ],
+  },
+  mr: {
+    heroHeadline: 'शासकीय योजना. एक शोध. प्रत्येक भाषा.',
+    heroSubheading:
+      'तुमची गरज सोप्या मराठी, हिन्दी किंवा इंग्रजी भाषेत लिहा आणि केंद्र व राज्य शासनाच्या योग्य कल्याणकारी योजना शोधा.',
+    searchPlaceholder:
+      'तुमची गरज लिहा (उदा. "लहान शेतकऱ्यासाठी पीक विमा किंवा वार्षिक आर्थिक मदत")',
+    searchButton: 'योजना शोधा',
+    stateLabel: 'राज्य / केंद्रशासित प्रदेश',
+    categoryLabel: 'श्रेणी',
+    sampleQueriesLabel: 'उदाहरण शोध:',
+    sampleQueries: [
+      {
+        label: 'शेतकऱ्यांसाठी पीक विमा आणि आर्थिक मदत',
+        query: 'लहान शेतकऱ्यांसाठी पीक विमा आणि वार्षिक आर्थिक मदत योजना',
+      },
+      {
+        label: 'महिलांसाठी दरमहा आर्थिक सहाय्य योजना',
+        query: 'महाराष्ट्रातील महिलांसाठी मासिक आर्थिक सहाय्य आणि स्वावलंबन योजना',
+      },
+      {
+        label: 'स्वतःचा उद्योग सुरू करण्यासाठी कर्ज आणि अनुदान',
+        query: 'लहान व्यवसाय सुरू करण्यासाठी विनातारण कर्ज आणि सरकारी अनुदान',
+      },
+    ],
+  },
+};

@@ -1,0 +1,189 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Search } from 'lucide-react';
+import {
+  INDIAN_STATES,
+  SCHEME_CATEGORIES,
+  Scheme,
+  SchemeCategory,
+} from '@/lib/api/types';
+import CategoryIcon from '@/components/schemes/CategoryIcon';
+import SchemeCard from '@/components/schemes/SchemeCard';
+import { cn } from '@/lib/utils';
+
+interface ExploreSchemesClientProps {
+  initialSchemes: Scheme[];
+}
+
+export default function ExploreSchemesClient({ initialSchemes }: ExploreSchemesClientProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const urlCategory = searchParams.get('category') as SchemeCategory | null;
+
+  const [activeCategory, setActiveCategory] = useState<SchemeCategory | 'All'>(
+    urlCategory && SCHEME_CATEGORIES.includes(urlCategory) ? urlCategory : 'All'
+  );
+  const [selectedState, setSelectedState] = useState<string>('All India');
+  const [filterText, setFilterText] = useState('');
+
+  const handleCategoryChange = (cat: SchemeCategory | 'All') => {
+    setActiveCategory(cat);
+    const params = new URLSearchParams();
+    if (cat !== 'All') params.set('category', cat);
+    router.replace(`/explore${params.toString() ? `?${params.toString()}` : ''}`, {
+      scroll: false,
+    });
+  };
+
+  const categoryCounts = useMemo(() => {
+    return SCHEME_CATEGORIES.reduce(
+      (acc, cat) => {
+        acc[cat] = initialSchemes.filter((s) => s.category === cat).length;
+        return acc;
+      },
+      {} as Record<SchemeCategory, number>
+    );
+  }, [initialSchemes]);
+
+  const filteredSchemes = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    return initialSchemes.filter((scheme) => {
+      const catMatch = activeCategory === 'All' || scheme.category === activeCategory;
+      const stateMatch =
+        selectedState === 'All India' ||
+        scheme.applicableState === 'All India' ||
+        scheme.applicableState === selectedState;
+      const textMatch =
+        !q ||
+        scheme.title.toLowerCase().includes(q) ||
+        scheme.shortDescription.toLowerCase().includes(q) ||
+        scheme.department.toLowerCase().includes(q);
+      return catMatch && stateMatch && textMatch;
+    });
+  }, [initialSchemes, activeCategory, selectedState, filterText]);
+
+  return (
+    <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
+      {/* Page Header */}
+      <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-white">
+            Explore Government Schemes by Sector
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-300">
+            Browse verified central and state welfare programmes across seven key citizen domains.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        {/* Sector Tabs */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-5">
+          <button
+            type="button"
+            onClick={() => handleCategoryChange('All')}
+            className={cn(
+              'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
+              activeCategory === 'All'
+                ? 'border-[#0B1F3B] bg-[#0B1F3B] text-white'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+            )}
+          >
+            <span>All Sectors</span>
+            <span className="font-mono tabular-nums opacity-75">{initialSchemes.length}</span>
+          </button>
+
+          {SCHEME_CATEGORIES.map((category) => {
+            const active = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => handleCategoryChange(category)}
+                className={cn(
+                  'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
+                  active
+                    ? 'border-[#0B1F3B] bg-[#0B1F3B] text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                )}
+              >
+                <CategoryIcon category={category} className="h-3.5 w-3.5" />
+                <span>{category}</span>
+                <span className="font-mono tabular-nums opacity-75">
+                  {categoryCounts[category] || 0}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Secondary Filter Bar */}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 max-w-md">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            />
+            <input
+              type="text"
+              value={filterText}
+              onChange={(e) => setFilterText(e.target.value)}
+              placeholder="Filter schemes by title or ministry..."
+              aria-label="Filter schemes by title or ministry"
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B1F3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <label htmlFor="explore-state" className="text-xs font-medium text-slate-600 whitespace-nowrap">
+              Jurisdiction:
+            </label>
+            <select
+              id="explore-state"
+              value={selectedState}
+              onChange={(e) => setSelectedState(e.target.value)}
+              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#0B1F3B] focus:outline-none"
+            >
+              {INDIAN_STATES.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Schemes Grid */}
+        {filteredSchemes.length === 0 ? (
+          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
+            <h2 className="font-display text-lg font-semibold text-[#0B1F3B]">
+              No schemes match your current filter
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Try clearing the keyword filter or switching jurisdiction back to All India.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory('All');
+                setSelectedState('All India');
+                setFilterText('');
+              }}
+              className="mt-4 rounded-lg bg-[#0B1F3B] px-4 py-2 text-sm font-medium text-white hover:bg-[#143360]"
+            >
+              Show All Schemes
+            </button>
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredSchemes.map((scheme) => (
+              <SchemeCard key={scheme.id} scheme={scheme} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

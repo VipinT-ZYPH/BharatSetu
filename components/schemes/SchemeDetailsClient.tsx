@@ -1,0 +1,265 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  CalendarCheck,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Landmark,
+  ListChecks,
+  MapPin,
+} from 'lucide-react';
+import { LanguageCode, Scheme } from '@/lib/api/types';
+import { SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
+import SchemeCard from '@/components/schemes/SchemeCard';
+import { cn } from '@/lib/utils';
+
+interface SchemeDetailsClientProps {
+  scheme: Scheme;
+  relatedSchemes: Scheme[];
+}
+
+export default function SchemeDetailsClient({
+  scheme,
+  relatedSchemes,
+}: SchemeDetailsClientProps) {
+  const [language, setLanguage] = useState<LanguageCode>('en');
+  const localized = scheme.translations[language] || scheme.translations.en;
+
+  return (
+    <div className="bg-slate-50/50 pb-16">
+      {/* Top Institutional Header */}
+      <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/search"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to Scheme Search</span>
+            </Link>
+
+            <div
+              role="group"
+              aria-label="Preview summary language"
+              className="inline-flex items-center gap-1 rounded-lg bg-white/10 p-1"
+            >
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => setLanguage(lang.code)}
+                  className={cn(
+                    'rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0',
+                    language === lang.code
+                      ? 'bg-white text-[#0B1F3B]'
+                      : 'text-slate-200 hover:bg-white/10'
+                  )}
+                >
+                  {lang.nativeName}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Unboxed Metadata Line */}
+          <p className="mt-6 text-xs font-medium text-slate-300">
+            <span>{scheme.category}</span>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <span>{scheme.ministry}</span>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <span>{scheme.applicableState}</span>
+          </p>
+
+          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            {language !== 'en' ? localized.title : scheme.title}
+          </h1>
+
+          {language !== 'en' && (
+            <p className="mt-1.5 text-sm font-medium text-slate-300">{scheme.title}</p>
+          )}
+
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200">
+            {language !== 'en' ? localized.shortDescription : scheme.shortDescription}
+          </p>
+        </div>
+      </section>
+
+      {/* Main Content Grid */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left 8 Columns: Structured Scheme Documentation */}
+          <div className="space-y-8 lg:col-span-8">
+            {/* Scheme Description */}
+            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+                Scheme Overview
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
+                {scheme.fullDescription}
+              </p>
+            </section>
+
+            {/* Key Benefits */}
+            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-5 w-5 text-[#157A42]" />
+                <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+                  Benefits Provided
+                </h2>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-[#157A42]">
+                {scheme.benefitHeadline}
+              </p>
+              <ul className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+                {scheme.benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#157A42] shrink-0" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Eligibility Criteria */}
+            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <ListChecks className="h-5 w-5 text-[#0B1F3B]" />
+                <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+                  Eligibility Criteria
+                </h2>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {scheme.eligibilityCriteria.map((criterion) => (
+                  <li key={criterion} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#0B1F3B] shrink-0" />
+                    <span>{criterion}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Required Documents */}
+            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <FileText className="h-5 w-5 text-[#0B1F3B]" />
+                <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+                  Required Documents
+                </h2>
+              </div>
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {scheme.requiredDocuments.map((doc) => (
+                  <li
+                    key={doc}
+                    className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm text-slate-700"
+                  >
+                    <FileText className="mt-0.5 h-4 w-4 text-slate-500 shrink-0" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Application Procedure */}
+            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+              <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+                Application Procedure
+              </h2>
+              <ol className="mt-5 space-y-4">
+                {scheme.applicationProcedure.map((step, idx) => (
+                  <li key={step} className="flex items-start gap-4">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1F3B] font-mono text-xs font-semibold text-white shrink-0 tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <p className="pt-0.5 text-sm leading-relaxed text-slate-700">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+
+          {/* Right 4 Columns: Official Portal & Institutional Metadata */}
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <h2 className="font-display text-base font-bold text-[#0B1F3B]">
+                Official Portal & Verification
+              </h2>
+
+              <dl className="mt-4 divide-y divide-slate-100 text-sm">
+                <div className="py-3">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <Landmark className="h-3.5 w-3.5" />
+                    <span>Implementing Department</span>
+                  </dt>
+                  <dd className="mt-1 font-medium text-slate-900">{scheme.department}</dd>
+                </div>
+
+                <div className="py-3">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <MapPin className="h-3.5 w-3.5" />
+                    <span>Applicable Jurisdiction</span>
+                  </dt>
+                  <dd className="mt-1 font-medium text-slate-900">
+                    {scheme.applicableState} ({scheme.governmentLevel})
+                  </dd>
+                </div>
+
+                <div className="py-3">
+                  <dt className="text-xs font-medium text-slate-500">Benefit Classification</dt>
+                  <dd className="mt-1 font-medium text-slate-900">{scheme.benefitType}</dd>
+                </div>
+
+                <div className="py-3">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <CalendarCheck className="h-3.5 w-3.5 text-[#157A42]" />
+                    <span>Last Verified Date</span>
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-medium text-[#157A42] tabular-nums">
+                    {scheme.lastVerifiedDate}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 space-y-3 border-t border-slate-100 pt-5">
+                <a
+                  href={scheme.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D96B27] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C25A1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B27]"
+                >
+                  <span>Visit Official Government Website</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+
+                <Link
+                  href="/eligibility"
+                  className="flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-[#0B1F3B] transition-colors hover:bg-slate-50"
+                >
+                  Check Your Eligibility Profile
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        {/* Related Schemes */}
+        {relatedSchemes.length > 0 && (
+          <section className="mt-14 border-t border-slate-200 pt-10">
+            <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
+              Related Schemes in {scheme.category}
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {relatedSchemes.map((rel) => (
+                <SchemeCard key={rel.id} scheme={rel} language={language} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

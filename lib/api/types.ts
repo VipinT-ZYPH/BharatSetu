@@ -1,0 +1,190 @@
+export type LanguageCode = 'en' | 'hi' | 'mr';
+
+export type SchemeCategory =
+  | 'Agriculture'
+  | 'Education'
+  | 'Women and Child Welfare'
+  | 'Business and Entrepreneurship'
+  | 'Employment'
+  | 'Housing'
+  | 'Social Welfare';
+
+export const SCHEME_CATEGORIES: SchemeCategory[] = [
+  'Agriculture',
+  'Education',
+  'Women and Child Welfare',
+  'Business and Entrepreneurship',
+  'Employment',
+  'Housing',
+  'Social Welfare',
+];
+
+export const INDIAN_STATES: string[] = [
+  'All India',
+  'Andhra Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Delhi',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Tamil Nadu',
+  'Telangana',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+];
+
+export interface LocalizedSchemeText {
+  title: string;
+  shortDescription: string;
+  keywords: string[];
+}
+
+export interface SchemeEligibilityRules {
+  minAge?: number;
+  maxAge?: number;
+  maxAnnualIncomeInr?: number;
+  occupations?: string[];
+  genders?: ('All' | 'Female' | 'Male' | 'Other')[];
+  residence?: ('All' | 'Rural' | 'Urban')[];
+  socialCategories?: ('All' | 'General' | 'OBC' | 'SC' | 'ST' | 'EWS')[];
+  requiresLandholding?: boolean;
+  requiresBusinessIntent?: boolean;
+  requiresStudentStatus?: boolean;
+}
+
+export interface Scheme {
+  id: string;
+  slug: string;
+  title: string;
+  department: string;
+  ministry: string;
+  category: SchemeCategory;
+  applicableState: string;
+  governmentLevel: 'Central' | 'State' | 'Centrally Sponsored';
+  benefitType: 'Direct Cash Transfer' | 'Subsidy & Credit' | 'Insurance & Health' | 'Scholarship & Grant' | 'Housing & Infrastructure' | 'Skill & Employment';
+  benefitHeadline: string;
+  shortDescription: string;
+  fullDescription: string;
+  eligibilityCriteria: string[];
+  benefits: string[];
+  requiredDocuments: string[];
+  applicationProcedure: string[];
+  officialUrl: string;
+  lastVerifiedDate: string;
+  featured?: boolean;
+  translations: Record<LanguageCode, LocalizedSchemeText>;
+  eligibilityRules: SchemeEligibilityRules;
+}
+
+export interface SearchRequest {
+  query: string;
+  language: LanguageCode;
+  state?: string;
+  category?: SchemeCategory | 'All';
+  sortBy?: 'relevance' | 'verified' | 'alphabetical';
+  limit?: number;
+}
+
+export interface SearchResultItem {
+  scheme: Scheme;
+  relevanceScore: number; // 0.00 to 1.00 cosine similarity from BharatGen Param 2 Embedding
+  matchedLanguage: LanguageCode;
+  retrievalModel: string;
+}
+
+export interface SearchResponse {
+  query: string;
+  language: LanguageCode;
+  totalResults: number;
+  latencyMs: number;
+  modelName: string;
+  source: 'fastapi' | 'preview-index';
+  results: SearchResultItem[];
+}
+
+export interface EligibilityProfile {
+  age: number;
+  state: string;
+  gender: 'Female' | 'Male' | 'Other';
+  occupation:
+    | 'Farmer'
+    | 'Student'
+    | 'Salaried'
+    | 'Self-Employed / Entrepreneur'
+    | 'Unemployed / Job Seeker'
+    | 'Daily Wage / Informal Worker'
+    | 'Homemaker'
+    | 'Senior Citizen';
+  annualIncomeInr: number;
+  residence: 'Rural' | 'Urban';
+  socialCategory: 'General' | 'OBC' | 'SC' | 'ST' | 'EWS';
+  ownsAgriculturalLand: boolean;
+  needsBusinessLoan: boolean;
+  needsHousingSupport: boolean;
+}
+
+export interface EligibilityMatch {
+  scheme: Scheme;
+  matchScore: number; // 0 to 100
+  matchedCriteria: string[];
+  advisoryNotes: string[];
+}
+
+export interface EligibilityResponse {
+  totalMatches: number;
+  source: 'fastapi' | 'preview-index';
+  matches: EligibilityMatch[];
+}
+
+export interface CrossLingualPairMetric {
+  queryLanguage: string;
+  queryCode: LanguageCode;
+  documentLanguage: string;
+  documentCode: LanguageCode;
+  recallAt5: number;
+  mrrAt10: number;
+  avgCosineSimilarity: number;
+  sampleCount: number;
+}
+
+export interface CategoryEvaluationMetric {
+  category: SchemeCategory;
+  indexedSchemes: number;
+  recallAt5: number;
+  avgLatencyMs: number;
+}
+
+export interface EvaluationMetrics {
+  modelName: string;
+  embeddingDimensions: number;
+  indexEngine: string;
+  totalIndexedSchemes: number;
+  totalMultilingualDocuments: number;
+  supportedLanguages: { code: LanguageCode; label: string; nativeLabel: string; indexedDocs: number }[];
+  recallAt1: number;
+  recallAt5: number;
+  recallAt10: number;
+  mrrAt10: number;
+  ndcgAt5: number;
+  avgRetrievalLatencyMs: number;
+  p95RetrievalLatencyMs: number;
+  crossLingualAccuracyAvg: number;
+  lastEvaluatedDate: string;
+  crossLingualMatrix: CrossLingualPairMetric[];
+  categoryMetrics: CategoryEvaluationMetric[];
+  latencyBreakdown: {
+    stage: string;
+    durationMs: number;
+  }[];
+}

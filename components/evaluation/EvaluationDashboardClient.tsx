@@ -1,0 +1,298 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  BarChart3,
+  Clock,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  Server,
+} from 'lucide-react';
+import { EvaluationMetrics, LanguageCode } from '@/lib/api/types';
+import { cn } from '@/lib/utils';
+
+interface EvaluationDashboardClientProps {
+  metrics: EvaluationMetrics;
+}
+
+export default function EvaluationDashboardClient({
+  metrics,
+}: EvaluationDashboardClientProps) {
+  const [selectedQueryLang, setSelectedQueryLang] = useState<'all' | LanguageCode>('all');
+
+  const filteredMatrix =
+    selectedQueryLang === 'all'
+      ? metrics.crossLingualMatrix
+      : metrics.crossLingualMatrix.filter((row) => row.queryCode === selectedQueryLang);
+
+  return (
+    <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
+      {/* Header */}
+      <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-medium text-slate-300">
+                Retrieval & Cross-Lingual Benchmark Suite
+              </p>
+              <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white">
+                Evaluation Dashboard
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm text-slate-300">
+                Dense multilingual retrieval performance for {metrics.modelName} ({metrics.embeddingDimensions}-dim) across English, Hindi, and Marathi welfare documents.
+              </p>
+            </div>
+            <div className="text-left sm:text-right text-xs text-slate-300">
+              <p>Last Evaluated</p>
+              <p className="font-mono text-sm font-semibold text-white tabular-nums">
+                {metrics.lastEvaluatedDate}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 space-y-8">
+        {/* Top 4 KPI Strip */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <div className="flex items-center justify-between text-slate-500">
+              <span className="text-xs font-medium">Total Indexed Schemes</span>
+              <Database className="h-4 w-4 text-[#0B1F3B]" />
+            </div>
+            <p className="mt-3 font-mono text-3xl font-bold text-[#0B1F3B] tabular-nums">
+              {metrics.totalIndexedSchemes.toLocaleString('en-IN')}
+            </p>
+            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+              {metrics.totalMultilingualDocuments.toLocaleString('en-IN')} multilingual vectors
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <div className="flex items-center justify-between text-slate-500">
+              <span className="text-xs font-medium">Supported Languages</span>
+              <Globe className="h-4 w-4 text-[#D96B27]" />
+            </div>
+            <p className="mt-3 font-mono text-3xl font-bold text-[#0B1F3B] tabular-nums">
+              {metrics.supportedLanguages.length}
+            </p>
+            <p className="mt-1.5 text-xs text-slate-600">
+              English · हिन्दी · मराठी
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <div className="flex items-center justify-between text-slate-500">
+              <span className="text-xs font-medium">Recall@5 (Overall)</span>
+              <BarChart3 className="h-4 w-4 text-[#157A42]" />
+            </div>
+            <p className="mt-3 font-mono text-3xl font-bold text-[#157A42] tabular-nums">
+              {(metrics.recallAt5 * 100).toFixed(1)}%
+            </p>
+            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+              Recall@10: {(metrics.recallAt10 * 100).toFixed(1)}% · MRR@10: {metrics.mrrAt10.toFixed(3)}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <div className="flex items-center justify-between text-slate-500">
+              <span className="text-xs font-medium">Average Retrieval Latency</span>
+              <Clock className="h-4 w-4 text-[#0B1F3B]" />
+            </div>
+            <p className="mt-3 font-mono text-3xl font-bold text-[#0B1F3B] tabular-nums">
+              {metrics.avgRetrievalLatencyMs.toFixed(1)} ms
+            </p>
+            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+              P95 Latency: {metrics.p95RetrievalLatencyMs.toFixed(1)} ms
+            </p>
+          </div>
+        </div>
+
+        {/* Cross-Language Retrieval Statistics Matrix */}
+        <section className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#0B1F3B]">
+                Cross-Language Retrieval Statistics
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Query-language to document-language retrieval evaluation (1,350 cross-lingual test queries · Mean Cross-Lingual Recall@5:{' '}
+                <span className="font-mono font-semibold text-[#157A42] tabular-nums">
+                  {(metrics.crossLingualAccuracyAvg * 100).toFixed(1)}%
+                </span>
+                )
+              </p>
+            </div>
+
+            <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+              {(
+                [
+                  { code: 'all', label: 'All Pairs' },
+                  { code: 'en', label: 'English Query' },
+                  { code: 'hi', label: 'Hindi Query' },
+                  { code: 'mr', label: 'Marathi Query' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.code}
+                  type="button"
+                  onClick={() => setSelectedQueryLang(tab.code)}
+                  className={cn(
+                    'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0',
+                    selectedQueryLang === tab.code
+                      ? 'bg-[#0B1F3B] text-white'
+                      : 'text-slate-600 hover:text-[#0B1F3B]'
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                  <th className="py-3 pr-4">Query Language</th>
+                  <th className="py-3 px-4">Target Document Language</th>
+                  <th className="py-3 px-4 text-right">Recall@5</th>
+                  <th className="py-3 px-4 text-right">MRR@10</th>
+                  <th className="py-3 px-4 text-right">Mean Cosine Sim</th>
+                  <th className="py-3 pl-4 text-right">Eval Queries</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filteredMatrix.map((row) => (
+                  <tr
+                    key={`${row.queryCode}-${row.documentCode}`}
+                    className="hover:bg-slate-50/70 transition-colors"
+                  >
+                    <td className="py-3 pr-4 font-medium text-[#0B1F3B]">
+                      {row.queryLanguage}
+                    </td>
+                    <td className="py-3 px-4 text-slate-700">{row.documentLanguage}</td>
+                    <td className="py-3 px-4 text-right font-mono font-semibold text-[#157A42] tabular-nums">
+                      {(row.recallAt5 * 100).toFixed(1)}%
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono text-slate-700 tabular-nums">
+                      {row.mrrAt10.toFixed(3)}
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono text-slate-700 tabular-nums">
+                      {row.avgCosineSimilarity.toFixed(2)}
+                    </td>
+                    <td className="py-3 pl-4 text-right font-mono text-slate-500 tabular-nums">
+                      {row.sampleCount}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Bottom 2-Column Split: Category Recall@5 + Latency & FastAPI Readiness */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Category Recall@5 Bar Chart */}
+          <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-7">
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-[#0B1F3B]" />
+              <h2 className="font-display text-lg font-bold text-[#0B1F3B]">
+                Recall@5 by Welfare Category
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-slate-600">
+              Retrieval consistency across all seven citizen scheme categories.
+            </p>
+
+            <div className="mt-6 space-y-4">
+              {metrics.categoryMetrics.map((item) => {
+                const pct = Number((item.recallAt5 * 100).toFixed(1));
+                return (
+                  <div key={item.category}>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-slate-800">{item.category}</span>
+                      <span className="font-mono text-slate-600 tabular-nums">
+                        {pct}% · {item.indexedSchemes} schemes · {item.avgLatencyMs.toFixed(1)} ms
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-md bg-slate-100">
+                      <div
+                        className="h-full rounded-md bg-[#0B1F3B]"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Latency Breakdown & Backend Contract */}
+          <div className="space-y-6 lg:col-span-5">
+            <section className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-2">
+                <Cpu className="h-4 w-4 text-[#D96B27]" />
+                <h2 className="font-display text-lg font-bold text-[#0B1F3B]">
+                  Retrieval Pipeline Latency
+                </h2>
+              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                Single-model dense vector pipeline ({metrics.avgRetrievalLatencyMs.toFixed(1)} ms mean end-to-end).
+              </p>
+
+              <div className="mt-5 space-y-3.5">
+                {metrics.latencyBreakdown.map((stage) => {
+                  const share = Math.round((stage.durationMs / metrics.avgRetrievalLatencyMs) * 100);
+                  return (
+                    <div key={stage.stage} className="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-slate-700">{stage.stage}</span>
+                        <span className="font-mono font-semibold text-[#0B1F3B] tabular-nums">
+                          {stage.durationMs.toFixed(1)} ms ({share}%)
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-2">
+                <Server className="h-4 w-4 text-[#157A42]" />
+                <h2 className="font-display text-base font-bold text-[#0B1F3B]">
+                  FastAPI Backend Integration Contract
+                </h2>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Frontend search, scheme retrieval, eligibility scoring, and evaluation metrics route through the typed FastAPI client when{' '}
+                <code className="font-mono text-[#0B1F3B]">NEXT_PUBLIC_API_BASE_URL</code> is configured.
+              </p>
+              <dl className="mt-4 space-y-2 text-xs font-mono text-slate-700">
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
+                  <dt className="text-slate-500">Embedding Model</dt>
+                  <dd className="font-semibold text-[#0B1F3B]">{metrics.modelName}</dd>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
+                  <dt className="text-slate-500">Vector Index</dt>
+                  <dd>{metrics.indexEngine}</dd>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-slate-100 pb-1.5">
+                  <dt className="text-slate-500">Search Endpoint</dt>
+                  <dd>POST /api/v1/search</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">Metrics Endpoint</dt>
+                  <dd>GET /api/v1/evaluation/metrics</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
