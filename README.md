@@ -1,6 +1,7 @@
 # BharatSetu 🇮🇳
 ### Multilingual AI-Powered Government Scheme Discovery Platform
 
+LIVE DEMO - https://bharat-setu-xi.vercel.app/
 BharatSetu is a multilingual government welfare scheme discovery platform that helps Indian citizens find relevant government schemes using natural-language search in their preferred language.
 
 Powered by **BharatGen Param 2 Embedding**, BharatSetu uses semantic search to understand the meaning behind a user's query rather than relying only on exact keyword matches.
