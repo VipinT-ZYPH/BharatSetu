@@ -8,6 +8,7 @@ LanguageCode = Literal["en", "hi", "mr"]
 SchemeCategory = Literal[
     "Agriculture",
     "Education",
+    "Healthcare",
     "Women and Child Welfare",
     "Business and Entrepreneurship",
     "Employment",
@@ -30,9 +31,18 @@ class ApiModel(BaseModel):
 
 
 class LocalizedSchemeText(ApiModel):
-    title: str
-    short_description: str
-    keywords: list[str]
+    title: str | None = None
+    short_description: str | None = None
+    benefit_headline: str | None = None
+    full_description: str | None = None
+    eligibility_criteria: list[str] | None = None
+    benefits: list[str] | None = None
+    required_documents: list[str] | None = None
+    application_procedure: list[str] | None = None
+    keywords: list[str] = Field(default_factory=list)
+    verification_status: Literal["verified", "unverified", "missing"] = "unverified"
+    source_url: str | None = None
+    last_verified_date: date | None = None
 
 
 class EligibilityRules(ApiModel):
@@ -64,6 +74,8 @@ class SchemeResponse(ApiModel):
         "Scholarship & Grant",
         "Housing & Infrastructure",
         "Skill & Employment",
+        "Financial Inclusion",
+        "Agricultural Services",
     ]
     benefit_headline: str
     short_description: str
@@ -196,13 +208,25 @@ class LatencyStage(ApiModel):
     duration_ms: float
 
 
+class LanguageCoverage(ApiModel):
+    code: LanguageCode
+    label: str
+    native_label: str
+    indexed_docs: int
+    embedded_docs: int
+    schemes_with_content: int
+    complete_schemes: int
+    verified_schemes: int
+
+
 class EvaluationResponse(ApiModel):
     model_name: str
     embedding_dimensions: int
     index_engine: str
     total_indexed_schemes: int
     total_multilingual_documents: int
-    supported_languages: list[dict[str, str | int]]
+    total_embedded_documents: int
+    supported_languages: list["LanguageCoverage"]
     recall_at1: float
     recall_at5: float
     recall_at10: float

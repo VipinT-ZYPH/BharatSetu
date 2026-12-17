@@ -21,8 +21,20 @@ export default function SchemeCard({
   matchedCriteria,
   className,
 }: SchemeCardProps) {
-  const localized = scheme.translations[language] || scheme.translations.en;
-  const showLocalizedTitle = language !== 'en' && localized?.title && localized.title !== scheme.title;
+  const localized = scheme.translations?.[language] || scheme.translations?.en;
+  const displayTitle =
+    language !== 'en' && localized?.title ? localized.title : scheme.title;
+  const displayDescription =
+    language !== 'en' && localized?.shortDescription
+      ? localized.shortDescription
+      : scheme.shortDescription;
+  const displayBenefit =
+    language !== 'en' && localized?.benefitHeadline
+      ? localized.benefitHeadline
+      : scheme.benefitHeadline;
+  const showEnglishTitle = language !== 'en' && displayTitle !== scheme.title;
+  const showTranslationNotice =
+    language !== 'en' && localized?.verificationStatus !== 'verified';
 
   return (
     <article
@@ -57,18 +69,18 @@ export default function SchemeCard({
 
         {/* Title */}
         <h3
-          lang={showLocalizedTitle ? language : 'en'}
+          lang={showEnglishTitle ? language : 'en'}
           className="mt-3 font-display text-lg font-semibold leading-snug text-[#0B1F3B]"
         >
           <Link
             href={`/schemes/${scheme.slug}`}
             className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3B]"
           >
-            {showLocalizedTitle ? localized.title : scheme.title}
+            {displayTitle}
           </Link>
         </h3>
 
-        {showLocalizedTitle && (
+        {showEnglishTitle && (
           <p lang="en" className="mt-1 text-xs font-medium text-slate-500">
             {scheme.title}
           </p>
@@ -80,11 +92,17 @@ export default function SchemeCard({
 
         {/* Description */}
         <p
-          lang={language}
+          lang={language !== 'en' && localized?.shortDescription ? language : 'en'}
           className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3"
         >
-          {language !== 'en' ? localized.shortDescription : scheme.shortDescription}
+          {displayDescription}
         </p>
+
+        {showTranslationNotice && (
+          <p className="mt-2 text-xs text-amber-700">
+            Translation not verified; some details may appear in English.
+          </p>
+        )}
 
         {/* Matched criteria if rendered from Eligibility Checker */}
         {matchedCriteria && matchedCriteria.length > 0 && (
@@ -101,8 +119,8 @@ export default function SchemeCard({
 
       {/* Footer / Benefit & Action */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
-        <p className="text-xs font-medium text-slate-700 max-w-[260px] truncate" title={scheme.benefitHeadline}>
-          {scheme.benefitHeadline}
+        <p className="text-xs font-medium text-slate-700 max-w-[260px] truncate" title={displayBenefit}>
+          {displayBenefit}
         </p>
 
         <div className="flex items-center gap-4 shrink-0">

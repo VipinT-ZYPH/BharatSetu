@@ -70,21 +70,21 @@ function computeMockRelevanceScore(scheme: Scheme, query: string, language: Lang
     scheme.benefitHeadline,
     scheme.translations.en.title,
     scheme.translations.en.shortDescription,
-    ...scheme.translations.en.keywords,
+    ...(scheme.translations.en.keywords || []),
     scheme.translations.hi.title,
     scheme.translations.hi.shortDescription,
-    ...scheme.translations.hi.keywords,
+    ...(scheme.translations.hi.keywords || []),
     scheme.translations.mr.title,
     scheme.translations.mr.shortDescription,
-    ...scheme.translations.mr.keywords,
+    ...(scheme.translations.mr.keywords || []),
   ]
     .join(' ')
     .toLowerCase();
 
   const localizedTargetText = [
-    langText.title,
-    langText.shortDescription,
-    ...langText.keywords,
+    langText.title || '',
+    langText.shortDescription || '',
+    ...(langText.keywords || []),
   ]
     .join(' ')
     .toLowerCase();
@@ -94,7 +94,7 @@ function computeMockRelevanceScore(scheme: Scheme, query: string, language: Lang
   let titleHits = 0;
 
   for (const token of queryTokens) {
-    if (langText.title.toLowerCase().includes(token) || scheme.title.toLowerCase().includes(token)) {
+    if ((langText.title || '').toLowerCase().includes(token) || scheme.title.toLowerCase().includes(token)) {
       titleHits += 1;
     }
     if (localizedTargetText.includes(token) || allSearchableText.includes(token)) {
@@ -270,7 +270,7 @@ export function runMockSimilarSchemes(idOrSlug: string, limit = 3): SimilarSchem
   }
 
   const targetKeywords = new Set([
-    ...target.translations.en.keywords,
+    ...(target.translations.en.keywords || []),
     target.category.toLowerCase(),
     target.benefitType.toLowerCase(),
   ]);
@@ -281,7 +281,9 @@ export function runMockSimilarSchemes(idOrSlug: string, limit = 3): SimilarSchem
       if (candidate.benefitType === target.benefitType) score += 0.08;
       if (candidate.applicableState === target.applicableState) score += 0.05;
 
-      const overlap = candidate.translations.en.keywords.filter((kw) => targetKeywords.has(kw)).length;
+      const overlap = (candidate.translations.en.keywords || []).filter((kw) =>
+        targetKeywords.has(kw)
+      ).length;
       score += Math.min(0.12, overlap * 0.03);
 
       return {

@@ -2,16 +2,16 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import MultilingualDocument, Scheme
-from app.schemas import (
-    SchemeResponse,
-    SimilarSchemeItem,
-    SimilarSchemesResponse,
-)
+from app.schemas import LanguageCode, SimilarSchemeItem, SimilarSchemesResponse
 from app.services.embedding_provider import EmbeddingIndexUnavailable
+from app.services.scheme_serialization import scheme_response_for_language
 
 
 async def find_similar_schemes(
-    session: AsyncSession, target: Scheme, limit: int
+    session: AsyncSession,
+    target: Scheme,
+    limit: int,
+    language: LanguageCode = "en",
 ) -> SimilarSchemesResponse:
     target_document = await session.scalar(
         select(MultilingualDocument)
@@ -69,7 +69,7 @@ async def find_similar_schemes(
         similarity = max(0.0, min(1.0, 1 - float(row_distance)))
         ranked.append(
             SimilarSchemeItem(
-                scheme=SchemeResponse.model_validate(candidate),
+                scheme=scheme_response_for_language(candidate, language),
                 similarity_score=similarity,
             )
         )

@@ -3,6 +3,7 @@ export type LanguageCode = 'en' | 'hi' | 'mr';
 export type SchemeCategory =
   | 'Agriculture'
   | 'Education'
+  | 'Healthcare'
   | 'Women and Child Welfare'
   | 'Business and Entrepreneurship'
   | 'Employment'
@@ -12,6 +13,7 @@ export type SchemeCategory =
 export const SCHEME_CATEGORIES: SchemeCategory[] = [
   'Agriculture',
   'Education',
+  'Healthcare',
   'Women and Child Welfare',
   'Business and Entrepreneurship',
   'Employment',
@@ -45,9 +47,18 @@ export const INDIAN_STATES: string[] = [
 ];
 
 export interface LocalizedSchemeText {
-  title: string;
-  shortDescription: string;
-  keywords: string[];
+  title?: string | null;
+  shortDescription?: string | null;
+  benefitHeadline?: string | null;
+  fullDescription?: string | null;
+  eligibilityCriteria?: string[] | null;
+  benefits?: string[] | null;
+  requiredDocuments?: string[] | null;
+  applicationProcedure?: string[] | null;
+  keywords?: string[];
+  verificationStatus?: 'verified' | 'unverified' | 'missing';
+  sourceUrl?: string | null;
+  lastVerifiedDate?: string | null;
 }
 
 export interface SchemeEligibilityRules {
@@ -78,7 +89,9 @@ export interface Scheme {
     | 'Insurance & Health'
     | 'Scholarship & Grant'
     | 'Housing & Infrastructure'
-    | 'Skill & Employment';
+    | 'Skill & Employment'
+    | 'Financial Inclusion'
+    | 'Agricultural Services';
   benefitHeadline: string;
   shortDescription: string;
   fullDescription: string;
@@ -130,6 +143,7 @@ export interface SearchApiResponse {
 export interface SchemesFilterParams {
   category?: SchemeCategory | 'All';
   state?: string;
+  language?: LanguageCode;
   featuredOnly?: boolean;
   search?: string;
   page?: number;
@@ -225,7 +239,17 @@ export interface EvaluationApiResponse {
   indexEngine: string;
   totalIndexedSchemes: number;
   totalMultilingualDocuments: number;
-  supportedLanguages: { code: LanguageCode; label: string; nativeLabel: string; indexedDocs: number }[];
+  totalEmbeddedDocuments: number;
+  supportedLanguages: {
+    code: LanguageCode;
+    label: string;
+    nativeLabel: string;
+    indexedDocs: number;
+    embeddedDocs: number;
+    schemesWithContent: number;
+    completeSchemes: number;
+    verifiedSchemes: number;
+  }[];
   recallAt1: number;
   recallAt5: number;
   recallAt10: number;

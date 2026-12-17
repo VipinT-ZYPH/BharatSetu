@@ -132,7 +132,8 @@ export default function EvaluationDashboardClient({
               {metrics.totalIndexedSchemes.toLocaleString('en-IN')}
             </p>
             <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
-              {metrics.totalMultilingualDocuments.toLocaleString('en-IN')} multilingual documents
+              {metrics.totalEmbeddedDocuments.toLocaleString('en-IN')} embedded ·{' '}
+              {metrics.totalMultilingualDocuments.toLocaleString('en-IN')} language documents
             </p>
           </div>
 

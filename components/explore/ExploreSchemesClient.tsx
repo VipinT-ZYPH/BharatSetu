@@ -7,10 +7,12 @@ import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
 import { normalizeApiError } from '@/lib/api/errors';
 import {
   INDIAN_STATES,
+  LanguageCode,
   SCHEME_CATEGORIES,
   Scheme,
   SchemeCategory,
 } from '@/lib/api/types';
+import { SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
@@ -28,10 +30,14 @@ export default function ExploreSchemesClient({
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get('category') as SchemeCategory | null;
+  const urlLanguage = searchParams.get('lang') as LanguageCode | null;
 
   const [schemes, setSchemes] = useState<Scheme[]>(initialSchemes);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
+  const [language, setLanguage] = useState<LanguageCode>(
+    urlLanguage && ['en', 'hi', 'mr'].includes(urlLanguage) ? urlLanguage : 'en'
+  );
 
   const [activeCategory, setActiveCategory] = useState<SchemeCategory | 'All'>(
     urlCategory && SCHEME_CATEGORIES.includes(urlCategory) ? urlCategory : 'All'
@@ -56,6 +62,17 @@ export default function ExploreSchemesClient({
     setActiveCategory(cat);
     const params = new URLSearchParams();
     if (cat !== 'All') params.set('category', cat);
+    if (language !== 'en') params.set('lang', language);
+    router.replace(`/explore${params.toString() ? `?${params.toString()}` : ''}`, {
+      scroll: false,
+    });
+  };
+
+  const handleLanguageChange = (nextLanguage: LanguageCode) => {
+    setLanguage(nextLanguage);
+    const params = new URLSearchParams();
+    if (activeCategory !== 'All') params.set('category', activeCategory);
+    if (nextLanguage !== 'en') params.set('lang', nextLanguage);
     router.replace(`/explore${params.toString() ? `?${params.toString()}` : ''}`, {
       scroll: false,
     });
@@ -79,14 +96,15 @@ export default function ExploreSchemesClient({
         selectedState === 'All India' ||
         scheme.applicableState === 'All India' ||
         scheme.applicableState === selectedState;
+      const localized = scheme.translations?.[language];
       const textMatch =
         !q ||
-        scheme.title.toLowerCase().includes(q) ||
-        scheme.shortDescription.toLowerCase().includes(q) ||
+        (localized?.title || scheme.title).toLowerCase().includes(q) ||
+        (localized?.shortDescription || scheme.shortDescription).toLowerCase().includes(q) ||
         scheme.department.toLowerCase().includes(q);
       return catMatch && stateMatch && textMatch;
     });
-  }, [schemes, activeCategory, selectedState, filterText]);
+  }, [schemes, activeCategory, selectedState, filterText, language]);
 
   return (
     <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
@@ -145,6 +163,29 @@ export default function ExploreSchemesClient({
 
         {/* Secondary Filter Bar */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="group"
+            aria-label="Select scheme language"
+            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-1"
+          >
+            {SUPPORTED_LANGUAGES.map((option) => (
+              <button
+                key={option.code}
+                type="button"
+                onClick={() => handleLanguageChange(option.code)}
+                aria-pressed={language === option.code}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                  language === option.code
+                    ? 'bg-[#0B1F3B] text-white'
+                    : 'text-slate-700 hover:bg-white'
+                )}
+              >
+                {option.nativeName}
+              </button>
+            ))}
+          </div>
+
           <div className="relative flex-1 max-w-md">
             <Search
               aria-hidden="true"
@@ -223,7 +264,7 @@ export default function ExploreSchemesClient({
         {!isLoading && !errorMsg && filteredSchemes.length > 0 && (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredSchemes.map((scheme) => (
-              <SchemeCard key={scheme.id} scheme={scheme} />
+              <SchemeCard key={scheme.id} scheme={scheme} language={language} />
             ))}
           </div>
         )}

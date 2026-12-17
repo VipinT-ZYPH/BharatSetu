@@ -1472,5 +1472,1365 @@
         "Homemaker"
       ]
     }
+  },
+  {
+    "id": "pm-vishwakarma",
+    "slug": "pm-vishwakarma-scheme",
+    "title": "PM Vishwakarma Scheme",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "category": "Business and Entrepreneurship",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Skill & Employment",
+    "benefitHeadline": "₹15,000 toolkit incentive, free training and collateral-free loans up to ₹3 lakh",
+    "shortDescription": "Comprehensive support for traditional artisans and craftspeople through skill training, modern toolkits, affordable loans and market access.",
+    "fullDescription": "PM Vishwakarma is a Central Sector Scheme supporting traditional artisans and craftspeople working with their hands and tools across 18 notified trades. Beneficiaries receive formal recognition through a certificate and ID card, skill training with a daily stipend, toolkit incentives, collateral-free enterprise loans at a concessional interest rate and marketing support.",
+    "eligibilityCriteria": [
+      "Applicant must be a traditional artisan or craftsperson working with hands and tools in one of the 18 notified trades.",
+      "Applicant must be at least 18 years old on the date of registration.",
+      "Applicant must be self-employed in the unorganised sector.",
+      "Only one member per family is eligible.",
+      "Government employees and their family members are excluded.",
+      "Certain existing government-supported business loans may affect eligibility."
+    ],
+    "benefits": [
+      "Toolkit incentive of up to ₹15,000 through an e-voucher.",
+      "Basic training of 5–7 days and advanced training of 15 days or more.",
+      "Training stipend of ₹500 per day.",
+      "First collateral-free loan tranche of ₹1 lakh and second tranche of ₹2 lakh.",
+      "Concessional loan interest rate of 5%.",
+      "Digital transaction incentives and marketing support."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Aadhaar-linked mobile number",
+      "Bank account details",
+      "Ration Card or family details",
+      "Details of traditional trade or occupation"
+    ],
+    "applicationProcedure": [
+      "Visit the nearest Common Service Centre (CSC).",
+      "Complete Aadhaar biometric authentication.",
+      "Provide personal, family, bank and occupation details.",
+      "Select the applicable traditional trade from the notified list.",
+      "Complete Gram Panchayat or Urban Local Body and subsequent verification.",
+      "After approval, obtain the PM Vishwakarma certificate and enrol for training and other benefits."
+    ],
+    "officialUrl": "https://pmvishwakarma.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": true,
+    "translations": {
+      "en": {
+        "title": "PM Vishwakarma Scheme",
+        "shortDescription": "Government support for traditional artisans through free training, toolkits and loans up to ₹3 lakh.",
+        "keywords": [
+          "artisan",
+          "craftsman",
+          "vishwakarma",
+          "toolkit",
+          "traditional work",
+          "loan",
+          "carpenter",
+          "blacksmith",
+          "tailor",
+          "potter"
+        ]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री विश्वकर्मा योजना",
+        "shortDescription": "पारंपरिक कारीगरों को मुफ्त प्रशिक्षण, औजार खरीदने के लिए सहायता और ₹3 लाख तक का रियायती ऋण।",
+        "keywords": [
+          "कारीगर",
+          "विश्वकर्मा",
+          "बढ़ई",
+          "लोहार",
+          "दर्जी",
+          "कुम्हार",
+          "औजार",
+          "प्रशिक्षण",
+          "व्यवसाय ऋण"
+        ]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री विश्वकर्मा योजना",
+        "shortDescription": "पारंपरिक कारागिरांना मोफत प्रशिक्षण, साधनसामग्रीसाठी आर्थिक मदत आणि ₹३ लाखांपर्यंत सवलतीचे कर्ज.",
+        "keywords": [
+          "कारागीर",
+          "विश्वकर्मा",
+          "सुतार",
+          "लोहार",
+          "शिंपी",
+          "कुंभार",
+          "अवजारे",
+          "प्रशिक्षण",
+          "व्यवसाय कर्ज"
+        ]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "occupations": [
+        "Self-Employed / Entrepreneur",
+        "Artisan / Craftsperson"
+      ],
+      "genders": [
+        "All"
+      ],
+      "residence": [
+        "All"
+      ],
+      "requiresBusinessIntent": true
+    }
+  },
+  {
+    "id": "pm-svanidhi",
+    "slug": "pm-street-vendors-atmanirbhar-nidhi",
+    "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "department": "Ministry of Housing and Urban Affairs",
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "category": "Business and Entrepreneurship",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Subsidy & Credit",
+    "benefitHeadline": "Collateral-free working capital loans up to ₹50,000 with 7% interest subsidy",
+    "shortDescription": "Financial assistance for street vendors through successive working capital loans, interest subsidies and digital transaction incentives.",
+    "fullDescription": "PM SVANidhi is a Central Sector Scheme designed to support street vendors by providing affordable collateral-free working capital loans. The restructured scheme provides successive loan facilities of up to ₹15,000, ₹25,000 and ₹50,000, subject to repayment and eligibility conditions. It also encourages digital transactions through cashback incentives and provides access to formal financial services.",
+    "eligibilityCriteria": [
+      "Applicant must be a street vendor engaged in vending activities in eligible urban or peri-urban areas.",
+      "Applicant should possess a Certificate of Vending, identity card or eligible Letter of Recommendation, as applicable.",
+      "Applicant must complete the required identity and verification process.",
+      "Subsequent loan tranches depend on satisfactory repayment of earlier loans."
+    ],
+    "benefits": [
+      "First working capital loan of up to ₹15,000.",
+      "Second working capital loan of up to ₹25,000 after satisfactory repayment of the first loan.",
+      "Third working capital loan of up to ₹50,000 after satisfactory repayment of the second loan.",
+      "7% annual interest subsidy on eligible loans.",
+      "Cashback incentives for eligible digital transactions.",
+      "UPI-linked RuPay credit card facility for eligible beneficiaries after timely repayment of the second loan.",
+      "No collateral requirement."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Certificate of Vending or Identity Card, if available",
+      "Letter of Recommendation, where applicable",
+      "Savings Bank Account details",
+      "Mobile number linked to Aadhaar"
+    ],
+    "applicationProcedure": [
+      "Visit the PM SVANidhi portal or an authorised Common Service Centre.",
+      "Choose the applicable loan application option.",
+      "Complete Aadhaar and mobile OTP verification.",
+      "Submit vending and bank account details.",
+      "Complete verification by the Urban Local Body or Town Vending Committee, where required.",
+      "The lending institution evaluates the application and disburses the approved loan."
+    ],
+    "officialUrl": "https://pmsvanidhi.mohua.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": true,
+    "translations": {
+      "en": {
+        "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+        "shortDescription": "Collateral-free business loans up to ₹50,000 with interest subsidy for eligible street vendors.",
+        "keywords": [
+          "street vendor",
+          "small business",
+          "svanidhi",
+          "roadside shop",
+          "vegetable seller",
+          "tea seller",
+          "working capital",
+          "business loan",
+          "vendor"
+        ]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री स्वनिधि योजना",
+        "shortDescription": "पात्र रेहड़ी-पटरी विक्रेताओं को बिना गारंटी ₹50,000 तक का व्यवसाय ऋण और ब्याज सब्सिडी।",
+        "keywords": [
+          "रेहड़ी",
+          "पटरी विक्रेता",
+          "दुकानदार",
+          "स्वनिधि",
+          "व्यवसाय ऋण",
+          "सब्जी विक्रेता",
+          "चाय की दुकान",
+          "छोटा व्यवसाय"
+        ]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री स्वनिधी योजना",
+        "shortDescription": "पात्र फेरीवाल्यांना विनातारण ₹५०,००० पर्यंत व्यवसायासाठी कर्ज आणि व्याज अनुदान.",
+        "keywords": [
+          "फेरीवाला",
+          "रस्त्यावरील विक्रेता",
+          "स्वनिधी",
+          "व्यवसाय कर्ज",
+          "भाजी विक्रेता",
+          "चहाची टपरी",
+          "छोटा व्यवसाय"
+        ]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "occupations": [
+        "Self-Employed / Entrepreneur",
+        "Street Vendor",
+        "Small Business Owner"
+      ],
+      "genders": [
+        "All"
+      ],
+      "residence": [
+        "Urban",
+        "Peri-Urban"
+      ],
+      "requiresBusinessIntent": true
+    }
+  },
+  {
+    "id": "pm-surya-ghar",
+    "slug": "pm-surya-ghar-muft-bijli-yojana",
+    "title": "PM Surya Ghar: Muft Bijli Yojana",
+    "department": "Ministry of New and Renewable Energy",
+    "ministry": "Ministry of New and Renewable Energy",
+    "category": "Housing",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Subsidy & Credit",
+    "benefitHeadline": "Government subsidy up to ₹78,000 for residential rooftop solar installations",
+    "shortDescription": "Financial assistance for households to install rooftop solar systems and reduce monthly electricity bills.",
+    "fullDescription": "PM Surya Ghar: Muft Bijli Yojana promotes rooftop solar adoption among residential electricity consumers. Eligible households receive Central Financial Assistance for installing grid-connected rooftop solar systems through registered vendors. The subsidy structure provides 60% of the benchmark cost for the first 2 kW and 40% for the additional 1 kW, with no additional central subsidy beyond 3 kW for general states. Special subsidy provisions apply to certain states and regions.",
+    "eligibilityCriteria": [
+      "Applicant must be an Indian residential electricity consumer.",
+      "Applicant must have a valid residential electricity connection.",
+      "Rooftop solar installation must be grid-connected and comply with scheme technical requirements.",
+      "Installation must be carried out through an eligible registered vendor.",
+      "The applicant must not have already received central financial assistance for the same rooftop solar capacity under an earlier applicable scheme."
+    ],
+    "benefits": [
+      "Central subsidy of ₹30,000 per kW for the first 2 kW in general states.",
+      "Additional subsidy of ₹18,000 for the third kW.",
+      "Maximum central subsidy of ₹78,000 for eligible residential installations in general states.",
+      "Higher subsidy rates apply to eligible special-category states.",
+      "Reduced monthly electricity bills through rooftop solar generation.",
+      "Opportunity to export surplus electricity to the grid under applicable net-metering regulations."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Latest Electricity Bill",
+      "Consumer Account Number or Electricity Connection Details",
+      "Bank Account Details",
+      "Mobile Number",
+      "Rooftop Installation Details"
+    ],
+    "applicationProcedure": [
+      "Visit the PM Surya Ghar National Portal.",
+      "Register using your electricity consumer account number and mobile number.",
+      "Submit the rooftop solar installation application.",
+      "Select an eligible registered vendor through the portal.",
+      "Complete rooftop solar installation and apply for net-metering arrangements.",
+      "Request inspection and commissioning approval from the DISCOM.",
+      "Submit bank details and required documents to receive the eligible subsidy."
+    ],
+    "officialUrl": "https://pmsuryaghar.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": true,
+    "translations": {
+      "en": {
+        "title": "PM Surya Ghar: Muft Bijli Yojana",
+        "shortDescription": "Up to ₹78,000 government subsidy for installing rooftop solar panels at residential homes.",
+        "keywords": [
+          "solar panel",
+          "solar rooftop",
+          "electricity bill",
+          "free electricity",
+          "surya ghar",
+          "solar subsidy",
+          "renewable energy",
+          "home electricity"
+        ]
+      },
+      "hi": {
+        "title": "पीएम सूर्य घर मुफ्त बिजली योजना",
+        "shortDescription": "घर की छत पर सोलर पैनल लगाने के लिए ₹78,000 तक की सरकारी सब्सिडी।",
+        "keywords": [
+          "सोलर पैनल",
+          "सौर ऊर्जा",
+          "बिजली बिल",
+          "मुफ्त बिजली",
+          "सूर्य घर",
+          "सोलर सब्सिडी",
+          "छत पर सोलर"
+        ]
+      },
+      "mr": {
+        "title": "पीएम सूर्य घर मोफत वीज योजना",
+        "shortDescription": "घराच्या छतावर सौर पॅनेल बसवण्यासाठी ₹७८,००० पर्यंत शासकीय अनुदान.",
+        "keywords": [
+          "सौर पॅनेल",
+          "सौर ऊर्जा",
+          "वीज बिल",
+          "मोफत वीज",
+          "सूर्य घर",
+          "सौर अनुदान",
+          "छतावरील सोलर"
+        ]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "occupations": [
+        "All"
+      ],
+      "genders": [
+        "All"
+      ],
+      "residence": [
+        "All"
+      ]
+    }
+  },
+  {
+    "id": "pmjjby",
+    "slug": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "department": "Department of Financial Services",
+    "ministry": "Ministry of Finance",
+    "category": "Social Welfare",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Insurance & Health",
+    "benefitHeadline": "₹2 lakh life insurance cover for an annual premium of ₹436",
+    "shortDescription": "Affordable one-year renewable life insurance scheme providing financial protection to the nominee in case of the insured subscriber's death.",
+    "fullDescription": "Pradhan Mantri Jeevan Jyoti Bima Yojana is a government-backed group life insurance scheme available through participating banks and post offices. It provides life insurance coverage of ₹2 lakh for death due to any reason during the policy period. Eligible account holders can enrol through their bank or post office and authorise automatic annual premium deduction.",
+    "eligibilityCriteria": [
+      "Applicant must be between 18 and 50 years of age at the time of initial enrolment.",
+      "Applicant must hold an individual savings bank or post office account with a participating institution.",
+      "Applicant must provide consent for enrolment and automatic premium deduction.",
+      "Coverage is renewable annually subject to applicable scheme conditions."
+    ],
+    "benefits": [
+      "Life insurance cover of ₹2 lakh in case of death due to any reason.",
+      "Annual premium of ₹436, subject to revision by the government.",
+      "Simple enrolment through participating banks and post offices.",
+      "Automatic annual premium deduction from the linked account.",
+      "Renewable one-year insurance coverage from 1 June to 31 May."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Savings Bank or Post Office Account Details",
+      "Active Mobile Number",
+      "Nominee Details",
+      "Consent and Auto-Debit Authorisation"
+    ],
+    "applicationProcedure": [
+      "Visit your participating bank branch or post office.",
+      "Request enrolment under PMJJBY.",
+      "Complete the prescribed consent and declaration form.",
+      "Provide nominee details and authorise annual premium deduction.",
+      "Keep the enrolment acknowledgement for future reference."
+    ],
+    "officialUrl": "https://financialservices.gov.in/pmjjby",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+        "shortDescription": "Affordable ₹2 lakh life insurance coverage for eligible bank account holders.",
+        "keywords": [
+          "life insurance",
+          "pmjjby",
+          "family protection",
+          "death insurance",
+          "bank account",
+          "insurance premium",
+          "financial security"
+        ]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+        "shortDescription": "पात्र बैंक खाताधारकों के लिए ₹2 लाख का किफायती जीवन बीमा कवर।",
+        "keywords": [
+          "जीवन बीमा",
+          "बीमा योजना",
+          "परिवार सुरक्षा",
+          "मृत्यु बीमा",
+          "बैंक खाता",
+          "आर्थिक सुरक्षा"
+        ]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री जीवन ज्योती विमा योजना",
+        "shortDescription": "पात्र बँक खातेधारकांसाठी ₹२ लाखांचे परवडणारे जीवन विमा संरक्षण.",
+        "keywords": [
+          "जीवन विमा",
+          "विमा योजना",
+          "कुटुंब सुरक्षा",
+          "मृत्यू विमा",
+          "बँक खाते",
+          "आर्थिक सुरक्षा"
+        ]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 50,
+      "occupations": [
+        "All"
+      ],
+      "genders": [
+        "All"
+      ],
+      "residence": [
+        "All"
+      ]
+    }
+  },
+  {
+    "id": "pmsby",
+    "slug": "pradhan-mantri-suraksha-bima-yojana",
+    "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "department": "Department of Financial Services",
+    "ministry": "Ministry of Finance",
+    "category": "Social Welfare",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Insurance & Health",
+    "benefitHeadline": "Accident insurance cover up to ₹2 lakh for an annual premium of ₹20",
+    "shortDescription": "Low-cost personal accident insurance scheme providing financial assistance in case of accidental death or disability.",
+    "fullDescription": "Pradhan Mantri Suraksha Bima Yojana is a one-year renewable personal accident insurance scheme offered through participating banks and insurance companies. It provides ₹2 lakh coverage in case of accidental death or permanent total disability and ₹1 lakh for permanent partial disability, subject to policy conditions.",
+    "eligibilityCriteria": [
+      "Applicant must be between 18 and 70 years of age.",
+      "Applicant must hold an individual savings bank or post office account with a participating institution.",
+      "Applicant must provide consent for enrolment and automatic premium deduction.",
+      "Coverage is renewable annually subject to applicable scheme conditions."
+    ],
+    "benefits": [
+      "₹2 lakh insurance cover for accidental death.",
+      "₹2 lakh insurance cover for permanent total disability.",
+      "₹1 lakh insurance cover for permanent partial disability.",
+      "Annual premium of ₹20, subject to revision by the government.",
+      "Automatic premium deduction from the linked bank account.",
+      "One-year renewable insurance coverage from 1 June to 31 May."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Savings Bank or Post Office Account Details",
+      "Active Mobile Number",
+      "Nominee Details",
+      "Consent and Auto-Debit Authorisation"
+    ],
+    "applicationProcedure": [
+      "Visit your participating bank branch or post office.",
+      "Request enrolment under PMSBY.",
+      "Complete the prescribed consent and declaration form.",
+      "Provide nominee details and authorise annual premium deduction.",
+      "Keep the enrolment acknowledgement for future reference."
+    ],
+    "officialUrl": "https://financialservices.gov.in/pmsby",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+        "shortDescription": "Low-cost accident insurance providing up to ₹2 lakh coverage for eligible bank account holders.",
+        "keywords": [
+          "accident insurance",
+          "pmsby",
+          "disability insurance",
+          "accidental death",
+          "bank account",
+          "insurance",
+          "financial protection"
+        ]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री सुरक्षा बीमा योजना",
+        "shortDescription": "पात्र बैंक खाताधारकों के लिए ₹2 लाख तक का कम लागत वाला दुर्घटना बीमा।",
+        "keywords": [
+          "दुर्घटना बीमा",
+          "सुरक्षा बीमा",
+          "विकलांगता",
+          "दुर्घटना में मृत्यु",
+          "बैंक खाता",
+          "बीमा योजना",
+          "आर्थिक सुरक्षा"
+        ]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री सुरक्षा विमा योजना",
+        "shortDescription": "पात्र बँक खातेधारकांसाठी ₹२ लाखांपर्यंत कमी खर्चातील अपघात विमा संरक्षण.",
+        "keywords": [
+          "अपघात विमा",
+          "सुरक्षा विमा",
+          "अपंगत्व",
+          "अपघाती मृत्यू",
+          "बँक खाते",
+          "विमा योजना",
+          "आर्थिक संरक्षण"
+        ]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 70,
+      "occupations": [
+        "All"
+      ],
+      "genders": [
+        "All"
+      ],
+      "residence": [
+        "All"
+      ]
+    }
+  },
+  {
+    "id": "national-means-cum-merit-scholarship",
+    "slug": "national-means-cum-merit-scholarship",
+    "title": "National Means-cum-Merit Scholarship Scheme",
+    "department": "Department of School Education and Literacy",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Scholarship & Grant",
+    "benefitHeadline": "₹12,000 annual scholarship for meritorious students from economically weaker families",
+    "shortDescription": "A central government scholarship supporting meritorious students from economically weaker sections to continue their education after Class 8 and reduce school dropout rates.",
+    "fullDescription": "The National Means-cum-Merit Scholarship Scheme provides financial assistance to selected students studying in Class 9 in government, government-aided and local body schools. Scholarships can be renewed for Classes 10, 11 and 12, subject to academic and scheme requirements. Students are selected through an examination conducted by their respective State or Union Territory.",
+    "eligibilityCriteria": [
+      "Must be studying in Class 8 in a government, government-aided or local body school.",
+      "Must secure at least 55% marks or equivalent grade in Class 7, with a 5% relaxation for SC/ST students.",
+      "Parental annual income must not exceed ₹3.5 lakh.",
+      "Must qualify in the selection examination conducted by the State or UT.",
+      "Private school, Kendriya Vidyalaya and Jawahar Navodaya Vidyalaya students are not eligible."
+    ],
+    "benefits": [
+      "Scholarship of ₹12,000 per year.",
+      "Financial support from Class 9 to Class 12 through renewal.",
+      "Direct transfer of scholarship funds to the student's bank account."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Class 7 marksheet",
+      "Class 8 academic details",
+      "Income certificate",
+      "Caste certificate, if applicable",
+      "Bank account details",
+      "School verification documents"
+    ],
+    "applicationProcedure": [
+      "Complete One-Time Registration on the National Scholarship Portal.",
+      "Visit the National Scholarship Portal.",
+      "Select the National Means-cum-Merit Scholarship Scheme.",
+      "Complete the application with academic and family details.",
+      "Upload the required documents.",
+      "Submit the application for school and district-level verification."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "National Means-cum-Merit Scholarship Scheme",
+        "shortDescription": "Financial assistance for meritorious students from economically weaker families studying in government and government-aided schools.",
+        "keywords": ["school scholarship", "class 9 scholarship", "merit scholarship", "economically weaker students", "NMMSS"]
+      },
+      "hi": {
+        "title": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति योजना",
+        "shortDescription": "सरकारी और सहायता प्राप्त विद्यालयों में पढ़ने वाले आर्थिक रूप से कमजोर परिवारों के मेधावी विद्यार्थियों के लिए छात्रवृत्ति।",
+        "keywords": ["स्कूल छात्रवृत्ति", "कक्षा 9 छात्रवृत्ति", "मेधावी विद्यार्थी", "आर्थिक रूप से कमजोर", "एनएमएमएसएस"]
+      },
+      "mr": {
+        "title": "राष्ट्रीय आर्थिक दुर्बल घटक गुणवत्ता शिष्यवृत्ती योजना",
+        "shortDescription": "सरकारी आणि अनुदानित शाळांमध्ये शिकणाऱ्या आर्थिकदृष्ट्या दुर्बल कुटुंबातील गुणवंत विद्यार्थ्यांसाठी शिष्यवृत्ती.",
+        "keywords": ["शालेय शिष्यवृत्ती", "इयत्ता 9 शिष्यवृत्ती", "गुणवंत विद्यार्थी", "आर्थिकदृष्ट्या दुर्बल", "एनएमएमएसएस"]
+      }
+    },
+    "eligibilityRules": {
+      "maxAnnualIncomeInr": 350000,
+      "occupations": ["Student"],
+      "genders": ["All"],
+      "residence": ["All"],
+      "requiresStudentStatus": true
+    }
+  },
+  {
+    "id": "pm-usp-csss",
+    "slug": "pm-usp-csss",
+    "title": "PM-USP Central Sector Scheme of Scholarship for College and University Students",
+    "department": "Department of Higher Education",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Scholarship & Grant",
+    "benefitHeadline": "Annual financial assistance for meritorious college and university students",
+    "shortDescription": "A merit-cum-means scholarship providing financial assistance to students from low-income families pursuing regular undergraduate and postgraduate studies.",
+    "fullDescription": "The PM-USP Central Sector Scheme of Scholarship for College and University Students supports meritorious students who have performed well in their Class 12 board examinations and come from families with limited income. Eligible students must pursue regular degree courses in recognized institutions and meet the prescribed academic and income requirements. Applications and renewals are processed through the National Scholarship Portal.",
+    "eligibilityCriteria": [
+      "Must be above the 80th percentile of successful candidates in the relevant Class 12 board examination stream.",
+      "Must be pursuing a regular undergraduate or postgraduate degree course.",
+      "Must have annual family income not exceeding ₹4.5 lakh.",
+      "Must not be receiving another scholarship or fee reimbursement.",
+      "Students pursuing diploma or distance education courses are not eligible.",
+      "Renewal requires prescribed academic performance and attendance."
+    ],
+    "benefits": [
+      "₹12,000 per annum during the first three years of undergraduate study.",
+      "₹20,000 per annum for postgraduate study, subject to scheme conditions.",
+      "Direct benefit transfer to the beneficiary's bank account.",
+      "Renewal support subject to academic performance and attendance requirements."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Class 12 marksheet",
+      "Income certificate",
+      "Bank account details",
+      "College admission proof",
+      "Institution verification documents",
+      "Caste or disability certificate, if applicable"
+    ],
+    "applicationProcedure": [
+      "Complete One-Time Registration on the National Scholarship Portal.",
+      "Visit the National Scholarship Portal.",
+      "Select PM-USP Central Sector Scheme of Scholarship for College and University Students.",
+      "Enter academic, income and bank account details.",
+      "Upload the required documents.",
+      "Submit the application for institutional verification."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "PM-USP Central Sector Scholarship for College and University Students",
+        "shortDescription": "Scholarship support for meritorious students from low-income families pursuing higher education.",
+        "keywords": ["college scholarship", "university scholarship", "class 12 merit", "higher education", "PM-USP", "CSSS"]
+      },
+      "hi": {
+        "title": "पीएम-यूएसपी केंद्रीय क्षेत्र महाविद्यालय एवं विश्वविद्यालय छात्रवृत्ति योजना",
+        "shortDescription": "उच्च शिक्षा प्राप्त करने वाले मेधावी और कम आय वाले परिवारों के विद्यार्थियों के लिए छात्रवृत्ति।",
+        "keywords": ["कॉलेज छात्रवृत्ति", "विश्वविद्यालय छात्रवृत्ति", "12वीं मेरिट", "उच्च शिक्षा", "पीएम यूएसपी"]
+      },
+      "mr": {
+        "title": "पीएम-यूएसपी महाविद्यालय आणि विद्यापीठ विद्यार्थ्यांसाठी केंद्रीय शिष्यवृत्ती",
+        "shortDescription": "उच्च शिक्षण घेणाऱ्या गुणवंत आणि कमी उत्पन्न असलेल्या कुटुंबातील विद्यार्थ्यांसाठी शिष्यवृत्ती.",
+        "keywords": ["महाविद्यालयीन शिष्यवृत्ती", "विद्यापीठ शिष्यवृत्ती", "बारावी गुणवत्ता", "उच्च शिक्षण", "पीएम यूएसपी"]
+      }
+    },
+    "eligibilityRules": {
+      "maxAnnualIncomeInr": 450000,
+      "occupations": ["Student"],
+      "genders": ["All"],
+      "residence": ["All"],
+      "requiresStudentStatus": true
+    }
+  },
+  {
+    "id": "aicte-pragati",
+    "slug": "aicte-pragati",
+    "title": "AICTE Pragati Scholarship Scheme for Girl Students",
+    "department": "All India Council for Technical Education",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Scholarship & Grant",
+    "benefitHeadline": "₹50,000 annual scholarship for eligible girl students in technical education",
+    "shortDescription": "A government scholarship supporting girl students pursuing diploma and degree-level technical education in AICTE-approved institutions.",
+    "fullDescription": "The AICTE Pragati Scholarship Scheme aims to encourage girls to pursue technical education. It provides financial assistance to eligible students admitted to the first year of a technical degree or diploma course, or the second year through lateral entry, in AICTE-approved institutions. Selection is merit-based and subject to the prescribed family income and other eligibility conditions.",
+    "eligibilityCriteria": [
+      "Applicant must be a girl student.",
+      "Must be admitted to the first year of a technical degree or diploma course, or second year through lateral entry.",
+      "Institution must be approved by AICTE.",
+      "Annual family income must not exceed ₹8 lakh.",
+      "Maximum two girl children from one family can receive the scholarship.",
+      "Selection is subject to the available state-wise quota and merit."
+    ],
+    "benefits": [
+      "Scholarship of ₹50,000 per year.",
+      "Financial assistance for tuition-related expenses, books, equipment, software and other educational requirements.",
+      "Scholarship amount transferred directly to the student's bank account.",
+      "Support for the prescribed duration of the technical course, subject to renewal conditions."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Class 10 or Class 12 marksheet, as applicable",
+      "Admission letter",
+      "AICTE-approved institution details",
+      "Family income certificate",
+      "Bank account details",
+      "Declaration regarding the number of girl children in the family"
+    ],
+    "applicationProcedure": [
+      "Complete One-Time Registration on the National Scholarship Portal.",
+      "Visit the National Scholarship Portal.",
+      "Select AICTE Pragati Scholarship Scheme.",
+      "Enter personal, academic and family income details.",
+      "Upload the required documents.",
+      "Submit the application for institutional verification."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "AICTE Pragati Scholarship Scheme for Girl Students",
+        "shortDescription": "Financial assistance for girl students pursuing technical diploma and degree courses in AICTE-approved institutions.",
+        "keywords": ["girls scholarship", "technical education", "engineering scholarship", "diploma scholarship", "AICTE Pragati"]
+      },
+      "hi": {
+        "title": "एआईसीटीई प्रगति छात्रवृत्ति योजना",
+        "shortDescription": "एआईसीटीई से मान्यता प्राप्त संस्थानों में तकनीकी डिप्लोमा और डिग्री की पढ़ाई करने वाली छात्राओं के लिए आर्थिक सहायता।",
+        "keywords": ["बालिका छात्रवृत्ति", "तकनीकी शिक्षा", "इंजीनियरिंग छात्रवृत्ति", "डिप्लोमा छात्रवृत्ति", "प्रगति योजना"]
+      },
+      "mr": {
+        "title": "एआयसीटीई प्रगती शिष्यवृत्ती योजना",
+        "shortDescription": "एआयसीटीई मान्यताप्राप्त संस्थांमध्ये तांत्रिक पदविका आणि पदवी अभ्यासक्रम शिकणाऱ्या विद्यार्थिनींसाठी आर्थिक मदत.",
+        "keywords": ["मुलींसाठी शिष्यवृत्ती", "तांत्रिक शिक्षण", "अभियांत्रिकी शिष्यवृत्ती", "पदविका शिष्यवृत्ती", "प्रगती योजना"]
+      }
+    },
+    "eligibilityRules": {
+      "maxAnnualIncomeInr": 800000,
+      "occupations": ["Student"],
+      "genders": ["Female"],
+      "residence": ["All"],
+      "requiresStudentStatus": true
+    }
+  },
+  {
+    "id": "aicte-saksham",
+    "slug": "aicte-saksham",
+    "title": "AICTE Saksham Scholarship Scheme",
+    "department": "All India Council for Technical Education",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Scholarship & Grant",
+    "benefitHeadline": "₹50,000 annual scholarship for eligible students with disabilities",
+    "shortDescription": "A scholarship supporting specially-abled students pursuing technical diploma and degree courses in AICTE-approved institutions.",
+    "fullDescription": "The AICTE Saksham Scholarship Scheme provides financial assistance to students with disabilities who wish to pursue technical education. Eligible students must have at least 40% disability, meet the prescribed family income requirements and be admitted to an eligible technical degree or diploma course in an AICTE-approved institution.",
+    "eligibilityCriteria": [
+      "Applicant must have a disability of at least 40%.",
+      "Annual family income must not exceed ₹8 lakh.",
+      "Must be admitted to the first year of an eligible technical degree or diploma course, or second year through lateral entry where permitted.",
+      "Institution must be approved by AICTE.",
+      "Must satisfy the applicable scholarship and non-duplication conditions."
+    ],
+    "benefits": [
+      "Scholarship of ₹50,000 per year.",
+      "Financial assistance towards educational expenses.",
+      "Support for eligible technical degree and diploma students.",
+      "Scholarship continuation subject to renewal requirements."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Disability certificate showing at least 40% disability",
+      "Class 10 or Class 12 marksheet, as applicable",
+      "Admission letter",
+      "Family income certificate",
+      "Bank account details",
+      "Institution verification documents"
+    ],
+    "applicationProcedure": [
+      "Complete One-Time Registration on the National Scholarship Portal.",
+      "Visit the National Scholarship Portal.",
+      "Select AICTE Saksham Scholarship Scheme.",
+      "Enter personal, disability and academic details.",
+      "Upload the required documents.",
+      "Submit the application for institutional verification."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "AICTE Saksham Scholarship Scheme",
+        "shortDescription": "Financial assistance for students with disabilities pursuing technical diploma and degree courses.",
+        "keywords": ["disability scholarship", "specially abled students", "technical education", "engineering scholarship", "AICTE Saksham"]
+      },
+      "hi": {
+        "title": "एआईसीटीई सक्षम छात्रवृत्ति योजना",
+        "shortDescription": "तकनीकी डिप्लोमा और डिग्री पाठ्यक्रमों में पढ़ने वाले दिव्यांग विद्यार्थियों के लिए आर्थिक सहायता।",
+        "keywords": ["दिव्यांग छात्रवृत्ति", "विशेष रूप से सक्षम विद्यार्थी", "तकनीकी शिक्षा", "इंजीनियरिंग छात्रवृत्ति", "सक्षम योजना"]
+      },
+      "mr": {
+        "title": "एआयसीटीई सक्षम शिष्यवृत्ती योजना",
+        "shortDescription": "तांत्रिक पदविका आणि पदवी अभ्यासक्रम शिकणाऱ्या दिव्यांग विद्यार्थ्यांसाठी आर्थिक मदत.",
+        "keywords": ["दिव्यांग शिष्यवृत्ती", "विशेष गरजा असलेले विद्यार्थी", "तांत्रिक शिक्षण", "अभियांत्रिकी शिष्यवृत्ती", "सक्षम योजना"]
+      }
+    },
+    "eligibilityRules": {
+      "maxAnnualIncomeInr": 800000,
+      "occupations": ["Student"],
+      "genders": ["All"],
+      "residence": ["All"],
+      "requiresStudentStatus": true
+    }
+  },
+  {
+    "id": "aicte-swanath",
+    "slug": "aicte-swanath",
+    "title": "AICTE Swanath Scholarship Scheme",
+    "department": "All India Council for Technical Education",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Scholarship & Grant",
+    "benefitHeadline": "Up to ₹50,000 annual scholarship for students facing exceptional family circumstances",
+    "shortDescription": "A scholarship supporting eligible technical students who are orphans, children of parents who died due to COVID-19, or wards of armed forces and paramilitary personnel martyred in action.",
+    "fullDescription": "The AICTE Swanath Scholarship Scheme provides financial support to students pursuing technical education who belong to specified vulnerable family categories. These include orphan students, students whose parents died due to COVID-19, and wards of armed forces or Central Paramilitary Forces personnel martyred in action. Applicants must meet the scheme's academic, institutional and income requirements.",
+    "eligibilityCriteria": [
+      "Must belong to an eligible category notified under the Swanath Scholarship Scheme.",
+      "Eligible categories include orphans, wards of parents who died due to COVID-19, and wards of armed forces or Central Paramilitary Forces personnel martyred in action.",
+      "Must be admitted to an eligible technical degree or diploma course in an AICTE-approved institution.",
+      "Must satisfy the prescribed family income and other scheme conditions.",
+      "Must not receive another scholarship where prohibited under the scheme."
+    ],
+    "benefits": [
+      "Scholarship of up to ₹50,000 per year.",
+      "Financial assistance for technical education expenses.",
+      "Support for eligible degree and diploma students.",
+      "Direct financial assistance subject to scheme conditions."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Class 10 or Class 12 marksheet, as applicable",
+      "Admission letter",
+      "Orphan certificate or applicable proof of family circumstances",
+      "COVID-19 death certificate, where applicable",
+      "Service and martyrdom certificate, where applicable",
+      "Family income certificate",
+      "Bank account details"
+    ],
+    "applicationProcedure": [
+      "Complete One-Time Registration on the National Scholarship Portal.",
+      "Visit the National Scholarship Portal.",
+      "Select AICTE Swanath Scholarship Scheme.",
+      "Choose the applicable eligibility category.",
+      "Enter academic and family details.",
+      "Upload the relevant supporting documents.",
+      "Submit the application for institutional verification."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "AICTE Swanath Scholarship Scheme",
+        "shortDescription": "Scholarship assistance for eligible technical students who are orphans or have lost parents under specified circumstances.",
+        "keywords": ["orphan scholarship", "COVID-19 affected students", "martyr family scholarship", "technical education", "AICTE Swanath"]
+      },
+      "hi": {
+        "title": "एआईसीटीई स्वनाथ छात्रवृत्ति योजना",
+        "shortDescription": "अनाथ विद्यार्थियों और विशेष पारिवारिक परिस्थितियों से प्रभावित तकनीकी शिक्षा प्राप्त करने वाले विद्यार्थियों के लिए छात्रवृत्ति।",
+        "keywords": ["अनाथ छात्रवृत्ति", "कोविड प्रभावित विद्यार्थी", "शहीद परिवार छात्रवृत्ति", "तकनीकी शिक्षा", "स्वनाथ योजना"]
+      },
+      "mr": {
+        "title": "एआयसीटीई स्वनाथ शिष्यवृत्ती योजना",
+        "shortDescription": "अनाथ विद्यार्थी आणि विशेष कौटुंबिक परिस्थितीमुळे प्रभावित तांत्रिक शिक्षण घेणाऱ्या विद्यार्थ्यांसाठी शिष्यवृत्ती.",
+        "keywords": ["अनाथ विद्यार्थ्यांसाठी शिष्यवृत्ती", "कोविड प्रभावित विद्यार्थी", "शहीद कुटुंब शिष्यवृत्ती", "तांत्रिक शिक्षण", "स्वनाथ योजना"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["Student"],
+      "genders": ["All"],
+      "residence": ["All"],
+      "requiresStudentStatus": true
+    }
+  },
+  {
+    "id": "kisan-credit-card",
+    "slug": "kisan-credit-card",
+    "title": "Kisan Credit Card Scheme",
+    "department": "Department of Financial Services",
+    "ministry": "Ministry of Finance",
+    "category": "Agriculture",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Subsidy & Credit",
+    "benefitHeadline": "Flexible agricultural credit for farmers and allied activities",
+    "shortDescription": "A government-backed credit facility providing timely and flexible loans to farmers for cultivation, post-harvest expenses and eligible allied agricultural activities.",
+    "fullDescription": "The Kisan Credit Card Scheme provides farmers with access to institutional credit through banks using a simplified credit facility. It supports short-term cultivation requirements, post-harvest expenses, produce marketing, household consumption needs and working capital for eligible allied activities such as dairy, fisheries and poultry. Eligible beneficiaries include owner cultivators, tenant farmers, sharecroppers and qualifying farmer groups.",
+    "eligibilityCriteria": [
+      "Individual or joint farmers who are owner cultivators.",
+      "Tenant farmers, oral lessees and sharecroppers.",
+      "Self-help groups and joint liability groups of farmers, including tenant farmers and sharecroppers.",
+      "Must meet the lending bank's documentation and credit assessment requirements."
+    ],
+    "benefits": [
+      "Access to flexible institutional agricultural credit.",
+      "Credit for crop cultivation and seasonal agricultural requirements.",
+      "Support for post-harvest expenses and produce marketing.",
+      "Working capital for eligible allied activities such as dairy, fisheries and poultry.",
+      "Interest subvention benefits may apply to eligible short-term loans under applicable government rules."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card or other accepted identity proof",
+      "Address proof",
+      "Landholding or cultivation records, where applicable",
+      "Details of crops cultivated",
+      "Bank account details",
+      "Photograph",
+      "Tenant, lease or sharecropping evidence, where required by the bank"
+    ],
+    "applicationProcedure": [
+      "Visit a participating bank branch or its official online application facility.",
+      "Request a Kisan Credit Card application.",
+      "Provide identity, address and agricultural activity details.",
+      "Submit landholding or cultivation documents, where applicable.",
+      "Complete the bank's verification and credit assessment.",
+      "Receive the Kisan Credit Card and sanctioned credit limit after approval."
+    ],
+    "officialUrl": "https://fasalrin.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Kisan Credit Card Scheme",
+        "shortDescription": "Flexible agricultural credit for farmers, tenant cultivators and eligible allied agricultural activities.",
+        "keywords": ["farmer loan", "agriculture credit", "KCC", "crop loan", "tenant farmer", "dairy loan"]
+      },
+      "hi": {
+        "title": "किसान क्रेडिट कार्ड योजना",
+        "shortDescription": "किसानों, किरायेदार किसानों और कृषि से जुड़ी गतिविधियों के लिए लचीली ऋण सुविधा।",
+        "keywords": ["किसान ऋण", "कृषि ऋण", "केसीसी", "फसल ऋण", "बटाईदार किसान", "डेयरी ऋण"]
+      },
+      "mr": {
+        "title": "किसान क्रेडिट कार्ड योजना",
+        "shortDescription": "शेतकरी, भाडेकरू शेतकरी आणि शेतीशी संबंधित उपक्रमांसाठी लवचिक कर्ज सुविधा.",
+        "keywords": ["शेतकरी कर्ज", "कृषी कर्ज", "केसीसी", "पीक कर्ज", "भाडेकरू शेतकरी", "दुग्धव्यवसाय कर्ज"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["Farmer", "Tenant Farmer", "Sharecropper"],
+      "genders": ["All"],
+      "residence": ["All"]
+    }
+  },
+  {
+    "id": "pm-jan-dhan-yojana",
+    "slug": "pm-jan-dhan-yojana",
+    "title": "Pradhan Mantri Jan Dhan Yojana",
+    "department": "Department of Financial Services",
+    "ministry": "Ministry of Finance",
+    "category": "Social Welfare",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Financial Inclusion",
+    "benefitHeadline": "Zero-minimum-balance bank account with access to banking and financial services",
+    "shortDescription": "A national financial inclusion scheme providing basic bank accounts, RuPay debit cards, insurance coverage and access to eligible overdraft facilities.",
+    "fullDescription": "Pradhan Mantri Jan Dhan Yojana aims to provide affordable access to financial services for every unbanked adult. Beneficiaries can open a basic savings bank deposit account without maintaining a minimum balance. Account holders receive a RuPay debit card with applicable accident insurance coverage and may qualify for an overdraft facility subject to prescribed conditions.",
+    "eligibilityCriteria": [
+      "Applicant must be an Indian citizen.",
+      "Individuals without an existing bank account are the primary target beneficiaries.",
+      "Aadhaar or other officially accepted KYC documents must be provided.",
+      "Overdraft facilities are subject to separate eligibility and account operation requirements."
+    ],
+    "benefits": [
+      "Basic savings bank account with no minimum balance requirement.",
+      "RuPay debit card.",
+      "Accident insurance cover of up to ₹2 lakh for eligible accounts opened after 28 August 2018.",
+      "Overdraft facility up to ₹10,000 for eligible account holders.",
+      "Access to Direct Benefit Transfer and other financial inclusion services."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card or officially accepted identity document",
+      "Address proof, where required",
+      "PAN card or Form 60, where applicable",
+      "Passport-size photograph",
+      "Bank account opening application"
+    ],
+    "applicationProcedure": [
+      "Visit a participating bank branch or Bank Mitra outlet.",
+      "Request a PMJDY basic savings bank account.",
+      "Submit the account opening application and KYC documents.",
+      "Complete identity verification.",
+      "Receive the account details and RuPay debit card after approval."
+    ],
+    "officialUrl": "https://pmjdy.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Pradhan Mantri Jan Dhan Yojana",
+        "shortDescription": "A financial inclusion scheme providing basic bank accounts, debit cards and access to eligible banking services.",
+        "keywords": ["zero balance account", "bank account", "financial inclusion", "Jan Dhan", "RuPay card", "overdraft"]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री जन धन योजना",
+        "shortDescription": "बुनियादी बैंक खाते, डेबिट कार्ड और बैंकिंग सेवाओं तक पहुंच प्रदान करने वाली वित्तीय समावेशन योजना।",
+        "keywords": ["शून्य बैलेंस खाता", "बैंक खाता", "वित्तीय समावेशन", "जन धन", "रुपे कार्ड", "ओवरड्राफ्ट"]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री जन धन योजना",
+        "shortDescription": "मूलभूत बँक खाते, डेबिट कार्ड आणि बँकिंग सेवांची सुविधा उपलब्ध करून देणारी आर्थिक समावेशन योजना.",
+        "keywords": ["शून्य शिल्लक खाते", "बँक खाते", "आर्थिक समावेशन", "जन धन", "रुपे कार्ड", "ओव्हरड्राफ्ट"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["All"],
+      "genders": ["All"],
+      "residence": ["All"]
+    }
+  },
+  {
+    "id": "pm-ujjwala-yojana",
+    "slug": "pm-ujjwala-yojana",
+    "title": "Pradhan Mantri Ujjwala Yojana",
+    "department": "Ministry of Petroleum and Natural Gas",
+    "ministry": "Ministry of Petroleum and Natural Gas",
+    "category": "Women and Child Welfare",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Subsidy & Credit",
+    "benefitHeadline": "LPG connections for eligible women from poor households",
+    "shortDescription": "A government scheme providing deposit-free LPG connections to eligible adult women from economically disadvantaged households.",
+    "fullDescription": "Pradhan Mantri Ujjwala Yojana aims to provide clean cooking fuel to women from eligible poor households. Under the scheme, eligible adult women can receive an LPG connection without bearing the initial security deposit for the connection. Beneficiaries may also receive applicable financial assistance for the first refill and stove under the prevailing scheme provisions.",
+    "eligibilityCriteria": [
+      "Applicant must be an adult woman.",
+      "Applicant must belong to an eligible poor household.",
+      "The household must not already have an LPG connection from an oil marketing company.",
+      "Applicant must belong to an eligible beneficiary category, such as SC, ST, Antyodaya Anna Yojana, PMAY-G households, most backward classes or other notified categories.",
+      "Applicant must submit the prescribed household declaration and KYC documents."
+    ],
+    "benefits": [
+      "Deposit-free LPG connection for eligible beneficiaries.",
+      "Financial assistance towards the LPG connection.",
+      "Applicable assistance for the first refill and stove under current scheme provisions.",
+      "Access to cleaner cooking fuel."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Ration card or other accepted family composition document",
+      "Address proof, where required",
+      "Bank account details",
+      "Passport-size photograph",
+      "Eligibility category declaration",
+      "KYC application"
+    ],
+    "applicationProcedure": [
+      "Visit the official PMUY portal or an authorised LPG distributor.",
+      "Download or collect the PMUY application form.",
+      "Select the eligible LPG connection provider.",
+      "Enter personal, household and bank details.",
+      "Submit the required documents.",
+      "Complete the distributor's verification process.",
+      "Receive the LPG connection after approval."
+    ],
+    "officialUrl": "https://www.pmuy.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Pradhan Mantri Ujjwala Yojana",
+        "shortDescription": "LPG connection assistance for eligible women belonging to poor households.",
+        "keywords": ["LPG connection", "free gas connection", "women welfare", "cooking gas", "Ujjwala", "poor households"]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री उज्ज्वला योजना",
+        "shortDescription": "गरीब परिवारों की पात्र महिलाओं को एलपीजी कनेक्शन उपलब्ध कराने वाली योजना।",
+        "keywords": ["एलपीजी कनेक्शन", "गैस कनेक्शन", "महिला कल्याण", "रसोई गैस", "उज्ज्वला", "गरीब परिवार"]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री उज्ज्वला योजना",
+        "shortDescription": "गरीब कुटुंबातील पात्र महिलांना एलपीजी गॅस जोडणी उपलब्ध करून देणारी योजना.",
+        "keywords": ["एलपीजी जोडणी", "गॅस जोडणी", "महिला कल्याण", "स्वयंपाकाचा गॅस", "उज्ज्वला", "गरीब कुटुंब"]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 18,
+      "occupations": ["All"],
+      "genders": ["Female"],
+      "residence": ["All"],
+      "requiresBplOrEligibleCategory": true
+    }
+  },
+  {
+    "id": "day-nrlm",
+    "slug": "day-nrlm",
+    "title": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission",
+    "department": "Department of Rural Development",
+    "ministry": "Ministry of Rural Development",
+    "category": "Employment",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Skill & Employment",
+    "benefitHeadline": "Livelihood development, financial inclusion and support for rural self-help groups",
+    "shortDescription": "A rural poverty reduction programme supporting women-led self-help groups through financial services, livelihood opportunities, training and enterprise development.",
+    "fullDescription": "DAY-NRLM aims to reduce rural poverty by organising poor rural households, particularly women, into self-help groups and their federations. The programme supports access to institutional credit, financial literacy, skill development, livelihood diversification and sustainable micro-enterprises. It also provides capacity-building support to strengthen community institutions.",
+    "eligibilityCriteria": [
+      "Primary target beneficiaries are poor rural households.",
+      "Women from eligible rural households can participate through self-help groups.",
+      "Existing eligible self-help groups can receive programme support.",
+      "Individual and group livelihood activities must meet the applicable programme guidelines.",
+      "Support is subject to verification and implementation through the respective State Rural Livelihoods Mission."
+    ],
+    "benefits": [
+      "Formation and strengthening of women's self-help groups.",
+      "Access to institutional credit and financial services.",
+      "Training and capacity development.",
+      "Support for agriculture and non-agricultural livelihood activities.",
+      "Assistance for micro-enterprise development.",
+      "Community-level livelihood and financial inclusion support."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card",
+      "Residence proof",
+      "Self-help group membership details, where applicable",
+      "Bank account details",
+      "Income or household information, where required",
+      "Details of proposed livelihood activity, where applicable"
+    ],
+    "applicationProcedure": [
+      "Contact the local Gram Panchayat or Block Mission Management Unit.",
+      "Approach the State Rural Livelihoods Mission or an existing self-help group.",
+      "Complete household and eligibility verification.",
+      "Join or form an eligible self-help group.",
+      "Participate in training and capacity-building activities.",
+      "Apply for eligible financial and livelihood support through the group."
+    ],
+    "officialUrl": "https://aajeevika.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission",
+        "shortDescription": "Support for rural women and poor households through self-help groups, financial inclusion and livelihood opportunities.",
+        "keywords": ["self help group", "SHG", "rural women", "rural employment", "livelihood", "small business", "DAY-NRLM"]
+      },
+      "hi": {
+        "title": "दीनदयाल अंत्योदय योजना - राष्ट्रीय ग्रामीण आजीविका मिशन",
+        "shortDescription": "स्वयं सहायता समूहों, वित्तीय समावेशन और आजीविका के अवसरों के माध्यम से ग्रामीण महिलाओं और गरीब परिवारों को सहायता।",
+        "keywords": ["स्वयं सहायता समूह", "एसएचजी", "ग्रामीण महिलाएं", "ग्रामीण रोजगार", "आजीविका", "छोटा व्यवसाय", "एनआरएलएम"]
+      },
+      "mr": {
+        "title": "दीनदयाळ अंत्योदय योजना - राष्ट्रीय ग्रामीण उपजीविका अभियान",
+        "shortDescription": "बचत गट, आर्थिक समावेशन आणि उपजीविकेच्या संधींद्वारे ग्रामीण महिला आणि गरीब कुटुंबांना मदत.",
+        "keywords": ["बचत गट", "एसएचजी", "ग्रामीण महिला", "ग्रामीण रोजगार", "उपजीविका", "लघुउद्योग", "एनआरएलएम"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["Farmer", "Self-Employed", "Unemployed"],
+      "genders": ["All"],
+      "residence": ["Rural"]
+    }
+  },
+  {
+    "id": "ddu-gky",
+    "slug": "ddu-gky",
+    "title": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+    "department": "Department of Rural Development",
+    "ministry": "Ministry of Rural Development",
+    "category": "Employment",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Skill & Employment",
+    "benefitHeadline": "Free skill training and placement-linked employment support for rural youth",
+    "shortDescription": "A skill development programme providing placement-linked training to eligible rural youth from poor households.",
+    "fullDescription": "DDU-GKY is a placement-linked skill development initiative under DAY-NRLM. It aims to improve employment opportunities for poor rural youth by providing demand-driven vocational training aligned with industry requirements. Training is delivered through approved training partners and includes support for placement and post-placement tracking.",
+    "eligibilityCriteria": [
+      "Applicant must belong to an eligible poor rural household.",
+      "General target age group is 15 to 35 years.",
+      "The upper age limit is relaxed up to 45 years for specified vulnerable groups, including women and persons with disabilities, subject to guidelines.",
+      "Applicant must satisfy the prescribed programme and training centre requirements.",
+      "Selection is subject to available training courses and programme guidelines."
+    ],
+    "benefits": [
+      "Free vocational skill training.",
+      "Industry-relevant training and certification.",
+      "Placement-linked employment assistance.",
+      "Support for eligible residential training programmes.",
+      "Post-placement tracking and support under programme guidelines."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card or accepted identity proof",
+      "Residence proof",
+      "Age proof",
+      "Rural household or poverty eligibility documents",
+      "Educational qualification documents",
+      "Bank account details",
+      "Caste or disability certificate, where applicable"
+    ],
+    "applicationProcedure": [
+      "Visit the official DDU-GKY portal or contact the local implementation agency.",
+      "Find an approved training centre.",
+      "Select an available vocational training course.",
+      "Submit identity, age and eligibility documents.",
+      "Complete the candidate assessment and enrolment process.",
+      "Attend the prescribed training programme.",
+      "Receive placement assistance after successful completion."
+    ],
+    "officialUrl": "https://ddugky.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+        "shortDescription": "Free vocational training and employment assistance for eligible rural youth from poor households.",
+        "keywords": ["free skill training", "rural youth", "job training", "placement", "vocational course", "DDU-GKY"]
+      },
+      "hi": {
+        "title": "दीन दयाल उपाध्याय ग्रामीण कौशल्य योजना",
+        "shortDescription": "गरीब ग्रामीण परिवारों के पात्र युवाओं के लिए निःशुल्क कौशल प्रशिक्षण और रोजगार सहायता।",
+        "keywords": ["निःशुल्क कौशल प्रशिक्षण", "ग्रामीण युवा", "नौकरी प्रशिक्षण", "रोजगार", "व्यावसायिक पाठ्यक्रम", "डीडीयू-जीकेवाई"]
+      },
+      "mr": {
+        "title": "दीनदयाळ उपाध्याय ग्रामीण कौशल्य योजना",
+        "shortDescription": "गरीब ग्रामीण कुटुंबातील पात्र तरुणांसाठी मोफत कौशल्य प्रशिक्षण आणि रोजगार सहाय्य.",
+        "keywords": ["मोफत कौशल्य प्रशिक्षण", "ग्रामीण तरुण", "नोकरी प्रशिक्षण", "रोजगार", "व्यावसायिक अभ्यासक्रम", "डीडीयू-जीकेवाय"]
+      }
+    },
+    "eligibilityRules": {
+      "minAge": 15,
+      "maxAge": 35,
+      "occupations": ["Unemployed", "Student"],
+      "genders": ["All"],
+      "residence": ["Rural"]
+    }
+  },
+  {
+    "id": "pm-matsya-sampada",
+    "slug": "pm-matsya-sampada",
+    "title": "Pradhan Mantri Matsya Sampada Yojana",
+    "department": "Department of Fisheries",
+    "ministry": "Ministry of Fisheries, Animal Husbandry and Dairying",
+    "category": "Agriculture",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Subsidy & Credit",
+    "benefitHeadline": "Financial and infrastructure support for fisheries and aquaculture development",
+    "shortDescription": "A fisheries development scheme supporting fish farmers, fisherfolk, entrepreneurs and fisheries businesses through infrastructure, technology and eligible financial assistance.",
+    "fullDescription": "Pradhan Mantri Matsya Sampada Yojana aims to promote sustainable and responsible development of India's fisheries sector. It supports fish production, aquaculture, post-harvest infrastructure, cold chains, fish processing, marketing, technology adoption and livelihood opportunities. Eligible individuals, groups, cooperatives, entrepreneurs and other fisheries-sector organisations can apply for assistance under approved project components.",
+    "eligibilityCriteria": [
+      "Individual fish farmers and fishers.",
+      "Fisheries cooperatives and producer organisations.",
+      "Self-help groups and joint liability groups involved in fisheries.",
+      "Entrepreneurs and private firms engaged in eligible fisheries activities.",
+      "Applications must meet the relevant project component and State or UT implementation guidelines."
+    ],
+    "benefits": [
+      "Financial assistance for eligible fisheries projects.",
+      "Support for aquaculture and fish production infrastructure.",
+      "Assistance for cold storage, transportation and processing facilities.",
+      "Support for technology adoption and fisheries development.",
+      "Livelihood and entrepreneurship opportunities in the fisheries sector."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card or accepted identity proof",
+      "Residence proof",
+      "Fisheries activity or beneficiary registration details",
+      "Bank account details",
+      "Land or water-body ownership or lease documents, where applicable",
+      "Project proposal and cost estimates, where applicable",
+      "Category certificate, where applicable"
+    ],
+    "applicationProcedure": [
+      "Contact the District Fisheries Office or State Fisheries Department.",
+      "Check the available PMMSY project components.",
+      "Prepare the application or project proposal according to the relevant guidelines.",
+      "Submit identity, financial and project-related documents.",
+      "Complete departmental verification and technical appraisal.",
+      "Receive approval and applicable assistance according to the sanctioned project."
+    ],
+    "officialUrl": "https://dof.gov.in/pmmsy",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Pradhan Mantri Matsya Sampada Yojana",
+        "shortDescription": "Financial and infrastructure assistance for fish farmers, fisherfolk and fisheries businesses.",
+        "keywords": ["fish farming", "fisheries subsidy", "aquaculture", "fish farmer", "fishing business", "PMMSY"]
+      },
+      "hi": {
+        "title": "प्रधानमंत्री मत्स्य संपदा योजना",
+        "shortDescription": "मछली पालन करने वालों, मछुआरों और मत्स्य व्यवसायों के लिए वित्तीय एवं बुनियादी ढांचा सहायता।",
+        "keywords": ["मछली पालन", "मत्स्य सब्सिडी", "जलीय कृषि", "मछली किसान", "मत्स्य व्यवसाय", "पीएमएमएसवाई"]
+      },
+      "mr": {
+        "title": "प्रधानमंत्री मत्स्य संपदा योजना",
+        "shortDescription": "मत्स्यपालक, मच्छीमार आणि मत्स्य व्यवसायांसाठी आर्थिक व पायाभूत सुविधा सहाय्य.",
+        "keywords": ["मत्स्यपालन", "मत्स्य अनुदान", "जलशेती", "मत्स्य शेतकरी", "मासेमारी व्यवसाय", "पीएमएमएसवाय"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["Farmer", "Fisherman", "Self-Employed", "Entrepreneur"],
+      "genders": ["All"],
+      "residence": ["All"]
+    }
+  },
+  {
+    "id": "soil-health-card",
+    "slug": "soil-health-card",
+    "title": "Soil Health Card Scheme",
+    "department": "Department of Agriculture and Farmers Welfare",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "category": "Agriculture",
+    "applicableState": "All India",
+    "governmentLevel": "Central",
+    "benefitType": "Agricultural Services",
+    "benefitHeadline": "Soil testing and nutrient recommendations to improve farm productivity",
+    "shortDescription": "A government initiative providing farmers with soil health information and recommendations on fertiliser use and soil nutrient management.",
+    "fullDescription": "The Soil Health Card Scheme helps farmers understand the condition of their agricultural soil through testing and analysis. Soil samples are tested for key nutrients and soil properties. Based on the results, farmers receive a Soil Health Card containing recommendations on nutrient management, fertiliser application and soil improvement practices.",
+    "eligibilityCriteria": [
+      "Farmers owning or cultivating agricultural land.",
+      "Individual farmers and eligible agricultural landholders.",
+      "Tenant cultivators may access services according to State implementation procedures.",
+      "Soil testing and card issuance are subject to the availability of the relevant government soil testing facility."
+    ],
+    "benefits": [
+      "Soil testing and nutrient assessment.",
+      "Information about soil health and nutrient deficiencies.",
+      "Recommendations for balanced fertiliser application.",
+      "Guidance on improving soil fertility.",
+      "Support for more efficient and sustainable farming practices."
+    ],
+    "requiredDocuments": [
+      "Aadhaar card or accepted identity proof",
+      "Landholding or agricultural cultivation details",
+      "Farm location details",
+      "Mobile number",
+      "Other documents requested by the local agriculture department"
+    ],
+    "applicationProcedure": [
+      "Contact the local agriculture department or soil testing laboratory.",
+      "Provide farm and land details.",
+      "Arrange for soil sample collection according to local procedures.",
+      "Submit the sample for laboratory testing.",
+      "Receive the Soil Health Card after analysis.",
+      "Follow the nutrient and fertiliser recommendations provided."
+    ],
+    "officialUrl": "https://soilhealth.dac.gov.in/",
+    "lastVerifiedDate": "2026-12-17",
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Soil Health Card Scheme",
+        "shortDescription": "Soil testing and fertiliser recommendations to help farmers improve soil fertility and crop productivity.",
+        "keywords": ["soil testing", "soil health", "fertiliser recommendation", "farmer", "agriculture", "soil nutrients"]
+      },
+      "hi": {
+        "title": "मृदा स्वास्थ्य कार्ड योजना",
+        "shortDescription": "मिट्टी की जांच और उर्वरक संबंधी सुझाव प्रदान करके किसानों की भूमि की उर्वरता और फसल उत्पादकता में सुधार करने की योजना।",
+        "keywords": ["मिट्टी की जांच", "मृदा स्वास्थ्य", "उर्वरक सुझाव", "किसान", "कृषि", "मिट्टी के पोषक तत्व"]
+      },
+      "mr": {
+        "title": "मृदा आरोग्य पत्रिका योजना",
+        "shortDescription": "मातीची तपासणी आणि खत व्यवस्थापनाच्या शिफारशींद्वारे जमिनीची सुपीकता व पीक उत्पादकता सुधारण्यास मदत करणारी योजना.",
+        "keywords": ["माती परीक्षण", "मृदा आरोग्य", "खत व्यवस्थापन", "शेतकरी", "शेती", "मातीतील पोषक घटक"]
+      }
+    },
+    "eligibilityRules": {
+      "occupations": ["Farmer", "Tenant Farmer"],
+      "genders": ["All"],
+      "residence": ["All"]
+    }
   }
+
 ]

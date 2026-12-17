@@ -5,12 +5,13 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import MultilingualDocument, Scheme
-from app.schemas import SearchRequest, SearchResponse, SearchResultItem, SchemeResponse
+from app.schemas import SearchRequest, SearchResponse, SearchResultItem
 from app.services.embedding_provider import (
     EmbeddingIndexUnavailable,
     EmbeddingProviderInvalidResponse,
     embedding_provider,
 )
+from app.services.scheme_serialization import scheme_response_for_language
 
 
 async def search_schemes(session: AsyncSession, request: SearchRequest) -> SearchResponse:
@@ -64,18 +65,44 @@ async def search_schemes(session: AsyncSession, request: SearchRequest) -> Searc
     ).all()
     best_by_scheme: dict[str, tuple[Scheme, float, str]] = {}
     for document, scheme, row_distance in rows:
-        if scheme.id not in best_by_scheme:
+        score = float(1 - row_distance)
+        current = best_by_scheme.get(scheme.id)
+        if current is None or score > current[1] or (
+            score == current[1]
+            and document.language == request.language
+            and current[2] != request.language
+        ):
             best_by_scheme[scheme.id] = (
                 scheme,
-                float(1 - row_distance),
+                score,
                 document.language,
             )
 
-    ranked = sorted(best_by_scheme.values(), key=lambda item: item[1], reverse=True)
+    ranked = sorted(
+        best_by_scheme.values(),
+        key=lambda item: (
+            item[1],
+            item[2] == request.language,
+            item[0].last_verified_date,
+        ),
+        reverse=True,
+    )
     if request.sort_by == "verified":
-        ranked.sort(key=lambda item: item[0].last_verified_date, reverse=True)
+        ranked.sort(
+            key=lambda item: (item[0].last_verified_date, item[1]),
+            reverse=True,
+        )
     elif request.sort_by == "alphabetical":
-        ranked.sort(key=lambda item: item[0].title.casefold())
+        ranked.sort(
+            key=lambda item: (
+                (
+                    (item[0].translations or {})
+                    .get(request.language, {})
+                    .get("title")
+                    or item[0].title
+                ).casefold()
+            )
+        )
 
     total = len(ranked)
     total_pages = max(1, ceil(total / request.page_size))
@@ -83,7 +110,7 @@ async def search_schemes(session: AsyncSession, request: SearchRequest) -> Searc
     start = (page - 1) * request.page_size
     results = [
         SearchResultItem(
-            scheme=SchemeResponse.model_validate(scheme),
+            scheme=scheme_response_for_language(scheme, request.language),
             relevance_score=max(0.0, min(1.0, score)),
             matched_language=matched_language,
             retrieval_model="BharatGen Param 2 Embedding",

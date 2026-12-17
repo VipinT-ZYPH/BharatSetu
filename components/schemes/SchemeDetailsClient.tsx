@@ -89,7 +89,37 @@ export default function SchemeDetailsClient({
     );
   }
 
-  const localized = scheme.translations[language] || scheme.translations.en;
+  const localized = scheme.translations?.[language];
+  const displayTitle =
+    language !== 'en' && localized?.title ? localized.title : scheme.title;
+  const displayShortDescription =
+    language !== 'en' && localized?.shortDescription
+      ? localized.shortDescription
+      : scheme.shortDescription;
+  const displayFullDescription =
+    language !== 'en' && localized?.fullDescription
+      ? localized.fullDescription
+      : scheme.fullDescription;
+  const displayBenefitHeadline =
+    language !== 'en' && localized?.benefitHeadline
+      ? localized.benefitHeadline
+      : scheme.benefitHeadline;
+  const displayBenefits =
+    language !== 'en' && localized?.benefits ? localized.benefits : scheme.benefits;
+  const displayEligibility =
+    language !== 'en' && localized?.eligibilityCriteria
+      ? localized.eligibilityCriteria
+      : scheme.eligibilityCriteria;
+  const displayDocuments =
+    language !== 'en' && localized?.requiredDocuments
+      ? localized.requiredDocuments
+      : scheme.requiredDocuments;
+  const displayApplicationProcedure =
+    language !== 'en' && localized?.applicationProcedure
+      ? localized.applicationProcedure
+      : scheme.applicationProcedure;
+  const showTranslationNotice =
+    language !== 'en' && localized?.verificationStatus !== 'verified';
 
   return (
     <div className="bg-slate-50/50 pb-16">
@@ -141,7 +171,7 @@ export default function SchemeDetailsClient({
             lang={language}
             className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]"
           >
-            {language !== 'en' ? localized.title : scheme.title}
+            {displayTitle}
           </h1>
 
           {language !== 'en' && (
@@ -154,8 +184,13 @@ export default function SchemeDetailsClient({
             lang={language}
             className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200"
           >
-            {language !== 'en' ? localized.shortDescription : scheme.shortDescription}
+            {displayShortDescription}
           </p>
+          {showTranslationNotice && (
+            <p className="mt-2 text-xs text-amber-200">
+              This translation is unverified. Missing details are shown in English.
+            </p>
+          )}
         </div>
       </section>
 
@@ -169,7 +204,7 @@ export default function SchemeDetailsClient({
                 Scheme Overview
               </h2>
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
-                {scheme.fullDescription}
+                {displayFullDescription}
               </p>
             </section>
 
@@ -181,10 +216,10 @@ export default function SchemeDetailsClient({
                 </h2>
               </div>
               <p className="mt-2 text-sm font-semibold text-[#157A42]">
-                {scheme.benefitHeadline}
+                {displayBenefitHeadline}
               </p>
               <ul className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-                {scheme.benefits.map((benefit) => (
+                {displayBenefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
                     <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#157A42] shrink-0" aria-hidden="true" />
                     <span>{benefit}</span>
@@ -201,7 +236,7 @@ export default function SchemeDetailsClient({
                 </h2>
               </div>
               <ul className="mt-4 space-y-3">
-                {scheme.eligibilityCriteria.map((criterion) => (
+                {displayEligibility.map((criterion) => (
                   <li key={criterion} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#0B1F3B] shrink-0" />
                     <span>{criterion}</span>
@@ -218,7 +253,7 @@ export default function SchemeDetailsClient({
                 </h2>
               </div>
               <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {scheme.requiredDocuments.map((doc) => (
+                {displayDocuments.map((doc) => (
                   <li
                     key={doc}
                     className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm text-slate-700"
@@ -235,7 +270,7 @@ export default function SchemeDetailsClient({
                 Application Procedure
               </h2>
               <ol className="mt-5 space-y-4">
-                {scheme.applicationProcedure.map((step, idx) => (
+                {displayApplicationProcedure.map((step, idx) => (
                   <li key={step} className="flex items-start gap-4">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1F3B] font-mono text-xs font-semibold text-white shrink-0 tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
@@ -318,7 +353,7 @@ export default function SchemeDetailsClient({
               Similar Government Schemes
             </h2>
             <p className="text-xs text-slate-500">
-              Uses pgvector cosine similarity when embeddings are indexed, otherwise deterministic scheme metadata.
+              Ranked with BharatGen Param 2 embeddings and pgvector cosine similarity.
             </p>
           </div>
 

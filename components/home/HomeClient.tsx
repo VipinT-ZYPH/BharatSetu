@@ -21,6 +21,7 @@ interface HomeClientProps {
 const CATEGORY_SUMMARIES: Record<SchemeCategory, string> = {
   Agriculture: 'Crop insurance, farmer income support, and solar irrigation subsidies.',
   Education: 'Post-matric scholarships, tuition waivers, and merit fellowships.',
+  Healthcare: 'Health coverage, treatment support, and public health services.',
   'Women and Child Welfare': 'Maternity benefits, girl child savings, and monthly financial aid.',
   'Business and Entrepreneurship': 'Collateral-free MUDRA credit, PMEGP subsidies, and MSME support.',
   Employment: 'Guaranteed rural wage work, skill certification, and placement aid.',
@@ -250,7 +251,7 @@ export default function HomeClient({
                 BharatGen Param 2 Embedding
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Queries are encoded into 1024-dimensional cross-lingual vectors to retrieve matching central and state scheme documents across languages.
+                Queries use Param 2 multilingual embeddings to retrieve matching central and state scheme documents across languages.
               </p>
             </div>
 

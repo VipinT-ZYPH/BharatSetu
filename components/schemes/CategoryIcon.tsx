@@ -4,6 +4,7 @@ import {
   Building2,
   GraduationCap,
   HeartHandshake,
+  HeartPulse,
   Home,
   Sprout,
   Users,
@@ -21,6 +22,8 @@ export default function CategoryIcon({ category, className = 'h-5 w-5' }: Catego
       return <Sprout className={className} />;
     case 'Education':
       return <GraduationCap className={className} />;
+    case 'Healthcare':
+      return <HeartPulse className={className} />;
     case 'Women and Child Welfare':
       return <Users className={className} />;
     case 'Business and Entrepreneurship':

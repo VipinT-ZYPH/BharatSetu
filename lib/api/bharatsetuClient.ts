@@ -12,6 +12,7 @@ import {
   EligibilityApiResponse,
   EligibilityProfile,
   EvaluationApiResponse,
+  LanguageCode,
   Scheme,
   SchemeDetailApiResponse,
   SchemesFilterParams,
@@ -125,6 +126,9 @@ export const bharatsetuApi = {
     if (filters?.category && filters.category !== 'All') {
       params.set('category', filters.category);
     }
+    if (filters?.language) {
+      params.set('language', filters.language);
+    }
     if (filters?.state && filters.state !== 'All' && filters.state !== 'All India') {
       params.set('state', filters.state);
     }
@@ -165,13 +169,19 @@ export const bharatsetuApi = {
    * GET /api/schemes/{id}
    * Retrieves complete structured metadata for a single government scheme.
    */
-  async getSchemeById(id: string): Promise<SchemeDetailApiResponse> {
+  async getSchemeById(
+    id: string,
+    language?: LanguageCode
+  ): Promise<SchemeDetailApiResponse> {
     if (isMockDataEnabled()) {
       return runMockSchemeById(id);
     }
 
+    const params = new URLSearchParams();
+    if (language) params.set('language', language);
+    const qs = params.toString();
     const raw = await requestFastApi<SchemeDetailApiResponse | Scheme>(
-      API_CONFIG.endpoints.schemeById(id)
+      `${API_CONFIG.endpoints.schemeById(id)}${qs ? `?${qs}` : ''}`
     );
 
     if ('scheme' in raw) {
@@ -185,13 +195,17 @@ export const bharatsetuApi = {
    * GET /api/schemes/{id}/similar
    * Retrieves semantically similar schemes computed via BharatGen Param 2 Embedding cosine similarity.
    */
-  async getSimilarSchemes(id: string, limit = 3): Promise<SimilarSchemesApiResponse> {
+  async getSimilarSchemes(
+    id: string,
+    limit = 3,
+    language: LanguageCode = 'en'
+  ): Promise<SimilarSchemesApiResponse> {
     if (isMockDataEnabled()) {
       return runMockSimilarSchemes(id, limit);
     }
 
     return requestFastApi<SimilarSchemesApiResponse>(
-      `${API_CONFIG.endpoints.similarSchemes(id)}?limit=${limit}`
+      `${API_CONFIG.endpoints.similarSchemes(id)}?limit=${limit}&language=${encodeURIComponent(language)}`
     );
   },
 
