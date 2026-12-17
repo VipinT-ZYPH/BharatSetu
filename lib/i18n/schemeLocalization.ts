@@ -262,7 +262,6 @@ export interface SchemeUiCopy {
   governmentLevel: string;
   unavailable: string;
   contentUnavailable: string;
-  translationNotice: string;
   relevance: string;
   match: string;
   portal: string;
@@ -294,8 +293,6 @@ export const SCHEME_UI_COPY: Record<LanguageCode, SchemeUiCopy> = {
     governmentLevel: 'Government Level',
     unavailable: 'Translation unavailable',
     contentUnavailable: 'This information is not available in the selected language.',
-    translationNotice:
-      'Translation not verified. Untranslated details are not shown.',
     relevance: 'Relevance',
     match: 'Match',
     portal: 'Portal',
@@ -325,8 +322,6 @@ export const SCHEME_UI_COPY: Record<LanguageCode, SchemeUiCopy> = {
     governmentLevel: 'सरकारी स्तर',
     unavailable: 'इस भाषा में अनुवाद उपलब्ध नहीं है',
     contentUnavailable: 'इस जानकारी का अनुवाद इस भाषा में उपलब्ध नहीं है।',
-    translationNotice:
-      'अनुवाद की पुष्टि नहीं हुई है। जिन विवरणों का अनुवाद उपलब्ध नहीं है, वे यहाँ नहीं दिखाए जाएँगे।',
     relevance: 'प्रासंगिकता',
     match: 'मेल',
     portal: 'पोर्टल',
@@ -356,8 +351,6 @@ export const SCHEME_UI_COPY: Record<LanguageCode, SchemeUiCopy> = {
     governmentLevel: 'शासन स्तर',
     unavailable: 'या भाषेत भाषांतर उपलब्ध नाही',
     contentUnavailable: 'या माहितीचे या भाषेत भाषांतर उपलब्ध नाही.',
-    translationNotice:
-      'भाषांतराची पडताळणी झालेली नाही. ज्या तपशीलांचे भाषांतर उपलब्ध नाही, ते येथे दाखवले जाणार नाहीत.',
     relevance: 'संबंधितता',
     match: 'जुळणी',
     portal: 'पोर्टल',

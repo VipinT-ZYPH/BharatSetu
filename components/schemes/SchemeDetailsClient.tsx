@@ -127,17 +127,6 @@ export default function SchemeDetailsClient({
     language === 'en'
       ? scheme.applicationProcedure
       : localized?.applicationProcedure || [];
-  const showTranslationNotice =
-    language !== 'en' &&
-    (localized?.verificationStatus !== 'verified' ||
-      !localized?.title?.trim() ||
-      !localized?.shortDescription?.trim() ||
-      !localized?.fullDescription?.trim() ||
-      !localized?.benefitHeadline?.trim() ||
-      !localized?.benefits?.length ||
-      !localized?.eligibilityCriteria?.length ||
-      !localized?.requiredDocuments?.length ||
-      !localized?.applicationProcedure?.length);
 
   return (
     <div lang={language} className="bg-slate-50/50 pb-16">
@@ -206,11 +195,6 @@ export default function SchemeDetailsClient({
           >
             {displayShortDescription}
           </p>
-          {showTranslationNotice && (
-            <p className="mt-2 text-xs text-amber-200">
-              {copy.translationNotice}
-            </p>
-          )}
         </div>
       </section>
 

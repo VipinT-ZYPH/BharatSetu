@@ -44,12 +44,6 @@ export default function SchemeCard({
     language === 'en'
       ? scheme.benefitHeadline
       : localized?.benefitHeadline?.trim() || copy.contentUnavailable;
-  const showTranslationNotice =
-    language !== 'en' &&
-    (localized?.verificationStatus !== 'verified' ||
-      !localized?.title?.trim() ||
-      !localized?.shortDescription?.trim() ||
-      !localized?.benefitHeadline?.trim());
 
   return (
     <article
@@ -109,12 +103,6 @@ export default function SchemeCard({
         >
           {displayDescription}
         </p>
-
-        {showTranslationNotice && (
-          <p lang={language} className="mt-2 text-xs text-amber-700">
-            {copy.translationNotice}
-          </p>
-        )}
 
         {/* Matched criteria if rendered from Eligibility Checker */}
         {matchedCriteria && matchedCriteria.length > 0 && (
