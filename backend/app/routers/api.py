@@ -209,7 +209,7 @@ async def get_evaluation(
         for category in SCHEME_CATEGORIES
     ]
     return EvaluationResponse(
-        model_name="BharatGen Param 2 Embedding (not configured)",
+        model_name="BharatGen Param 2 Embedding",
         embedding_dimensions=embedding_dimensions,
         index_engine="pgvector",
         total_indexed_schemes=total_schemes,

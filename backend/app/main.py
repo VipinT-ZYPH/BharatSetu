@@ -11,7 +11,7 @@ from app.config import get_settings
 from app.database import Base, engine
 from app.models import MultilingualDocument, Scheme
 from app.routers.api import router as api_router
-from app.services.embedding_provider import EmbeddingProviderNotConfigured
+from app.services.embedding_provider import EmbeddingProviderError
 
 logger = logging.getLogger("bharatsetu.api")
 
@@ -42,11 +42,14 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.exception_handler(EmbeddingProviderNotConfigured)
-async def embedding_provider_not_configured(
-    _: Request, error: EmbeddingProviderNotConfigured
+@app.exception_handler(EmbeddingProviderError)
+async def embedding_provider_error(
+    _: Request, error: EmbeddingProviderError
 ) -> JSONResponse:
-    return JSONResponse(status_code=503, content={"detail": str(error)})
+    return JSONResponse(
+        status_code=error.status_code,
+        content={"detail": str(error)},
+    )
 
 
 @app.exception_handler(SQLAlchemyError)

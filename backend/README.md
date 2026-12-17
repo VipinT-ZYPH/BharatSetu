@@ -1,6 +1,6 @@
 # BharatSetu API
 
-The backend is a separate FastAPI project and does not modify the React frontend. It uses PostgreSQL with the pgvector extension for optional embedding storage and retrieval. The only planned AI integration is BharatGen Param 2 Embedding; its adapter deliberately has no HTTP URL, authentication, request body, response parsing, or vector dimension until the official API documentation is supplied.
+The backend is a separate FastAPI project and does not modify the React frontend. It uses PostgreSQL with the pgvector extension for Param 2 embedding storage and semantic retrieval. BharatGen Param 2 Embedding is the only AI model used by the product.
 
 ## Requirements
 
@@ -56,6 +56,9 @@ The backend environment variables are:
 | `DATABASE_URL` | Yes for database endpoints | Local PostgreSQL URL with `CHANGE_ME` password | SQLAlchemy async PostgreSQL connection |
 | `CORS_ORIGINS` | No | `http://localhost:3000` | Comma-separated allowed browser origins |
 | `AUTO_CREATE_SCHEMA` | No | `true` | Create pgvector extension and SQLAlchemy tables at app startup |
+| `PARAM2_API_KEY` | Yes for embedding/search | None | BharatGen API bearer token; keep it private and out of source control |
+| `PARAM2_API_URL` | No | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Param 2 embeddings endpoint |
+| `PARAM2_API_TIMEOUT_SECONDS` | No | `30` | HTTP timeout for Param 2 requests |
 
 There are currently no Alembic migrations. The idempotent seed command initializes the extension and tables as well as inserting/updating the bundled scheme records:
 
@@ -63,7 +66,23 @@ There are currently no Alembic migrations. The idempotent seed command initializ
 python -m app.seed
 ```
 
-It seeds the 17-scheme snapshot in `data\schemes.json` and one English, Hindi, and Marathi text document per scheme. It does not generate embeddings.
+It seeds the 17-scheme snapshot in `data\schemes.json` and one English, Hindi, and Marathi text document per scheme. It does not call an AI model or generate embeddings.
+
+Copy the backend `.env.example` to `.env`, set `PARAM2_API_KEY`, and set `PARAM2_API_URL` if using a different official endpoint. The adapter sends `POST` requests with bearer authentication and `{"model":"param2-embedding","input":"text"}`. It parses the standard embeddings response from `data[0].embedding`, validates that it contains finite numeric values, and does not send language-specific fields or use another model.
+
+Generate vectors for documents whose embeddings are missing:
+
+```powershell
+python -m app.index_embeddings
+```
+
+Re-embed every existing multilingual document in-place (no document rows are inserted):
+
+```powershell
+python -m app.index_embeddings --reindex
+```
+
+Indexing finishes API requests before writing and commits the updates together. A failed API call leaves the database unchanged; database read/write failures are reported explicitly.
 
 Start the API from the `backend` directory:
 
@@ -77,18 +96,18 @@ The API is available at `http://127.0.0.1:8000`; interactive documentation is at
 
 - `GET /api/schemes`: paginated scheme listing with `category`, `state`, `featured`, `search`, `page`, and `page_size` filters.
 - `GET /api/schemes/{id}`: returns a scheme by ID or slug.
-- `GET /api/schemes/{id}/similar`: ranks schemes by indexed pgvector cosine similarity when both sides have vectors; otherwise uses deterministic category/benefit metadata similarity. No AI model or reranker is used for the fallback.
+- `GET /api/schemes/{id}/similar`: ranks schemes by indexed Param 2 pgvector cosine similarity. It returns an explicit service-unavailable error when the target or multilingual index is not embedded; there is no metadata-scoring fallback.
 - `POST /api/eligibility/check`: deterministic Python rules; it does not call an AI model.
-- `POST /api/search`: the route and retrieval pipeline are present, but currently returns HTTP 503 because the Param 2 adapter is intentionally unconfigured. It will not use mock, lexical, or alternate-model results as a success-shaped fallback.
+- `POST /api/search`: embeds the query with Param 2 and ranks multilingual documents using pgvector cosine distance. It fails clearly if the API key is missing, the API response is invalid, or the document index is unavailable; there is no mock, lexical, metadata, or alternate-model fallback.
 - `GET /api/evaluation`: returns the frontend's evaluation response shape using actual scheme/document counts. Quality metrics remain zero and `lastEvaluatedDate` is empty until a labeled evaluation set is integrated; no benchmark figures are fabricated.
 
 All responses use the existing frontend camelCase fields and return `source: "fastapi"`. There are no public scheme write endpoints. Scheme content is populated only through the seed command.
 
 ## Multilingual documents and embeddings
 
-Seeding stores one document for each available English, Hindi, and Marathi translation. Document vectors are nullable `vector` columns with no declared dimension; no vector dimension is assumed. The seed command does not make embedding requests or create vectors.
+Seeding stores one document for each available English, Hindi, and Marathi translation. Document vectors are nullable `vector` columns with no declared dimension; returned vector dimensions are validated against the existing index rather than hardcoded.
 
-`app/services/embedding_provider.py` isolates the Param 2 contract. Its current implementation raises an explicit not-configured error. After the official documentation is supplied, implement the provider's HTTP contract only in that module; search and vector retrieval already consume the provider interface.
+`app/services/embedding_provider.py` implements the asynchronous Param 2 HTTP client. Search embeds every query with Param 2 before running cosine similarity; the indexing command fills or reindexes the existing multilingual rows. Only the Param 2 model is used.
 
 ## Checks
 
