@@ -36,6 +36,13 @@ async function requestFastApi<T>(endpoint: string, options?: RequestInit): Promi
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
+  const requestSignal = options?.signal;
+  const abortRequest = () => controller.abort();
+  if (requestSignal?.aborted) {
+    controller.abort();
+  } else {
+    requestSignal?.addEventListener('abort', abortRequest, { once: true });
+  }
 
   try {
     const response = await fetch(`${API_CONFIG.baseUrl}${endpoint}`, {
@@ -94,6 +101,7 @@ async function requestFastApi<T>(endpoint: string, options?: RequestInit): Promi
     });
   } finally {
     clearTimeout(timer);
+    requestSignal?.removeEventListener('abort', abortRequest);
   }
 }
 
@@ -102,7 +110,10 @@ export const bharatsetuApi = {
    * POST /api/search
    * Semantic multilingual search powered exclusively by BharatGen Param 2 Embedding on FastAPI.
    */
-  async searchSchemes(request: SearchRequest): Promise<SearchApiResponse> {
+  async searchSchemes(
+    request: SearchRequest,
+    signal?: AbortSignal
+  ): Promise<SearchApiResponse> {
     if (isMockDataEnabled()) {
       return runMockSearch(request);
     }
@@ -110,6 +121,7 @@ export const bharatsetuApi = {
     return requestFastApi<SearchApiResponse>(API_CONFIG.endpoints.search, {
       method: 'POST',
       body: JSON.stringify(request),
+      signal,
     });
   },
 

@@ -17,8 +17,11 @@ export interface LocalizedUiCopy {
   heroSubheading: string;
   searchPlaceholder: string;
   searchButton: string;
+  queryLanguageLabel: string;
   stateLabel: string;
   categoryLabel: string;
+  allCategoriesLabel: string;
+  allSectorsLabel: string;
   sampleQueriesLabel: string;
   sampleQueries: { label: string; query: string; category?: string }[];
 }
@@ -31,8 +34,11 @@ export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
     searchPlaceholder:
       'Describe your situation (e.g., "small farmer needing crop insurance or ₹6,000 yearly support")',
     searchButton: 'Search Schemes',
+    queryLanguageLabel: 'Query Language',
     stateLabel: 'State / UT',
     categoryLabel: 'Category',
+    allCategoriesLabel: 'All Categories',
+    allSectorsLabel: 'All Sectors',
     sampleQueriesLabel: 'Try a sample query:',
     sampleQueries: [
       {
@@ -56,8 +62,11 @@ export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
     searchPlaceholder:
       'अपनी आवश्यकता लिखें (जैसे: "छोटे किसान के लिए फसल बीमा और सालाना आर्थिक सहायता")',
     searchButton: 'योजनाएं खोजें',
+    queryLanguageLabel: 'खोज की भाषा',
     stateLabel: 'राज्य / केंद्रशासित प्रदेश',
     categoryLabel: 'श्रेणी',
+    allCategoriesLabel: 'सभी श्रेणियां',
+    allSectorsLabel: 'सभी क्षेत्र',
     sampleQueriesLabel: 'उदाहरण खोजें:',
     sampleQueries: [
       {
@@ -81,8 +90,11 @@ export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
     searchPlaceholder:
       'तुमची गरज लिहा (उदा. "लहान शेतकऱ्यासाठी पीक विमा किंवा वार्षिक आर्थिक मदत")',
     searchButton: 'योजना शोधा',
+    queryLanguageLabel: 'शोधाची भाषा',
     stateLabel: 'राज्य / केंद्रशासित प्रदेश',
     categoryLabel: 'श्रेणी',
+    allCategoriesLabel: 'सर्व श्रेणी',
+    allSectorsLabel: 'सर्व क्षेत्रे',
     sampleQueriesLabel: 'उदाहरण शोध:',
     sampleQueries: [
       {

@@ -97,6 +97,55 @@ def test_param2_provider_reports_api_status_failure() -> None:
     asyncio.run(run())
 
 
+def test_param2_provider_retries_temporary_connection_failure() -> None:
+    attempts = 0
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise httpx.ConnectError("Temporary DNS failure", request=request)
+        return httpx.Response(200, json={"data": [{"embedding": [0.25]}]})
+
+    async def run() -> list[float]:
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(handle)
+        ) as client:
+            provider = Param2EmbeddingProvider(
+                settings=_settings(),
+                http_client=client,
+            )
+            return await provider.embed("query", "en")
+
+    assert asyncio.run(run()) == [0.25]
+    assert attempts == 2
+
+
+def test_param2_provider_reports_exhausted_connection_retries() -> None:
+    attempts = 0
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        raise httpx.ConnectError("DNS unavailable", request=request)
+
+    async def run() -> None:
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(handle)
+        ) as client:
+            provider = Param2EmbeddingProvider(
+                settings=_settings(),
+                http_client=client,
+            )
+            with pytest.raises(
+                EmbeddingProviderAPIError, match="after 3 attempts"
+            ):
+                await provider.embed("query", "en")
+
+    asyncio.run(run())
+    assert attempts == 3
+
+
 def test_param2_provider_rejects_malformed_embedding_response() -> None:
     def handle(_: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json={"data": [{"embedding": [0.1, "bad"]}]})

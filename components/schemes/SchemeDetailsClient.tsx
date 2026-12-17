@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   CalendarCheck,
@@ -16,26 +17,38 @@ import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
 import { normalizeApiError } from '@/lib/api/errors';
 import { LanguageCode, Scheme, SimilarSchemeItem } from '@/lib/api/types';
 import { SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
+import {
+  localizeBenefitType,
+  localizeCategory,
+  localizeGovernmentLevel,
+  localizeOrganization,
+  localizeState,
+  SCHEME_UI_COPY,
+} from '@/lib/i18n/schemeLocalization';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
 import { cn } from '@/lib/utils';
 
 interface SchemeDetailsClientProps {
   scheme: Scheme | null;
+  initialLanguage?: LanguageCode;
   initialSimilarSchemes?: SimilarSchemeItem[];
   initialError?: string | null;
 }
 
 export default function SchemeDetailsClient({
   scheme,
+  initialLanguage = 'en',
   initialSimilarSchemes = [],
   initialError = null,
 }: SchemeDetailsClientProps) {
-  const [language, setLanguage] = useState<LanguageCode>('en');
+  const router = useRouter();
+  const [language, setLanguage] = useState<LanguageCode>(initialLanguage);
   const [similarSchemes, setSimilarSchemes] = useState<SimilarSchemeItem[]>(initialSimilarSchemes);
   const [similarLoading, setSimilarLoading] = useState(false);
   const [similarError, setSimilarError] = useState<string | null>(null);
   const [similarRetryTick, setSimilarRetryTick] = useState(0);
+  const copy = SCHEME_UI_COPY[language];
 
   useEffect(() => {
     if (!scheme || (initialSimilarSchemes.length > 0 && similarRetryTick === 0)) {
@@ -79,7 +92,7 @@ export default function SchemeDetailsClient({
           className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#0B1F3B] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to Scheme Search</span>
+          <span>{copy.backToSearch}</span>
         </Link>
         <ApiErrorState
           title="Scheme details unavailable"
@@ -89,40 +102,45 @@ export default function SchemeDetailsClient({
     );
   }
 
-  const localized = scheme.translations?.[language];
+  const localized = language === 'en' ? undefined : scheme.translations?.[language];
   const displayTitle =
-    language !== 'en' && localized?.title ? localized.title : scheme.title;
+    language === 'en' ? scheme.title : localized?.title?.trim() || copy.unavailable;
   const displayShortDescription =
-    language !== 'en' && localized?.shortDescription
-      ? localized.shortDescription
-      : scheme.shortDescription;
+    language === 'en'
+      ? scheme.shortDescription
+      : localized?.shortDescription?.trim() || copy.contentUnavailable;
   const displayFullDescription =
-    language !== 'en' && localized?.fullDescription
-      ? localized.fullDescription
-      : scheme.fullDescription;
+    language === 'en'
+      ? scheme.fullDescription
+      : localized?.fullDescription?.trim() || copy.contentUnavailable;
   const displayBenefitHeadline =
-    language !== 'en' && localized?.benefitHeadline
-      ? localized.benefitHeadline
-      : scheme.benefitHeadline;
+    language === 'en'
+      ? scheme.benefitHeadline
+      : localized?.benefitHeadline?.trim() || copy.contentUnavailable;
   const displayBenefits =
-    language !== 'en' && localized?.benefits ? localized.benefits : scheme.benefits;
+    language === 'en' ? scheme.benefits : localized?.benefits || [];
   const displayEligibility =
-    language !== 'en' && localized?.eligibilityCriteria
-      ? localized.eligibilityCriteria
-      : scheme.eligibilityCriteria;
+    language === 'en' ? scheme.eligibilityCriteria : localized?.eligibilityCriteria || [];
   const displayDocuments =
-    language !== 'en' && localized?.requiredDocuments
-      ? localized.requiredDocuments
-      : scheme.requiredDocuments;
+    language === 'en' ? scheme.requiredDocuments : localized?.requiredDocuments || [];
   const displayApplicationProcedure =
-    language !== 'en' && localized?.applicationProcedure
-      ? localized.applicationProcedure
-      : scheme.applicationProcedure;
+    language === 'en'
+      ? scheme.applicationProcedure
+      : localized?.applicationProcedure || [];
   const showTranslationNotice =
-    language !== 'en' && localized?.verificationStatus !== 'verified';
+    language !== 'en' &&
+    (localized?.verificationStatus !== 'verified' ||
+      !localized?.title?.trim() ||
+      !localized?.shortDescription?.trim() ||
+      !localized?.fullDescription?.trim() ||
+      !localized?.benefitHeadline?.trim() ||
+      !localized?.benefits?.length ||
+      !localized?.eligibilityCriteria?.length ||
+      !localized?.requiredDocuments?.length ||
+      !localized?.applicationProcedure?.length);
 
   return (
-    <div className="bg-slate-50/50 pb-16">
+    <div lang={language} className="bg-slate-50/50 pb-16">
       {/* Top Institutional Header */}
       <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -132,19 +150,27 @@ export default function SchemeDetailsClient({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>Back to Scheme Search</span>
+              <span>{copy.backToSearch}</span>
             </Link>
 
             <div
               role="group"
-              aria-label="Preview summary language"
+              aria-label={copy.previewLanguage}
               className="inline-flex items-center gap-1 rounded-lg bg-white/10 p-1"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
                 <button
                   key={lang.code}
                   type="button"
-                  onClick={() => setLanguage(lang.code)}
+                  onClick={() => {
+                    setLanguage(lang.code);
+                    router.replace(
+                      lang.code === 'en'
+                        ? `/schemes/${scheme.slug}`
+                        : `/schemes/${scheme.slug}?lang=${lang.code}`,
+                      { scroll: false }
+                    );
+                  }}
                   className={cn(
                     'rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0',
                     language === lang.code
@@ -160,11 +186,11 @@ export default function SchemeDetailsClient({
 
           {/* Unboxed Metadata Line */}
           <p className="mt-6 text-xs font-medium text-slate-300">
-            <span>{scheme.category}</span>
+            <span>{localizeCategory(scheme.category, language)}</span>
             <span className="mx-2" aria-hidden="true">·</span>
-            <span>{scheme.ministry}</span>
+            <span>{localizeOrganization(scheme.ministry, language)}</span>
             <span className="mx-2" aria-hidden="true">·</span>
-            <span>{scheme.applicableState}</span>
+            <span>{localizeState(scheme.applicableState, language)}</span>
           </p>
 
           <h1
@@ -174,12 +200,6 @@ export default function SchemeDetailsClient({
             {displayTitle}
           </h1>
 
-          {language !== 'en' && (
-            <p lang="en" className="mt-1.5 text-sm font-medium text-slate-300">
-              {scheme.title}
-            </p>
-          )}
-
           <p
             lang={language}
             className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200"
@@ -188,7 +208,7 @@ export default function SchemeDetailsClient({
           </p>
           {showTranslationNotice && (
             <p className="mt-2 text-xs text-amber-200">
-              This translation is unverified. Missing details are shown in English.
+              {copy.translationNotice}
             </p>
           )}
         </div>
@@ -201,7 +221,7 @@ export default function SchemeDetailsClient({
           <div className="space-y-8 lg:col-span-8">
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-                Scheme Overview
+                {copy.schemeOverview}
               </h2>
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
                 {displayFullDescription}
@@ -212,73 +232,91 @@ export default function SchemeDetailsClient({
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-5 w-5 text-[#157A42]" />
                 <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-                  Benefits Provided
+                  {copy.benefitsProvided}
                 </h2>
               </div>
               <p className="mt-2 text-sm font-semibold text-[#157A42]">
                 {displayBenefitHeadline}
               </p>
-              <ul className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-                {displayBenefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#157A42] shrink-0" aria-hidden="true" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
+              {displayBenefits.length ? (
+                <ul className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+                  {displayBenefits.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#157A42] shrink-0" aria-hidden="true" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                  {copy.contentUnavailable}
+                </p>
+              )}
             </section>
 
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <ListChecks className="h-5 w-5 text-[#0B1F3B]" />
                 <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-                  Eligibility Criteria
+                  {copy.eligibilityCriteria}
                 </h2>
               </div>
-              <ul className="mt-4 space-y-3">
-                {displayEligibility.map((criterion) => (
-                  <li key={criterion} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#0B1F3B] shrink-0" />
-                    <span>{criterion}</span>
-                  </li>
-                ))}
-              </ul>
+              {displayEligibility.length ? (
+                <ul className="mt-4 space-y-3">
+                  {displayEligibility.map((criterion) => (
+                    <li key={criterion} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#0B1F3B] shrink-0" />
+                      <span>{criterion}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm text-slate-600">{copy.contentUnavailable}</p>
+              )}
             </section>
 
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <FileText className="h-5 w-5 text-[#0B1F3B]" />
                 <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-                  Required Documents
+                  {copy.requiredDocuments}
                 </h2>
               </div>
-              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {displayDocuments.map((doc) => (
-                  <li
-                    key={doc}
-                    className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm text-slate-700"
-                  >
-                    <FileText className="mt-0.5 h-4 w-4 text-slate-500 shrink-0" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
+              {displayDocuments.length ? (
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {displayDocuments.map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-sm text-slate-700"
+                    >
+                      <FileText className="mt-0.5 h-4 w-4 text-slate-500 shrink-0" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm text-slate-600">{copy.contentUnavailable}</p>
+              )}
             </section>
 
             <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-                Application Procedure
+                {copy.applicationProcedure}
               </h2>
-              <ol className="mt-5 space-y-4">
-                {displayApplicationProcedure.map((step, idx) => (
-                  <li key={step} className="flex items-start gap-4">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1F3B] font-mono text-xs font-semibold text-white shrink-0 tabular-nums">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p className="pt-0.5 text-sm leading-relaxed text-slate-700">{step}</p>
-                  </li>
-                ))}
-              </ol>
+              {displayApplicationProcedure.length ? (
+                <ol className="mt-5 space-y-4">
+                  {displayApplicationProcedure.map((step, idx) => (
+                    <li key={step} className="flex items-start gap-4">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1F3B] font-mono text-xs font-semibold text-white shrink-0 tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <p className="pt-0.5 text-sm leading-relaxed text-slate-700">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="mt-5 text-sm text-slate-600">{copy.contentUnavailable}</p>
+              )}
             </section>
           </div>
 
@@ -286,37 +324,44 @@ export default function SchemeDetailsClient({
           <aside className="space-y-6 lg:col-span-4">
             <div className="rounded-xl border border-slate-200 bg-white p-6">
               <h2 className="font-display text-base font-bold text-[#0B1F3B]">
-                Official Portal & Verification
+                {copy.officialPortalVerification}
               </h2>
 
               <dl className="mt-4 divide-y divide-slate-100 text-sm">
                 <div className="py-3">
                   <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                     <Landmark className="h-3.5 w-3.5" />
-                    <span>Implementing Department</span>
+                    <span>{copy.implementingDepartment}</span>
                   </dt>
-                  <dd className="mt-1 font-medium text-slate-900">{scheme.department}</dd>
+                  <dd className="mt-1 font-medium text-slate-900">
+                    {localizeOrganization(scheme.department, language)}
+                  </dd>
                 </div>
 
                 <div className="py-3">
                   <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                     <MapPin className="h-3.5 w-3.5" />
-                    <span>Applicable Jurisdiction</span>
+                    <span>{copy.applicableJurisdiction}</span>
                   </dt>
                   <dd className="mt-1 font-medium text-slate-900">
-                    {scheme.applicableState} ({scheme.governmentLevel})
+                    {localizeState(scheme.applicableState, language)} (
+                    {localizeGovernmentLevel(scheme.governmentLevel, language)})
                   </dd>
                 </div>
 
                 <div className="py-3">
-                  <dt className="text-xs font-medium text-slate-500">Benefit Classification</dt>
-                  <dd className="mt-1 font-medium text-slate-900">{scheme.benefitType}</dd>
+                  <dt className="text-xs font-medium text-slate-500">
+                    {copy.benefitClassification}
+                  </dt>
+                  <dd className="mt-1 font-medium text-slate-900">
+                    {localizeBenefitType(scheme.benefitType, language)}
+                  </dd>
                 </div>
 
                 <div className="py-3">
                   <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                     <CalendarCheck className="h-3.5 w-3.5 text-[#157A42]" />
-                    <span>Last Verified Date</span>
+                    <span>{copy.lastVerifiedDate}</span>
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-medium text-[#157A42] tabular-nums">
                     {scheme.lastVerifiedDate}
@@ -331,7 +376,7 @@ export default function SchemeDetailsClient({
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D96B27] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C25A1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B27]"
                 >
-                  <span>Visit Official Government Website</span>
+                  <span>{copy.visitOfficialWebsite}</span>
                   <ExternalLink className="h-4 w-4" />
                 </a>
 
@@ -339,7 +384,7 @@ export default function SchemeDetailsClient({
                   href="/eligibility"
                   className="flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-[#0B1F3B] transition-colors hover:bg-slate-50"
                 >
-                  Check Your Eligibility Profile
+                  {copy.checkEligibility}
                 </Link>
               </div>
             </div>
@@ -350,10 +395,10 @@ export default function SchemeDetailsClient({
         <section className="mt-14 border-t border-slate-200 pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-xl font-bold text-[#0B1F3B]">
-              Similar Government Schemes
+              {copy.similarSchemes}
             </h2>
             <p className="text-xs text-slate-500">
-              Ranked with BharatGen Param 2 embeddings and pgvector cosine similarity.
+              {copy.similarRanking}
             </p>
           </div>
 

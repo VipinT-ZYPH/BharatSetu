@@ -12,7 +12,8 @@ import {
   Scheme,
   SchemeCategory,
 } from '@/lib/api/types';
-import { SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
+import { SUPPORTED_LANGUAGES, UI_COPY_BY_LANGUAGE } from '@/lib/i18n/translations';
+import { localizeCategory, localizeState } from '@/lib/i18n/schemeLocalization';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
@@ -44,6 +45,7 @@ export default function ExploreSchemesClient({
   );
   const [selectedState, setSelectedState] = useState<string>('All India');
   const [filterText, setFilterText] = useState('');
+  const uiCopy = UI_COPY_BY_LANGUAGE[language];
 
   const handleRetryFetch = async () => {
     setIsLoading(true);
@@ -133,7 +135,7 @@ export default function ExploreSchemesClient({
                 : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
             )}
           >
-            <span>All Sectors</span>
+            <span>{uiCopy.allSectorsLabel}</span>
             <span className="font-mono tabular-nums opacity-75">{schemes.length}</span>
           </button>
 
@@ -152,7 +154,7 @@ export default function ExploreSchemesClient({
                 )}
               >
                 <CategoryIcon category={category} className="h-3.5 w-3.5" />
-                <span>{category}</span>
+                <span>{localizeCategory(category, language)}</span>
                 <span className="font-mono tabular-nums opacity-75">
                   {categoryCounts[category] || 0}
                 </span>
@@ -213,7 +215,7 @@ export default function ExploreSchemesClient({
             >
               {INDIAN_STATES.map((st) => (
                 <option key={st} value={st}>
-                  {st}
+                  {localizeState(st, language)}
                 </option>
               ))}
             </select>

@@ -10,6 +10,7 @@ import {
   SchemeCategory,
 } from '@/lib/api/types';
 import { SUPPORTED_LANGUAGES, UI_COPY_BY_LANGUAGE } from '@/lib/i18n/translations';
+import { localizeCategory, localizeState } from '@/lib/i18n/schemeLocalization';
 import { cn } from '@/lib/utils';
 
 interface SearchInterfaceProps {
@@ -80,12 +81,12 @@ export default function SearchInterface({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <Globe className="h-4 w-4 text-[#0B1F3B]" />
-          <span>Query Language</span>
+          <span>{copy.queryLanguageLabel}</span>
         </div>
 
         <div
           role="group"
-          aria-label="Select Search Language"
+          aria-label={copy.queryLanguageLabel}
           className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-1"
         >
           {SUPPORTED_LANGUAGES.map((lang) => {
@@ -155,13 +156,14 @@ export default function SearchInterface({
             </label>
             <select
               id="bharatsetu-state-select"
+              lang={language}
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
               className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#0B1F3B] focus:outline-none"
             >
               {INDIAN_STATES.map((stateName) => (
                 <option key={stateName} value={stateName}>
-                  {stateName}
+                  {localizeState(stateName, language)}
                 </option>
               ))}
             </select>
@@ -177,14 +179,15 @@ export default function SearchInterface({
             </label>
             <select
               id="bharatsetu-category-select"
+              lang={language}
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as SchemeCategory | 'All')}
               className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#0B1F3B] focus:outline-none"
             >
-              <option value="All">All Categories</option>
+              <option value="All">{copy.allCategoriesLabel}</option>
               {SCHEME_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat}
+                  {localizeCategory(cat, language)}
                 </option>
               ))}
             </select>

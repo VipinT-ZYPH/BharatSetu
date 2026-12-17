@@ -18,6 +18,12 @@ import {
   SchemeCategory,
   SearchApiResponse,
 } from '@/lib/api/types';
+import {
+  localizeCategory,
+  localizeGovernmentLevel,
+  localizeState,
+  SCHEME_UI_COPY,
+} from '@/lib/i18n/schemeLocalization';
 import SearchInterface from '@/components/search/SearchInterface';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
@@ -73,10 +79,12 @@ export default function SearchResultsClient() {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
 
     async function runSearch() {
       setIsLoading(true);
       setErrorMsg(null);
+      setResponse(null);
       try {
         const res = await bharatsetuApi.searchSchemes({
           query,
@@ -87,7 +95,7 @@ export default function SearchResultsClient() {
           sortBy,
           page,
           pageSize: PAGE_SIZE,
-        });
+        }, controller.signal);
         if (!cancelled) {
           setResponse(res);
         }
@@ -109,6 +117,7 @@ export default function SearchResultsClient() {
     runSearch();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [query, language, selectedState, selectedCategory, govLevelFilter, sortBy, page, retryCounter]);
 
@@ -157,6 +166,7 @@ export default function SearchResultsClient() {
   };
 
   const displayedResults = response?.results || [];
+  const copy = SCHEME_UI_COPY[language];
   const totalResults = response?.totalResults || 0;
   const totalPages = response?.totalPages || 1;
   const currentPage = response?.page || page;
@@ -223,7 +233,7 @@ export default function SearchResultsClient() {
               <div className="mt-4 space-y-5">
                 {/* Category Filter */}
                 <div>
-                  <p className="text-xs font-semibold text-slate-700">Sector Category</p>
+                  <p className="text-xs font-semibold text-slate-700">{copy.categoryLabel}</p>
                   <div className="mt-2 flex flex-col gap-1">
                     {(['All', ...SCHEME_CATEGORIES] as const).map((cat) => {
                       const active = selectedCategory === cat;
@@ -248,7 +258,9 @@ export default function SearchResultsClient() {
                               : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B1F3B]'
                           }`}
                         >
-                          <span className="truncate">{cat === 'All' ? 'All Categories' : cat}</span>
+                          <span className="truncate">
+                            {cat === 'All' ? copy.allCategories : localizeCategory(cat, language)}
+                          </span>
                         </button>
                       );
                     })}
@@ -258,10 +270,11 @@ export default function SearchResultsClient() {
                 {/* State Filter */}
                 <div className="border-t border-slate-100 pt-4">
                   <label htmlFor="refine-state" className="block text-xs font-semibold text-slate-700">
-                    Applicable State / UT
+                    {copy.applicableJurisdiction}
                   </label>
                   <select
                     id="refine-state"
+                    lang={language}
                     value={selectedState}
                     onChange={(e) => {
                       const nextState = e.target.value;
@@ -279,7 +292,7 @@ export default function SearchResultsClient() {
                   >
                     {INDIAN_STATES.map((st) => (
                       <option key={st} value={st}>
-                        {st}
+                        {localizeState(st, language)}
                       </option>
                     ))}
                   </select>
@@ -287,7 +300,7 @@ export default function SearchResultsClient() {
 
                 {/* Government Level Filter */}
                 <div className="border-t border-slate-100 pt-4">
-                  <p className="text-xs font-semibold text-slate-700">Government Level</p>
+                  <p className="text-xs font-semibold text-slate-700">{copy.governmentLevel}</p>
                   <div className="mt-2 grid grid-cols-2 gap-1.5">
                     {(['All', 'Central', 'Centrally Sponsored', 'State'] as const).map((lvl) => (
                       <button
@@ -303,7 +316,9 @@ export default function SearchResultsClient() {
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                         }`}
                       >
-                        {lvl === 'Centrally Sponsored' ? 'Joint' : lvl}
+                        {lvl === 'All'
+                          ? copy.all
+                          : localizeGovernmentLevel(lvl, language)}
                       </button>
                     ))}
                   </div>
@@ -320,6 +335,8 @@ export default function SearchResultsClient() {
                 <p className="text-sm font-semibold text-[#0B1F3B]">
                   {isLoading ? (
                     'Searching indexed schemes...'
+                  ) : errorMsg ? (
+                    'Search temporarily unavailable'
                   ) : (
                     <>
                       <span className="font-mono tabular-nums">{totalResults}</span>{' '}

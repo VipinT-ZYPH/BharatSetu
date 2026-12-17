@@ -1,3 +1,4 @@
+import asyncio
 from math import isfinite
 from typing import Protocol
 
@@ -34,6 +35,7 @@ class EmbeddingProvider(Protocol):
 
 class Param2EmbeddingProvider:
     model = "param2-embedding"
+    connection_retries = 2
 
     def __init__(
         self,
@@ -64,18 +66,19 @@ class Param2EmbeddingProvider:
                 async with httpx.AsyncClient(
                     timeout=self.settings.param2_api_timeout_seconds
                 ) as client:
-                    response = await client.post(
-                        self.settings.param2_api_url,
-                        json=request,
-                        headers=headers,
+                    response = await self._post_with_retries(
+                        client, request, headers
                     )
             else:
-                response = await self.http_client.post(
-                    self.settings.param2_api_url,
-                    json=request,
-                    headers=headers,
+                response = await self._post_with_retries(
+                    self.http_client, request, headers
                 )
             response.raise_for_status()
+        except httpx.ConnectError as error:
+            raise EmbeddingProviderAPIError(
+                "Could not connect to the BharatGen Param 2 API after "
+                f"{self.connection_retries + 1} attempts."
+            ) from error
         except httpx.TimeoutException as error:
             raise EmbeddingProviderAPIError(
                 "The BharatGen Param 2 API request timed out."
@@ -87,7 +90,7 @@ class Param2EmbeddingProvider:
             ) from error
         except httpx.RequestError as error:
             raise EmbeddingProviderAPIError(
-                "Could not connect to the BharatGen Param 2 API."
+                "The BharatGen Param 2 API request failed due to a network error."
             ) from error
 
         try:
@@ -126,6 +129,25 @@ class Param2EmbeddingProvider:
                 "The BharatGen Param 2 API returned an invalid embedding vector."
             )
         return [float(value) for value in values]
+
+    async def _post_with_retries(
+        self,
+        client: httpx.AsyncClient,
+        request: dict[str, str],
+        headers: dict[str, str],
+    ) -> httpx.Response:
+        for attempt in range(self.connection_retries + 1):
+            try:
+                return await client.post(
+                    self.settings.param2_api_url,
+                    json=request,
+                    headers=headers,
+                )
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                if attempt == self.connection_retries:
+                    raise
+                await asyncio.sleep(0.25 * (2**attempt))
+        raise RuntimeError("Param 2 connection retry loop ended unexpectedly.")
 
 
 embedding_provider: EmbeddingProvider = Param2EmbeddingProvider()
