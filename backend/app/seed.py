@@ -8,10 +8,10 @@ from sqlalchemy import select
 
 from app.database import Base, SessionFactory, engine
 from app.models import MultilingualDocument, Scheme
-from app.schemas import SchemeResponse
+from app.schemas import SUPPORTED_LANGUAGES, SchemeResponse
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "schemes.json"
-LANGUAGES = ("en", "hi", "mr")
+LANGUAGES = tuple(code for code, _, _ in SUPPORTED_LANGUAGES)
 
 
 def _document_content(scheme: dict[str, Any], language: str) -> str:

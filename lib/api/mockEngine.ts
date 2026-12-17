@@ -59,7 +59,7 @@ function computeMockRelevanceScore(scheme: Scheme, query: string, language: Lang
   const queryTokens = tokenize(trimmed);
   const expandedQuery = expandTokensWithCrossLingualConcepts(queryTokens);
 
-  const langText = scheme.translations[language];
+  const langText = scheme.translations[language] ?? {};
   const allSearchableText = [
     scheme.title,
     scheme.shortDescription,
@@ -68,15 +68,11 @@ function computeMockRelevanceScore(scheme: Scheme, query: string, language: Lang
     scheme.department,
     scheme.applicableState,
     scheme.benefitHeadline,
-    scheme.translations.en.title,
-    scheme.translations.en.shortDescription,
-    ...(scheme.translations.en.keywords || []),
-    scheme.translations.hi.title,
-    scheme.translations.hi.shortDescription,
-    ...(scheme.translations.hi.keywords || []),
-    scheme.translations.mr.title,
-    scheme.translations.mr.shortDescription,
-    ...(scheme.translations.mr.keywords || []),
+    ...Object.values(scheme.translations).flatMap((translation) => [
+      translation?.title,
+      translation?.shortDescription,
+      ...(translation?.keywords || []),
+    ]),
   ]
     .join(' ')
     .toLowerCase();
@@ -270,7 +266,9 @@ export function runMockSimilarSchemes(idOrSlug: string, limit = 3): SimilarSchem
   }
 
   const targetKeywords = new Set([
-    ...(target.translations.en.keywords || []),
+    ...Object.values(target.translations).flatMap(
+      (translation) => translation?.keywords || []
+    ),
     target.category.toLowerCase(),
     target.benefitType.toLowerCase(),
   ]);
@@ -281,9 +279,9 @@ export function runMockSimilarSchemes(idOrSlug: string, limit = 3): SimilarSchem
       if (candidate.benefitType === target.benefitType) score += 0.08;
       if (candidate.applicableState === target.applicableState) score += 0.05;
 
-      const overlap = (candidate.translations.en.keywords || []).filter((kw) =>
-        targetKeywords.has(kw)
-      ).length;
+      const overlap = Object.values(candidate.translations)
+        .flatMap((translation) => translation?.keywords || [])
+        .filter((kw) => targetKeywords.has(kw)).length;
       score += Math.min(0.12, overlap * 0.03);
 
       return {

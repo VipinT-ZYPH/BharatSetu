@@ -7,7 +7,7 @@ import {
   localizeGovernmentLevel,
   localizeOrganization,
   localizeState,
-  SCHEME_UI_COPY,
+  getSchemeUiCopy,
 } from '@/lib/i18n/schemeLocalization';
 import { cn } from '@/lib/utils';
 
@@ -29,7 +29,7 @@ export default function SchemeCard({
   className,
 }: SchemeCardProps) {
   const localized = language === 'en' ? undefined : scheme.translations?.[language];
-  const copy = SCHEME_UI_COPY[language];
+  const copy = getSchemeUiCopy(language);
   const schemeHref =
     language === 'en'
       ? `/schemes/${scheme.slug}`

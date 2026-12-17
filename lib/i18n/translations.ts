@@ -4,12 +4,21 @@ export interface LanguageOption {
   code: LanguageCode;
   name: string;
   nativeName: string;
+  uiTranslationAvailable: boolean;
 }
 
 export const SUPPORTED_LANGUAGES: LanguageOption[] = [
-  { code: 'en', name: 'English', nativeName: 'English' },
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
-  { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
+  { code: 'en', name: 'English', nativeName: 'English', uiTranslationAvailable: true },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', uiTranslationAvailable: true },
+  { code: 'mr', name: 'Marathi', nativeName: 'मराठी', uiTranslationAvailable: true },
+  { code: 'bn', name: 'Bengali', nativeName: 'বাংলা', uiTranslationAvailable: false },
+  { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்', uiTranslationAvailable: false },
+  { code: 'te', name: 'Telugu', nativeName: 'తెలుగు', uiTranslationAvailable: false },
+  { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ', uiTranslationAvailable: false },
+  { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી', uiTranslationAvailable: false },
+  { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം', uiTranslationAvailable: false },
+  { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼ିଆ', uiTranslationAvailable: false },
+  { code: 'sa', name: 'Sanskrit', nativeName: 'संस्कृतम्', uiTranslationAvailable: false },
 ];
 
 export interface LocalizedUiCopy {
@@ -26,11 +35,11 @@ export interface LocalizedUiCopy {
   sampleQueries: { label: string; query: string; category?: string }[];
 }
 
-export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
+export const UI_COPY_BY_LANGUAGE: Partial<Record<LanguageCode, LocalizedUiCopy>> = {
   en: {
     heroHeadline: 'Government Benefits. One Search. Every Language.',
     heroSubheading:
-      'Describe your needs in plain English, Hindi, or Marathi to discover relevant central and state welfare schemes.',
+      'Describe your needs in any of 11 supported languages to discover relevant central and state welfare schemes.',
     searchPlaceholder:
       'Describe your situation (e.g., "small farmer needing crop insurance or ₹6,000 yearly support")',
     searchButton: 'Search Schemes',
@@ -112,3 +121,12 @@ export const UI_COPY_BY_LANGUAGE: Record<LanguageCode, LocalizedUiCopy> = {
     ],
   },
 };
+
+export function getUiCopy(language: LanguageCode): LocalizedUiCopy {
+  return UI_COPY_BY_LANGUAGE[language] ?? UI_COPY_BY_LANGUAGE.en!;
+}
+
+export function isUiTranslationAvailable(language: LanguageCode): boolean {
+  return SUPPORTED_LANGUAGES.find((option) => option.code === language)
+    ?.uiTranslationAvailable ?? false;
+}

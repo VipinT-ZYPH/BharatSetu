@@ -17,13 +17,18 @@ import {
   SCHEME_CATEGORIES,
   SchemeCategory,
   SearchApiResponse,
+  isLanguageCode,
 } from '@/lib/api/types';
+import {
+  isUiTranslationAvailable,
+} from '@/lib/i18n/translations';
 import {
   localizeCategory,
   localizeGovernmentLevel,
   localizeState,
-  SCHEME_UI_COPY,
+  getSchemeUiCopy,
 } from '@/lib/i18n/schemeLocalization';
+import { savePreferredLanguage, useLanguagePreference } from '@/lib/i18n/languagePreference';
 import SearchInterface from '@/components/search/SearchInterface';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
@@ -36,15 +41,13 @@ export default function SearchResultsClient() {
   const searchParams = useSearchParams();
 
   const initialQuery = searchParams.get('q') || '';
-  const initialLangParam = searchParams.get('lang') as LanguageCode | null;
-  const initialLang: LanguageCode =
-    initialLangParam && ['en', 'hi', 'mr'].includes(initialLangParam) ? initialLangParam : 'en';
+  const initialLangParam = searchParams.get('lang');
+  const [language] = useLanguagePreference();
   const initialState = searchParams.get('state') || 'All India';
   const initialCategory = (searchParams.get('category') as SchemeCategory | 'All') || 'All';
   const initialPage = Math.max(1, Number(searchParams.get('page') || 1) || 1);
 
   const [query, setQuery] = useState(initialQuery);
-  const [language, setLanguage] = useState<LanguageCode>(initialLang);
   const [selectedState, setSelectedState] = useState(initialState);
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>(initialCategory);
   const [govLevelFilter, setGovLevelFilter] = useState<
@@ -76,6 +79,13 @@ export default function SearchResultsClient() {
     },
     [router]
   );
+
+  useEffect(() => {
+    if (isLanguageCode(initialLangParam)) {
+      savePreferredLanguage(initialLangParam);
+      return;
+    }
+  }, [initialLangParam]);
 
   useEffect(() => {
     let cancelled = false;
@@ -128,7 +138,7 @@ export default function SearchResultsClient() {
     category: SchemeCategory | 'All';
   }) => {
     setQuery(params.query);
-    setLanguage(params.language);
+    savePreferredLanguage(params.language);
     setSelectedState(params.state);
     setSelectedCategory(params.category);
     setPage(1);
@@ -166,7 +176,8 @@ export default function SearchResultsClient() {
   };
 
   const displayedResults = response?.results || [];
-  const copy = SCHEME_UI_COPY[language];
+  const copy = getSchemeUiCopy(language);
+  const filterLanguage = isUiTranslationAvailable(language) ? language : 'en';
   const totalResults = response?.totalResults || 0;
   const totalPages = response?.totalPages || 1;
   const currentPage = response?.page || page;
@@ -174,7 +185,7 @@ export default function SearchResultsClient() {
   const endItem = Math.min(totalResults, currentPage * PAGE_SIZE);
 
   return (
-    <div className="bg-slate-50/50 min-h-[calc(100vh-160px)]">
+    <div lang={language} className="bg-slate-50/50 min-h-[calc(100vh-160px)]">
       {/* Top Search Workspace Strip */}
       <section className="border-b border-slate-200 bg-[#0B1F3B] py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -182,17 +193,16 @@ export default function SearchResultsClient() {
             Semantic Scheme Search
           </h1>
           <p className="mt-1.5 text-sm text-slate-300">
-            Search across central and state welfare programmes in English, Hindi, or Marathi.
+            Search across central and state welfare programmes in any supported language.
           </p>
           <div className="mt-5">
             <SearchInterface
               key={`${query}-${language}-${selectedState}-${selectedCategory}`}
               initialQuery={query}
-              initialLanguage={language}
               initialState={selectedState}
               initialCategory={selectedCategory}
               onLanguageChange={(lang) => {
-                setLanguage(lang);
+                savePreferredLanguage(lang);
                 setPage(1);
                 syncUrlParams({
                   query,
@@ -259,7 +269,7 @@ export default function SearchResultsClient() {
                           }`}
                         >
                           <span className="truncate">
-                            {cat === 'All' ? copy.allCategories : localizeCategory(cat, language)}
+                            {cat === 'All' ? copy.allCategories : localizeCategory(cat, filterLanguage)}
                           </span>
                         </button>
                       );
@@ -292,7 +302,7 @@ export default function SearchResultsClient() {
                   >
                     {INDIAN_STATES.map((st) => (
                       <option key={st} value={st}>
-                        {localizeState(st, language)}
+                        {localizeState(st, filterLanguage)}
                       </option>
                     ))}
                   </select>
@@ -318,7 +328,7 @@ export default function SearchResultsClient() {
                       >
                         {lvl === 'All'
                           ? copy.all
-                          : localizeGovernmentLevel(lvl, language)}
+                          : localizeGovernmentLevel(lvl, filterLanguage)}
                       </button>
                     ))}
                   </div>

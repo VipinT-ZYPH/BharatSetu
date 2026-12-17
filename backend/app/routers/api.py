@@ -20,6 +20,7 @@ from app.schemas import (
     SearchRequest,
     SearchResponse,
     SimilarSchemesResponse,
+    SUPPORTED_LANGUAGES,
 )
 from app.services.eligibility import evaluate_eligibility
 from app.services.search import search_schemes
@@ -27,11 +28,6 @@ from app.services.scheme_serialization import scheme_response_for_language
 from app.services.similarity import find_similar_schemes
 
 router = APIRouter(prefix="/api")
-SUPPORTED_LANGUAGES: tuple[tuple[LanguageCode, str, str], ...] = (
-    ("en", "English", "English"),
-    ("hi", "Hindi", "हिन्दी"),
-    ("mr", "Marathi", "मराठी"),
-)
 SCHEME_CATEGORIES: tuple[SchemeCategory, ...] = (
     "Agriculture",
     "Education",

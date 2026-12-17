@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2, Cpu, FileSearch, ShieldCheck } from 'lucide-react';
-import { LanguageCode, SCHEME_CATEGORIES, Scheme, SchemeCategory } from '@/lib/api/types';
-import { UI_COPY_BY_LANGUAGE } from '@/lib/i18n/translations';
+import { SCHEME_CATEGORIES, Scheme, SchemeCategory } from '@/lib/api/types';
+import { getUiCopy, SUPPORTED_LANGUAGES } from '@/lib/i18n/translations';
+import { useLanguagePreference } from '@/lib/i18n/languagePreference';
 import SearchInterface from '@/components/search/SearchInterface';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
@@ -34,11 +35,11 @@ export default function HomeClient({
   categoryCounts,
   initialError,
 }: HomeClientProps) {
-  const [activeLanguage, setActiveLanguage] = useState<LanguageCode>('en');
-  const copy = UI_COPY_BY_LANGUAGE[activeLanguage];
+  const [activeLanguage, setActiveLanguage] = useLanguagePreference();
+  const copy = getUiCopy(activeLanguage);
 
   return (
-    <div className="bg-white">
+    <div lang={activeLanguage} className="bg-white">
       {/* Hero Section with Dominant Natural-Language Search Workspace */}
       <section className="relative bg-[#0B1F3B] text-white">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
@@ -72,7 +73,6 @@ export default function HomeClient({
             className="mx-auto mt-8 max-w-4xl text-slate-900"
           >
             <SearchInterface
-              initialLanguage={activeLanguage}
               onLanguageChange={(lang) => setActiveLanguage(lang)}
             />
           </motion.div>
@@ -80,7 +80,9 @@ export default function HomeClient({
           {/* Subtle Proof Strip Directly Beneath Search */}
           <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span>Languages: English · हिन्दी · मराठी</span>
+              <span>
+                Languages: {SUPPORTED_LANGUAGES.map((language) => language.name).join(' · ')}
+              </span>
               <span aria-hidden="true">·</span>
               <span>Central & State Ministries</span>
               <span aria-hidden="true">·</span>
@@ -106,7 +108,7 @@ export default function HomeClient({
                 Popular Scheme Categories
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600">
-                Browse government benefits organized across seven citizen welfare sectors.
+                Browse government benefits organized across eight citizen welfare sectors.
               </p>
             </div>
             <Link
@@ -238,7 +240,7 @@ export default function HomeClient({
                 Describe Needs in Your Language
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Type everyday needs in English, हिन्दी, or मराठी without knowing exact ministry acronyms or scheme codes.
+                Describe everyday needs in any of 11 supported languages without knowing ministry acronyms or scheme codes.
               </p>
             </div>
 

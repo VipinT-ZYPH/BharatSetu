@@ -9,13 +9,17 @@ import {
   SCHEME_CATEGORIES,
   SchemeCategory,
 } from '@/lib/api/types';
-import { SUPPORTED_LANGUAGES, UI_COPY_BY_LANGUAGE } from '@/lib/i18n/translations';
+import {
+  getUiCopy,
+  isUiTranslationAvailable,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n/translations';
+import { useLanguagePreference } from '@/lib/i18n/languagePreference';
 import { localizeCategory, localizeState } from '@/lib/i18n/schemeLocalization';
 import { cn } from '@/lib/utils';
 
 interface SearchInterfaceProps {
   initialQuery?: string;
-  initialLanguage?: LanguageCode;
   initialState?: string;
   initialCategory?: SchemeCategory | 'All';
   onLanguageChange?: (lang: LanguageCode) => void;
@@ -30,7 +34,6 @@ interface SearchInterfaceProps {
 
 export default function SearchInterface({
   initialQuery = '',
-  initialLanguage = 'en',
   initialState = 'All India',
   initialCategory = 'All',
   onLanguageChange,
@@ -39,14 +42,15 @@ export default function SearchInterface({
 }: SearchInterfaceProps) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
-  const [language, setLanguage] = useState<LanguageCode>(initialLanguage);
+  const [language, setPreferredLanguage] = useLanguagePreference();
   const [selectedState, setSelectedState] = useState(initialState);
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>(initialCategory);
 
-  const copy = UI_COPY_BY_LANGUAGE[language];
+  const copy = getUiCopy(language);
+  const filterLanguage = isUiTranslationAvailable(language) ? language : 'en';
 
   const handleLangSelect = (code: LanguageCode) => {
-    setLanguage(code);
+    setPreferredLanguage(code);
     onLanguageChange?.(code);
   };
 
@@ -95,6 +99,7 @@ export default function SearchInterface({
               <button
                 key={lang.code}
                 type="button"
+                lang={lang.code}
                 onClick={() => handleLangSelect(lang.code)}
                 className={cn(
                   'rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3B]',
@@ -163,7 +168,7 @@ export default function SearchInterface({
             >
               {INDIAN_STATES.map((stateName) => (
                 <option key={stateName} value={stateName}>
-                  {localizeState(stateName, language)}
+                  {localizeState(stateName, filterLanguage)}
                 </option>
               ))}
             </select>
@@ -187,7 +192,7 @@ export default function SearchInterface({
               <option value="All">{copy.allCategoriesLabel}</option>
               {SCHEME_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
-                  {localizeCategory(cat, language)}
+                  {localizeCategory(cat, filterLanguage)}
                 </option>
               ))}
             </select>

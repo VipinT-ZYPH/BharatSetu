@@ -8,6 +8,7 @@ import {
 import './globals.css';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
+import LanguageReadinessBanner from '@/components/common/LanguageReadinessBanner';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -36,7 +37,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   title: 'BharatSetu — Government Benefits. One Search. Every Language.',
   description:
-    'Discover relevant Indian central and state government welfare schemes in English, Hindi, and Marathi using semantic retrieval powered by BharatGen Param 2 Embedding.',
+    'Search Indian central and state government welfare schemes with original queries in 11 supported languages using BharatGen Param 2 Embedding. Translation coverage is reported per language.',
   openGraph: {
     title: 'BharatSetu — Government Benefits. One Search. Every Language.',
     description:
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col bg-white text-slate-900">
         <SiteHeader />
+        <LanguageReadinessBanner />
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>

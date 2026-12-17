@@ -107,7 +107,7 @@ export default function EvaluationDashboardClient({
                 {metrics.embeddingDimensions > 0
                   ? `${metrics.embeddingDimensions}-dim`
                   : 'embedding dimensions not configured'}
-                ) across English, Hindi, and Marathi welfare documents.
+                ) using the available multilingual documents; actual coverage is reported below.
               </p>
             </div>
             <div className="text-left sm:text-right text-xs text-slate-300">

@@ -1,7 +1,14 @@
 from app.models import Scheme
-from app.schemas import LanguageCode, LocalizedSchemeText, SchemeResponse
+from app.schemas import (
+    LanguageCode,
+    LocalizedSchemeText,
+    SchemeResponse,
+    SUPPORTED_LANGUAGES,
+)
 
-LANGUAGES: tuple[LanguageCode, ...] = ("en", "hi", "mr")
+LANGUAGES: tuple[LanguageCode, ...] = tuple(
+    code for code, _, _ in SUPPORTED_LANGUAGES
+)
 LOCALIZED_FIELDS = (
     "title",
     "short_description",
@@ -12,6 +19,12 @@ LOCALIZED_FIELDS = (
     "required_documents",
     "application_procedure",
 )
+LIST_LOCALIZED_FIELDS = {
+    "eligibility_criteria",
+    "benefits",
+    "required_documents",
+    "application_procedure",
+}
 
 
 def scheme_response_for_language(
@@ -52,13 +65,13 @@ def scheme_response_for_language(
         )
 
     selected = translations[language]
-    updates = {"translations": translations}
+    updates: dict[str, object] = {"translations": translations}
     if language != "en":
-        updates.update(
-            {
-                field: value
-                for field in LOCALIZED_FIELDS
-                if (value := getattr(selected, field)) is not None
-            }
-        )
+        for field in LOCALIZED_FIELDS:
+            value = getattr(selected, field)
+            updates[field] = (
+                value
+                if value is not None
+                else ([] if field in LIST_LOCALIZED_FIELDS else "")
+            )
     return response.model_copy(update=updates)

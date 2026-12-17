@@ -23,8 +23,12 @@ import {
   localizeGovernmentLevel,
   localizeOrganization,
   localizeState,
-  SCHEME_UI_COPY,
+  getSchemeUiCopy,
 } from '@/lib/i18n/schemeLocalization';
+import {
+  savePreferredLanguage,
+  useLanguagePreference,
+} from '@/lib/i18n/languagePreference';
 import SchemeCard from '@/components/schemes/SchemeCard';
 import ApiErrorState from '@/components/common/ApiErrorState';
 import { cn } from '@/lib/utils';
@@ -38,17 +42,23 @@ interface SchemeDetailsClientProps {
 
 export default function SchemeDetailsClient({
   scheme,
-  initialLanguage = 'en',
+  initialLanguage,
   initialSimilarSchemes = [],
   initialError = null,
 }: SchemeDetailsClientProps) {
   const router = useRouter();
-  const [language, setLanguage] = useState<LanguageCode>(initialLanguage);
+  const [language] = useLanguagePreference();
   const [similarSchemes, setSimilarSchemes] = useState<SimilarSchemeItem[]>(initialSimilarSchemes);
   const [similarLoading, setSimilarLoading] = useState(false);
   const [similarError, setSimilarError] = useState<string | null>(null);
   const [similarRetryTick, setSimilarRetryTick] = useState(0);
-  const copy = SCHEME_UI_COPY[language];
+  const copy = getSchemeUiCopy(language);
+
+  useEffect(() => {
+    if (initialLanguage) {
+      savePreferredLanguage(initialLanguage);
+    }
+  }, [initialLanguage]);
 
   useEffect(() => {
     if (!scheme || (initialSimilarSchemes.length > 0 && similarRetryTick === 0)) {
@@ -61,7 +71,7 @@ export default function SchemeDetailsClient({
       setSimilarLoading(true);
       setSimilarError(null);
       try {
-        const res = await bharatsetuApi.getSimilarSchemes(scheme.id, 3);
+        const res = await bharatsetuApi.getSimilarSchemes(scheme.id, 3, language);
         if (!cancelled) {
           setSimilarSchemes(res.similarSchemes);
         }
@@ -82,13 +92,17 @@ export default function SchemeDetailsClient({
     return () => {
       cancelled = true;
     };
-  }, [scheme, initialSimilarSchemes.length, similarRetryTick]);
+  }, [scheme, language, initialSimilarSchemes.length, similarRetryTick]);
 
   if (initialError || !scheme) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <Link
-          href="/search"
+          href={
+            language === 'en'
+              ? '/search'
+              : `/search?lang=${language}`
+          }
           className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#0B1F3B] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -151,8 +165,9 @@ export default function SchemeDetailsClient({
                 <button
                   key={lang.code}
                   type="button"
+                  lang={lang.code}
                   onClick={() => {
-                    setLanguage(lang.code);
+                    savePreferredLanguage(lang.code);
                     router.replace(
                       lang.code === 'en'
                         ? `/schemes/${scheme.slug}`
@@ -172,7 +187,6 @@ export default function SchemeDetailsClient({
               ))}
             </div>
           </div>
-
           {/* Unboxed Metadata Line */}
           <p className="mt-6 text-xs font-medium text-slate-300">
             <span>{localizeCategory(scheme.category, language)}</span>

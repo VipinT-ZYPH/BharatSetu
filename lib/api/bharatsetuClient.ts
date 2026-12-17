@@ -22,7 +22,11 @@ import {
   SimilarSchemesApiResponse,
 } from './types';
 
-async function requestFastApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
+async function requestFastApi<T>(
+  endpoint: string,
+  options?: RequestInit,
+  timeoutMs = API_CONFIG.timeoutMs
+): Promise<T> {
   if (!isBackendConfigured()) {
     throw new BharatSetuApiError({
       message:
@@ -35,7 +39,7 @@ async function requestFastApi<T>(endpoint: string, options?: RequestInit): Promi
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const requestSignal = options?.signal;
   const abortRequest = () => controller.abort();
   if (requestSignal?.aborted) {
@@ -81,7 +85,7 @@ async function requestFastApi<T>(endpoint: string, options?: RequestInit): Promi
 
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new BharatSetuApiError({
-        message: `Request to ${endpoint} timed out after ${API_CONFIG.timeoutMs} ms.`,
+        message: `Request to ${endpoint} timed out after ${timeoutMs} ms.`,
         status: 504,
         code: 'TIMEOUT',
         endpoint,
@@ -118,11 +122,15 @@ export const bharatsetuApi = {
       return runMockSearch(request);
     }
 
-    return requestFastApi<SearchApiResponse>(API_CONFIG.endpoints.search, {
-      method: 'POST',
-      body: JSON.stringify(request),
-      signal,
-    });
+    return requestFastApi<SearchApiResponse>(
+      API_CONFIG.endpoints.search,
+      {
+        method: 'POST',
+        body: JSON.stringify(request),
+        signal,
+      },
+      API_CONFIG.searchTimeoutMs
+    );
   },
 
   /**

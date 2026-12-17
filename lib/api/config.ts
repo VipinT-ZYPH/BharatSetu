@@ -1,6 +1,8 @@
 export const API_CONFIG = {
   baseUrl: (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/+$/, ''),
-  timeoutMs: Number(process.env.NEXT_PUBLIC_API_TIMEOUT_MS || 10000),
+  timeoutMs: Number(process.env.NEXT_PUBLIC_API_TIMEOUT_MS || 45000),
+  // Param 2 searches can outlast routine API calls, so keep their timeout separate.
+  searchTimeoutMs: 150000,
   retrievalModel: 'BharatGen Param 2 Embedding',
   endpoints: {
     search: '/api/search',

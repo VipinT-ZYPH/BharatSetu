@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from app.services.scheme_serialization import scheme_response_for_language
+from app.schemas import SUPPORTED_LANGUAGES
 
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "schemes.json"
@@ -43,7 +44,8 @@ def test_language_serialization_uses_available_translation_and_flags_it() -> Non
 
     assert translated.title == scheme.translations["hi"]["title"]
     assert translated.short_description == scheme.translations["hi"]["shortDescription"]
-    assert translated.full_description == scheme.full_description
+    assert translated.full_description == ""
+    assert translated.benefits == []
     assert translated.translations["hi"].verification_status == "unverified"
     assert translated.translations["en"].verification_status == "verified"
 
@@ -54,5 +56,20 @@ def test_missing_translation_is_flagged_and_english_content_is_preserved() -> No
     localized = scheme_response_for_language(scheme, "mr")
 
     assert localized.translations["mr"].verification_status == "missing"
-    assert localized.title == scheme.title
-    assert localized.benefits == scheme.benefits
+    assert localized.title == ""
+    assert localized.short_description == ""
+    assert localized.benefits == []
+
+
+def test_all_supported_languages_are_returned_without_english_content_fallback() -> None:
+    scheme = _scheme({"en": _scheme().translations["en"]})
+
+    for language, _, _ in SUPPORTED_LANGUAGES:
+        localized = scheme_response_for_language(scheme, language)
+        assert set(localized.translations) == {
+            code for code, _, _ in SUPPORTED_LANGUAGES
+        }
+        if language != "en":
+            assert localized.translations[language].verification_status == "missing"
+            assert localized.title == ""
+            assert localized.short_description == ""

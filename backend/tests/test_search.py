@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from app.schemas import SearchRequest
+from app.schemas import LanguageCode, SUPPORTED_LANGUAGES, SearchRequest
 from app.services.embedding_provider import EmbeddingIndexUnavailable
 from app.services.search import search_schemes
 from app.services.similarity import find_similar_schemes
@@ -15,10 +15,18 @@ class EmptyScalarResult:
         return []
 
 
-def test_search_requires_persisted_param2_embeddings(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    "expected_language", [code for code, _, _ in SUPPORTED_LANGUAGES]
+)
+def test_search_passes_original_query_and_requires_persisted_embeddings(
+    expected_language: LanguageCode, monkeypatch: pytest.MonkeyPatch
+) -> None:
     class Provider:
         async def embed(self, text: str, language: str) -> list[float]:
-            assert (text, language) == ("farmer support", "en")
+            assert (text, language) == (
+                "original multilingual query",
+                expected_language,
+            )
             return [0.1, 0.2]
 
     monkeypatch.setattr("app.services.search.embedding_provider", Provider())
@@ -26,7 +34,9 @@ def test_search_requires_persisted_param2_embeddings(monkeypatch: pytest.MonkeyP
         scalars=AsyncMock(return_value=EmptyScalarResult()),
         execute=AsyncMock(),
     )
-    request = SearchRequest(query="farmer support", language="en")
+    request = SearchRequest(
+        query="original multilingual query", language=expected_language
+    )
 
     with pytest.raises(EmbeddingIndexUnavailable, match="No Param 2 embeddings"):
         asyncio.run(search_schemes(session, request))

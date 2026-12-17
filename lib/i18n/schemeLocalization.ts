@@ -1,6 +1,6 @@
 import { LanguageCode, Scheme, SchemeCategory } from '@/lib/api/types';
 
-type LocalizedLabels = Record<LanguageCode, string>;
+type LocalizedLabels = Partial<Record<LanguageCode, string>>;
 
 const CATEGORY_LABELS: Record<SchemeCategory, LocalizedLabels> = {
   Agriculture: { en: 'Agriculture', hi: 'कृषि', mr: 'कृषी' },
@@ -285,7 +285,7 @@ export interface SchemeUiCopy {
   previewLanguage: string;
 }
 
-export const SCHEME_UI_COPY: Record<LanguageCode, SchemeUiCopy> = {
+export const SCHEME_UI_COPY: Partial<Record<LanguageCode, SchemeUiCopy>> = {
   en: {
     all: 'All',
     allCategories: 'All Categories',
@@ -375,17 +375,21 @@ export const SCHEME_UI_COPY: Record<LanguageCode, SchemeUiCopy> = {
   },
 };
 
+export function getSchemeUiCopy(language: LanguageCode): SchemeUiCopy {
+  return SCHEME_UI_COPY[language] ?? SCHEME_UI_COPY.en!;
+}
+
 export function localizeCategory(
   value: SchemeCategory,
   language: LanguageCode
 ): string {
-  return CATEGORY_LABELS[value][language];
+  return CATEGORY_LABELS[value][language] ?? getSchemeUiCopy(language).unavailable;
 }
 
 export function localizeState(value: string, language: LanguageCode): string {
   return (
     STATE_LABELS[value]?.[language] ??
-    (language === 'en' ? value : SCHEME_UI_COPY[language].unavailable)
+    (language === 'en' ? value : getSchemeUiCopy(language).unavailable)
   );
 }
 
@@ -393,14 +397,17 @@ export function localizeGovernmentLevel(
   value: Scheme['governmentLevel'],
   language: LanguageCode
 ): string {
-  return GOVERNMENT_LEVEL_LABELS[value][language];
+  return (
+    GOVERNMENT_LEVEL_LABELS[value][language] ??
+    getSchemeUiCopy(language).unavailable
+  );
 }
 
 export function localizeBenefitType(
   value: Scheme['benefitType'],
   language: LanguageCode
 ): string {
-  return BENEFIT_TYPE_LABELS[value][language];
+  return BENEFIT_TYPE_LABELS[value][language] ?? getSchemeUiCopy(language).unavailable;
 }
 
 export function localizeOrganization(
@@ -409,6 +416,6 @@ export function localizeOrganization(
 ): string {
   return (
     ORGANIZATION_LABELS[value]?.[language] ??
-    (language === 'en' ? value : SCHEME_UI_COPY[language].unavailable)
+    (language === 'en' ? value : getSchemeUiCopy(language).unavailable)
   );
 }

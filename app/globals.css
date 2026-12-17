@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), var(--font-noto-devanagari), system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Malayalam', 'Noto Sans Oriya', var(--font-noto-devanagari), 'Nirmala UI', system-ui, sans-serif;
+  --font-display: var(--font-jakarta), 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Gujarati', 'Noto Sans Malayalam', 'Noto Sans Oriya', var(--font-noto-devanagari), 'Nirmala UI', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 

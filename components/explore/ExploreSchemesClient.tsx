@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { bharatsetuApi } from '@/lib/api/bharatsetuClient';
@@ -11,8 +11,17 @@ import {
   SCHEME_CATEGORIES,
   Scheme,
   SchemeCategory,
+  isLanguageCode,
 } from '@/lib/api/types';
-import { SUPPORTED_LANGUAGES, UI_COPY_BY_LANGUAGE } from '@/lib/i18n/translations';
+import {
+  getUiCopy,
+  isUiTranslationAvailable,
+  SUPPORTED_LANGUAGES,
+} from '@/lib/i18n/translations';
+import {
+  savePreferredLanguage,
+  useLanguagePreference,
+} from '@/lib/i18n/languagePreference';
 import { localizeCategory, localizeState } from '@/lib/i18n/schemeLocalization';
 import CategoryIcon from '@/components/schemes/CategoryIcon';
 import SchemeCard from '@/components/schemes/SchemeCard';
@@ -31,21 +40,24 @@ export default function ExploreSchemesClient({
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get('category') as SchemeCategory | null;
-  const urlLanguage = searchParams.get('lang') as LanguageCode | null;
+  const urlLanguage = searchParams.get('lang');
 
   const [schemes, setSchemes] = useState<Scheme[]>(initialSchemes);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
-  const [language, setLanguage] = useState<LanguageCode>(
-    urlLanguage && ['en', 'hi', 'mr'].includes(urlLanguage) ? urlLanguage : 'en'
-  );
+  const [language] = useLanguagePreference();
 
   const [activeCategory, setActiveCategory] = useState<SchemeCategory | 'All'>(
     urlCategory && SCHEME_CATEGORIES.includes(urlCategory) ? urlCategory : 'All'
   );
   const [selectedState, setSelectedState] = useState<string>('All India');
   const [filterText, setFilterText] = useState('');
-  const uiCopy = UI_COPY_BY_LANGUAGE[language];
+  const uiCopy = getUiCopy(language);
+  const filterLanguage = isUiTranslationAvailable(language) ? language : 'en';
+
+  useEffect(() => {
+    if (isLanguageCode(urlLanguage)) savePreferredLanguage(urlLanguage);
+  }, [urlLanguage]);
 
   const handleRetryFetch = async () => {
     setIsLoading(true);
@@ -71,7 +83,7 @@ export default function ExploreSchemesClient({
   };
 
   const handleLanguageChange = (nextLanguage: LanguageCode) => {
-    setLanguage(nextLanguage);
+    savePreferredLanguage(nextLanguage);
     const params = new URLSearchParams();
     if (activeCategory !== 'All') params.set('category', activeCategory);
     if (nextLanguage !== 'en') params.set('lang', nextLanguage);
@@ -99,17 +111,21 @@ export default function ExploreSchemesClient({
         scheme.applicableState === 'All India' ||
         scheme.applicableState === selectedState;
       const localized = scheme.translations?.[language];
+      const searchableText =
+        language === 'en'
+          ? [scheme.title, scheme.shortDescription, scheme.department].join(' ')
+          : [localized?.title, localized?.shortDescription]
+              .filter((value): value is string => Boolean(value?.trim()))
+              .join(' ');
       const textMatch =
         !q ||
-        (localized?.title || scheme.title).toLowerCase().includes(q) ||
-        (localized?.shortDescription || scheme.shortDescription).toLowerCase().includes(q) ||
-        scheme.department.toLowerCase().includes(q);
+        searchableText.toLowerCase().includes(q);
       return catMatch && stateMatch && textMatch;
     });
   }, [schemes, activeCategory, selectedState, filterText, language]);
 
   return (
-    <div className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
+    <div lang={language} className="bg-slate-50/50 min-h-[calc(100vh-160px)] pb-16">
       {/* Page Header */}
       <section className="border-b border-slate-200 bg-[#0B1F3B] py-10 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -154,7 +170,7 @@ export default function ExploreSchemesClient({
                 )}
               >
                 <CategoryIcon category={category} className="h-3.5 w-3.5" />
-                <span>{localizeCategory(category, language)}</span>
+                <span>{localizeCategory(category, filterLanguage)}</span>
                 <span className="font-mono tabular-nums opacity-75">
                   {categoryCounts[category] || 0}
                 </span>
@@ -174,6 +190,7 @@ export default function ExploreSchemesClient({
               <button
                 key={option.code}
                 type="button"
+                lang={option.code}
                 onClick={() => handleLanguageChange(option.code)}
                 aria-pressed={language === option.code}
                 className={cn(
@@ -215,7 +232,7 @@ export default function ExploreSchemesClient({
             >
               {INDIAN_STATES.map((st) => (
                 <option key={st} value={st}>
-                  {localizeState(st, language)}
+                  {localizeState(st, filterLanguage)}
                 </option>
               ))}
             </select>

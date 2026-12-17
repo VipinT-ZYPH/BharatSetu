@@ -1,4 +1,25 @@
-export type LanguageCode = 'en' | 'hi' | 'mr';
+export const SUPPORTED_LANGUAGE_CODES = [
+  'en',
+  'hi',
+  'mr',
+  'bn',
+  'ta',
+  'te',
+  'kn',
+  'gu',
+  'ml',
+  'or',
+  'sa',
+] as const;
+
+export type LanguageCode = (typeof SUPPORTED_LANGUAGE_CODES)[number];
+
+export function isLanguageCode(value: unknown): value is LanguageCode {
+  return (
+    typeof value === 'string' &&
+    SUPPORTED_LANGUAGE_CODES.some((language) => language === value)
+  );
+}
 
 export type SchemeCategory =
   | 'Agriculture'
@@ -102,7 +123,7 @@ export interface Scheme {
   officialUrl: string;
   lastVerifiedDate: string;
   featured?: boolean;
-  translations: Record<LanguageCode, LocalizedSchemeText>;
+  translations: Partial<Record<LanguageCode, LocalizedSchemeText>>;
   eligibilityRules: SchemeEligibilityRules;
 }
 

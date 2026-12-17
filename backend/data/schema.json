@@ -1,0 +1,472 @@
+{
+  "$defs": {
+    "EligibilityRules": {
+      "properties": {
+        "minAge": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minage"
+        },
+        "maxAge": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maxage"
+        },
+        "maxAnnualIncomeInr": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maxannualincomeinr"
+        },
+        "occupations": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occupations"
+        },
+        "genders": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genders"
+        },
+        "residence": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residence"
+        },
+        "socialCategories": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Socialcategories"
+        },
+        "requiresLandholding": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requireslandholding"
+        },
+        "requiresBusinessIntent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requiresbusinessintent"
+        },
+        "requiresStudentStatus": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requiresstudentstatus"
+        }
+      },
+      "title": "EligibilityRules",
+      "type": "object"
+    },
+    "LocalizedSchemeText": {
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "shortDescription": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shortdescription"
+        },
+        "benefitHeadline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benefitheadline"
+        },
+        "fullDescription": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fulldescription"
+        },
+        "eligibilityCriteria": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligibilitycriteria"
+        },
+        "benefits": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benefits"
+        },
+        "requiredDocuments": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requireddocuments"
+        },
+        "applicationProcedure": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applicationprocedure"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "verificationStatus": {
+          "default": "unverified",
+          "enum": [
+            "verified",
+            "unverified",
+            "missing"
+          ],
+          "title": "Verificationstatus",
+          "type": "string"
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceurl"
+        },
+        "lastVerifiedDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lastverifieddate"
+        }
+      },
+      "title": "LocalizedSchemeText",
+      "type": "object"
+    },
+    "SchemeResponse": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "department": {
+          "title": "Department",
+          "type": "string"
+        },
+        "ministry": {
+          "title": "Ministry",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "Agriculture",
+            "Education",
+            "Healthcare",
+            "Women and Child Welfare",
+            "Business and Entrepreneurship",
+            "Employment",
+            "Housing",
+            "Social Welfare"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "applicableState": {
+          "title": "Applicablestate",
+          "type": "string"
+        },
+        "governmentLevel": {
+          "enum": [
+            "Central",
+            "State",
+            "Centrally Sponsored"
+          ],
+          "title": "Governmentlevel",
+          "type": "string"
+        },
+        "benefitType": {
+          "enum": [
+            "Direct Cash Transfer",
+            "Subsidy & Credit",
+            "Insurance & Health",
+            "Scholarship & Grant",
+            "Housing & Infrastructure",
+            "Skill & Employment",
+            "Financial Inclusion",
+            "Agricultural Services"
+          ],
+          "title": "Benefittype",
+          "type": "string"
+        },
+        "benefitHeadline": {
+          "title": "Benefitheadline",
+          "type": "string"
+        },
+        "shortDescription": {
+          "title": "Shortdescription",
+          "type": "string"
+        },
+        "fullDescription": {
+          "title": "Fulldescription",
+          "type": "string"
+        },
+        "eligibilityCriteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Eligibilitycriteria",
+          "type": "array"
+        },
+        "benefits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Benefits",
+          "type": "array"
+        },
+        "requiredDocuments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requireddocuments",
+          "type": "array"
+        },
+        "applicationProcedure": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicationprocedure",
+          "type": "array"
+        },
+        "officialUrl": {
+          "title": "Officialurl",
+          "type": "string"
+        },
+        "lastVerifiedDate": {
+          "format": "date",
+          "title": "Lastverifieddate",
+          "type": "string"
+        },
+        "featured": {
+          "default": false,
+          "title": "Featured",
+          "type": "boolean"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/LocalizedSchemeText"
+          },
+          "propertyNames": {
+            "enum": [
+              "en",
+              "hi",
+              "mr",
+              "bn",
+              "ta",
+              "te",
+              "kn",
+              "gu",
+              "ml",
+              "or",
+              "sa"
+            ]
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "eligibilityRules": {
+          "$ref": "#/$defs/EligibilityRules"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "department",
+        "ministry",
+        "category",
+        "applicableState",
+        "governmentLevel",
+        "benefitType",
+        "benefitHeadline",
+        "shortDescription",
+        "fullDescription",
+        "eligibilityCriteria",
+        "benefits",
+        "requiredDocuments",
+        "applicationProcedure",
+        "officialUrl",
+        "lastVerifiedDate",
+        "translations",
+        "eligibilityRules"
+      ],
+      "title": "SchemeResponse",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/SchemeResponse"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BharatSetu scheme dataset"
+}

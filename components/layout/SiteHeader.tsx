@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import { useLanguagePreference } from '@/lib/i18n/languagePreference';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
@@ -16,6 +17,9 @@ const NAV_LINKS = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [language] = useLanguagePreference();
+  const withLanguage = (href: string) =>
+    language === 'en' ? href : `${href}?lang=${language}`;
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -44,7 +48,7 @@ export default function SiteHeader() {
             return (
               <Link
                 key={link.href}
-                href={link.href}
+                href={withLanguage(link.href)}
                 className={cn(
                   'relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1F3B]',
                   active
@@ -67,7 +71,7 @@ export default function SiteHeader() {
         {/* Zone 3: 1 primary action + mobile menu toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
-            href="/eligibility"
+            href={withLanguage('/eligibility')}
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#0B1F3B] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#143360] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3B]"
           >
             Check Eligibility
@@ -94,7 +98,7 @@ export default function SiteHeader() {
               return (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={withLanguage(link.href)}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     'flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors',
@@ -108,7 +112,7 @@ export default function SiteHeader() {
               );
             })}
             <Link
-              href="/eligibility"
+              href={withLanguage('/eligibility')}
               onClick={() => setMobileOpen(false)}
               className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-[#0B1F3B] px-4 text-sm font-medium text-white hover:bg-[#143360]"
             >

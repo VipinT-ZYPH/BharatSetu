@@ -4,7 +4,32 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 
-LanguageCode = Literal["en", "hi", "mr"]
+LanguageCode = Literal[
+    "en",
+    "hi",
+    "mr",
+    "bn",
+    "ta",
+    "te",
+    "kn",
+    "gu",
+    "ml",
+    "or",
+    "sa",
+]
+SUPPORTED_LANGUAGES: tuple[tuple[LanguageCode, str, str], ...] = (
+    ("en", "English", "English"),
+    ("hi", "Hindi", "हिन्दी"),
+    ("mr", "Marathi", "मराठी"),
+    ("bn", "Bengali", "বাংলা"),
+    ("ta", "Tamil", "தமிழ்"),
+    ("te", "Telugu", "తెలుగు"),
+    ("kn", "Kannada", "ಕನ್ನಡ"),
+    ("gu", "Gujarati", "ગુજરાતી"),
+    ("ml", "Malayalam", "മലയാളം"),
+    ("or", "Odia", "ଓଡ଼ିଆ"),
+    ("sa", "Sanskrit", "संस्कृतम्"),
+)
 SchemeCategory = Literal[
     "Agriculture",
     "Education",
